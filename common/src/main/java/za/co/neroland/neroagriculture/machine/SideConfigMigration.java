@@ -12,6 +12,9 @@ import net.minecraft.world.level.storage.ValueOutput;
 import za.co.neroland.nerolandcore.sideconfig.SideConfig;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigComponent;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigured;
+import za.co.neroland.nerolandcore.sideconfig.Channel;
+import za.co.neroland.nerolandcore.sideconfig.RelativeFace;
+import za.co.neroland.nerolandcore.sideconfig.SideMode;
 
 /**
  * One-time reseed of a machine's side configuration when the declared preset changes.
@@ -124,6 +127,56 @@ public final class SideConfigMigration {
     /** Call from a machine's {@code saveAdditional}, after {@code super.saveAdditional(output)}. */
     public static void save(ValueOutput output) {
         output.putInt(VERSION_KEY, VERSION);
+    }
+
+    /**
+     * Fluid face layout version for Nutrient producers and consumers. {@code 0} (key absent): the
+     * {@code PROCESSOR} layout. Producers (Bioreactor, Biofuel Converter) let fluid out only through
+     * the bottom face, and their other five faces took any fluid, which let a pipe fill them with
+     * something they could never use. Consumers (grow beds, greenhouse, crop tower, terraformer)
+     * refused fluid through the bottom face, so a duct run under a row of beds did nothing.
+     * {@code 1} (0.11.1): producers output on every face and consumers accept on every face.
+     */
+    public static final int FLUID_LAYOUT_VERSION = 1;
+    private static final String FLUID_LAYOUT_KEY = "NeroAgFluidLayoutVersion";
+
+    /**
+     * One-time move of an already-placed machine's fluid faces to the 0.11.1 layout: every face set to
+     * {@code mode}, with the fluid auto-eject toggle set to {@code autoEject}. Call from
+     * {@code loadAdditional} after {@link #load}. Faces a player changes afterwards are kept, because
+     * the save then carries {@link #FLUID_LAYOUT_VERSION}.
+     */
+    public static void loadFluidLayout(SideConfigured machine, ValueInput input, SideMode mode, boolean autoEject) {
+        SideConfigComponent component = machine.sideConfig();
+        if (component == null) {
+            return;
+        }
+        if (applyFluidLayout(component.config(), input.getIntOr(FLUID_LAYOUT_KEY, 0), mode, autoEject)) {
+            component.markChanged();
+            markDirty(machine);
+        }
+    }
+
+    /**
+     * The pure half of {@link #loadFluidLayout}: sets every fluid face to {@code mode} and the fluid
+     * auto-eject toggle when {@code storedVersion} predates {@link #FLUID_LAYOUT_VERSION}.
+     *
+     * @return true if the config was changed
+     */
+    public static boolean applyFluidLayout(SideConfig config, int storedVersion, SideMode mode, boolean autoEject) {
+        if (storedVersion >= FLUID_LAYOUT_VERSION || !config.has(Channel.FLUID)) {
+            return false;
+        }
+        for (RelativeFace face : RelativeFace.VALUES) {
+            config.setMode(Channel.FLUID, face, mode);
+        }
+        config.setAutoEject(Channel.FLUID, autoEject);
+        return true;
+    }
+
+    /** Call from the same machines' {@code saveAdditional} alongside {@link #save}. */
+    public static void saveFluidLayout(ValueOutput output) {
+        output.putInt(FLUID_LAYOUT_KEY, FLUID_LAYOUT_VERSION);
     }
 
     /**

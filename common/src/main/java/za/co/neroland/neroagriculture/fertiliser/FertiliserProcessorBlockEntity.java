@@ -65,7 +65,7 @@ public final class FertiliserProcessorBlockEntity extends AbstractMachineBlockEn
         return new za.co.neroland.neroagriculture.menu.ProcessorMenu(
                 za.co.neroland.neroagriculture.registry.ModMenuTypes.PROCESSOR.get(), id, inventory, this,
                 za.co.neroland.neroagriculture.menu.GaugeData.withRaw(menuData,
-                () -> getEnergy().getAmount(), () -> getEnergy().getCapacity()), worldPosition, 2);
+                () -> getEnergy().getAmount(), () -> getEnergy().getCapacity(), () -> 0L, () -> 0L), worldPosition, 2);
     }
 
     public FertiliserProcessorBlockEntity(BlockPos pos, BlockState state) {

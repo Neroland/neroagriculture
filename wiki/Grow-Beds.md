@@ -12,11 +12,12 @@ When holding a seed, use the top to plant by hand or use a side to open the scre
 | Colonite | Colonite and below | NF plus nutrient solution |
 | Voidite | Voidite and below | NF plus nutrient solution |
 
-Nutrient solution comes from the **Bioreactor**. Pipe it in, or use a Nutrient Bucket on the bed to tip
-in 1,000 mB. See [Nutrient Fluid](Nutrient-Fluid.md).
+Nutrient solution comes from the **Bioreactor**. Place a bed against it, pipe it in through any face
+(the bottom included), or use a Nutrient Bucket on the bed to tip in 1,000 mB. See
+[Nutrient Fluid](Nutrient-Fluid.md), which also says which pipe carries what.
 
 Forgite through Voidite beds use Neroland Core's energy and fluid storage contracts. Loader-specific
-capability seams expose input on every side. Stored NF and nutrient solution persist with the block entity
+capability seams expose input on every side, the bottom included (before 0.11.1 the bottom took no fluid). Stored NF and nutrient solution persist with the block entity
 and synchronize when their contents change. Each bed checks its own crop once per second for planting
 and harvesting; growth atomically consumes the configured costs only when a random growth step succeeds.
 

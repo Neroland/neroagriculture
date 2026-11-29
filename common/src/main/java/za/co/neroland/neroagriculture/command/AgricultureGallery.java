@@ -30,7 +30,6 @@ import za.co.neroland.neroagriculture.crop.GrowBedBlockEntity;
 import za.co.neroland.neroagriculture.crop.ResourceCropBlock;
 import za.co.neroland.neroagriculture.crop.ResourceCropBlockEntity;
 import za.co.neroland.neroagriculture.fluid.ModFluids;
-import za.co.neroland.nerolandcore.fluid.FluidBuffer;
 import za.co.neroland.neroagriculture.registry.ModBlocks;
 import za.co.neroland.neroagriculture.registry.ModDataComponents;
 import za.co.neroland.neroagriculture.registry.ModItems;
@@ -430,8 +429,8 @@ public final class AgricultureGallery {
         battery(level, bedPos.below());
         charge(level, bedPos);
         if (level.getBlockEntity(bedPos) instanceof GrowBedBlockEntity growBed) {
-            if (growBed.getFluid() instanceof FluidBuffer fluid) {
-                fluid.setRaw(ModFluids.NUTRIENT.get(), 100_000);
+            if (growBed.getFluid() instanceof za.co.neroland.neroagriculture.fluid.NutrientOnlyTank view) {
+                view.buffer().setRaw(ModFluids.NUTRIENT.get(), 100_000);
             }
             growBed.setItem(GrowBedBlockEntity.SEED_SLOT, resourceSeed(material, tier));
             growBed.setChanged();

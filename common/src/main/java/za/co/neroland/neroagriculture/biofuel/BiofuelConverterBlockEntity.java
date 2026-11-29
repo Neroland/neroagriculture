@@ -65,6 +65,15 @@ public final class BiofuelConverterBlockEntity extends AbstractMachineBlockEntit
                 case 1 -> za.co.neroland.neroagriculture.menu.GaugeData.SCALE;
                 case 2 -> za.co.neroland.neroagriculture.menu.GaugeData.permille(
                         getEnergy().getAmount(), getEnergy().getCapacity());
+                case 3 -> za.co.neroland.neroagriculture.menu.GaugeData.permille(biofuel.getRawAmount(),
+                        AgricultureConfig.MACHINE_FLUID_CAPACITY.get());
+                case 4 -> za.co.neroland.neroagriculture.menu.ConverterStatus.converterStatus(items.get(BIOMASS).getCount(),
+                        AgricultureConfig.BIOFUEL_BIOMASS_PER_CYCLE.get(),
+                        biofuel.getRawAmount() > 0 && biofuel.getRawFluid() != ModFluids.BIOFUEL.get(),
+                        biofuel.getRawAmount(), AgricultureConfig.BIOFUEL_MB_PER_CYCLE.get(),
+                        AgricultureConfig.MACHINE_FLUID_CAPACITY.get(), wasteFits(), getEnergy().getAmount(),
+                        ENERGY_PER_TICK);
+                case 5 -> za.co.neroland.neroagriculture.menu.ConverterStatus.FLUID_BIOFUEL;
                 default -> 0;
             };
         }
@@ -78,7 +87,8 @@ public final class BiofuelConverterBlockEntity extends AbstractMachineBlockEntit
         return new za.co.neroland.neroagriculture.menu.ProcessorMenu(
                 za.co.neroland.neroagriculture.registry.ModMenuTypes.CONVERTER.get(), id, inventory, this,
                 za.co.neroland.neroagriculture.menu.GaugeData.withRaw(menuData,
-                () -> getEnergy().getAmount(), () -> getEnergy().getCapacity()), worldPosition, 1);
+                () -> getEnergy().getAmount(), () -> getEnergy().getCapacity(),
+                () -> biofuel.getRawAmount(), () -> AgricultureConfig.MACHINE_FLUID_CAPACITY.get()), worldPosition, 1);
     }
     private int cycles;
 
@@ -90,6 +100,10 @@ public final class BiofuelConverterBlockEntity extends AbstractMachineBlockEntit
                 .channel(Channel.ITEM, SlotGroup.of("input", BIOMASS), SlotGroup.of("output", WASTE_OUT))
                 .channel(Channel.FLUID).channel(Channel.ENERGY)
                 .defaultPreset(SidePreset.PROCESSOR)
+                // Output-only fluid: it leaves on every face and nothing can be piped in, so a pipe can
+                // never fill the tank with a fluid it cannot use.
+                .preset(Channel.FLUID, SidePreset.STORAGE)
+                .allow(Channel.FLUID, SideMode.INPUT, false).allow(Channel.FLUID, SideMode.IO, false)
                 .allow(Channel.ENERGY, SideMode.OUTPUT, false).build())
                 .withItems(() -> this).withFluid(this::getFluid);
     }
@@ -207,6 +221,7 @@ public final class BiofuelConverterBlockEntity extends AbstractMachineBlockEntit
         output.putInt("Progress", progress);
         output.putInt("Cycles", cycles);
         SideConfigMigration.save(output);
+        SideConfigMigration.saveFluidLayout(output);
     }
     //? if >=1.21.6 {
     @Override protected void loadAdditional(ValueInput input) {
@@ -217,6 +232,7 @@ public final class BiofuelConverterBlockEntity extends AbstractMachineBlockEntit
         ValueInput input = ValueInput.of(tag, registries);
     *///?}
         SideConfigMigration.load(this, input);
+        SideConfigMigration.loadFluidLayout(this, input, SideMode.OUTPUT, false);
         //? if >=1.21.6 {
         ContainerHelper.loadAllItems(input, items);
         //?} else {

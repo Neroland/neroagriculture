@@ -230,6 +230,7 @@ public final class CropTowerControllerBlockEntity extends AbstractMachineBlockEn
         super(ModBlockEntities.CROP_TOWER_CONTROLLER.get(), pos, state, AgricultureConfig.MACHINE_ENERGY_CAPACITY.get(),
                 AgricultureConfig.MACHINE_ENERGY_RATE.get(), 0, stack -> null);
         this.nutrient = new FluidBuffer(AgricultureConfig.MACHINE_FLUID_CAPACITY.get(), this::setChanged);
+        this.nutrientView = new za.co.neroland.neroagriculture.fluid.NutrientOnlyTank(this.nutrient);
         int capacity = TowerShape.capacity(AgricultureConfig.TOWER_MAX_HEIGHT.get(), AgricultureConfig.TOWER_SLOTS_PER_LAYER.get());
         this.slots = new TowerSlot[Math.max(1, capacity)];
         for (int i = 0; i < slots.length; i++) slots[i] = new TowerSlot();
@@ -238,12 +239,20 @@ public final class CropTowerControllerBlockEntity extends AbstractMachineBlockEn
                         SlotGroup.of("output", OUTPUT_START, 5, 6, 7, 8, 9))
                 .channel(Channel.FLUID).channel(Channel.ENERGY)
                 .defaultPreset(SidePreset.PROCESSOR)
-                .allow(Channel.ENERGY, SideMode.OUTPUT, false).build())
+                // Nutrient goes in through every face, the bottom included, so a duct run underneath works.
+                .preset(Channel.FLUID, SidePreset.ALL_INPUT)
+                .allow(Channel.ENERGY, SideMode.OUTPUT, false)
+                // Nutrient is consumed here, never handed on: without these the bottom face defaulted to
+                // fluid output and a duct touching it drained the tower.
+                .allow(Channel.FLUID, SideMode.OUTPUT, false).allow(Channel.FLUID, SideMode.IO, false).build())
                 .withItems(() -> this).withFluid(this::getFluid);
         this.workTimer = 1 + AreaWork.phaseOffset(pos, AgricultureConfig.AUTOMATION_INTERVAL.get());
     }
 
-    public NeroFluidStorage getFluid() { return nutrient; }
+    private final za.co.neroland.neroagriculture.fluid.NutrientOnlyTank nutrientView;
+
+    /** What pipes, buckets and side config see: accepts Nutrient only. */
+    public NeroFluidStorage getFluid() { return nutrientView; }
     public boolean formed() { return formed; }
     public int height() { return height; }
 
@@ -560,6 +569,7 @@ public final class CropTowerControllerBlockEntity extends AbstractMachineBlockEn
             output.putInt("S" + i + "Gf", slot.genetics().foodPotency());
         }
         SideConfigMigration.save(output);
+        SideConfigMigration.saveFluidLayout(output);
     }
 
     //? if >=1.21.6 {
@@ -571,6 +581,7 @@ public final class CropTowerControllerBlockEntity extends AbstractMachineBlockEn
         ValueInput input = ValueInput.of(tag, registries);
     *///?}
         SideConfigMigration.load(this, input);
+        SideConfigMigration.loadFluidLayout(this, input, SideMode.INPUT, false);
         owner = za.co.neroland.neroagriculture.automation.AutomationOwner.load(input);
         //? if >=1.21.6 {
         ContainerHelper.loadAllItems(input, items);
@@ -578,7 +589,7 @@ public final class CropTowerControllerBlockEntity extends AbstractMachineBlockEn
         /*ContainerHelper.loadAllItems(input.tag(), items, input.registries());
         *///?}
         Fluid fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(input.getStringOr("NutrientFluid", "minecraft:empty")));
-        nutrient.setRaw(fluid == null ? Fluids.EMPTY : fluid, input.getIntOr("NutrientAmount", 0));
+        za.co.neroland.neroagriculture.fluid.NutrientOnlyTank.load(nutrient, fluid, input.getIntOr("NutrientAmount", 0));
         height = Math.max(0, input.getIntOr("Height", 0));
         cursor = Math.max(0, input.getIntOr("Cursor", 0));
         formed = TowerShape.valid(height, AgricultureConfig.TOWER_MIN_HEIGHT.get(), AgricultureConfig.TOWER_MAX_HEIGHT.get());

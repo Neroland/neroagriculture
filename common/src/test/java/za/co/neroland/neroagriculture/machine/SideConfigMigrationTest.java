@@ -82,6 +82,94 @@ class SideConfigMigrationTest {
         assertEquals(SideMode.DISABLED, config.mode(Channel.ENERGY, RelativeFace.FRONT));
     }
 
+    @Test
+    void bioreactorPutsNutrientOutOnEveryFaceAndTakesNothingIn() {
+        SideConfig config = bioreactor();
+        for (RelativeFace face : RelativeFace.VALUES) {
+            assertEquals(SideMode.OUTPUT, config.mode(Channel.FLUID, face), "fluid face " + face);
+        }
+        assertTrue(config.get(Channel.FLUID).autoEject());
+        assertFalse(config.get(Channel.FLUID).isAllowed(SideMode.INPUT));
+        assertFalse(config.get(Channel.FLUID).isAllowed(SideMode.IO));
+    }
+
+    @Test
+    void consumersTakeNutrientOnEveryFaceAndNeverGiveItBack() {
+        for (SideConfig config : new SideConfig[] {growBed(), cropTower()}) {
+            for (RelativeFace face : RelativeFace.VALUES) {
+                assertEquals(SideMode.INPUT, config.mode(Channel.FLUID, face), "fluid face " + face);
+            }
+            assertFalse(config.get(Channel.FLUID).isAllowed(SideMode.OUTPUT));
+            assertFalse(config.get(Channel.FLUID).isAllowed(SideMode.IO));
+        }
+    }
+
+    @Test
+    void placedBioreactorsMoveToTheNewLayoutOnce() {
+        // A Bioreactor saved by 0.11.0: PROCESSOR fluid faces, fluid out of the bottom only.
+        SideConfig old = SideConfig.builder().channel(Channel.FLUID).channel(Channel.ENERGY)
+                .defaultPreset(SidePreset.PROCESSOR).allow(Channel.ENERGY, SideMode.OUTPUT, false).build();
+        SideConfig config = bioreactor();
+        config.applyPacked(old.packAll());
+        // Loading clamps the five old INPUT faces (now forbidden) to DISABLED: only the migration rescues them.
+        assertEquals(SideMode.DISABLED, config.mode(Channel.FLUID, RelativeFace.TOP));
+        assertEquals(SideMode.OUTPUT, config.mode(Channel.FLUID, RelativeFace.BOTTOM));
+
+        assertTrue(SideConfigMigration.applyFluidLayout(config, 0, SideMode.OUTPUT, true));
+        for (RelativeFace face : RelativeFace.VALUES) {
+            assertEquals(SideMode.OUTPUT, config.mode(Channel.FLUID, face), "fluid face " + face);
+        }
+        assertTrue(config.get(Channel.FLUID).autoEject());
+
+        // Later player choices survive.
+        config.setMode(Channel.FLUID, RelativeFace.TOP, SideMode.DISABLED);
+        assertFalse(SideConfigMigration.applyFluidLayout(config, SideConfigMigration.FLUID_LAYOUT_VERSION,
+                SideMode.OUTPUT, true));
+        assertEquals(SideMode.DISABLED, config.mode(Channel.FLUID, RelativeFace.TOP));
+    }
+
+    @Test
+    void placedBedsStartTakingNutrientThroughTheBottom() {
+        SideConfig config = growBed();
+        config.setMode(Channel.FLUID, RelativeFace.BOTTOM, SideMode.DISABLED); // the 0.11.0 default
+        assertTrue(SideConfigMigration.applyFluidLayout(config, 0, SideMode.INPUT, false));
+        assertEquals(SideMode.INPUT, config.mode(Channel.FLUID, RelativeFace.BOTTOM));
+    }
+
+    /** The Bioreactor's declared surface (lifesupport.BioreactorBlockEntity). */
+    private static SideConfig bioreactor() {
+        return SideConfig.builder()
+                .channel(Channel.ITEM, SlotGroup.of("input", 0), SlotGroup.of("output", 1))
+                .channel(Channel.FLUID).channel(Channel.ENERGY)
+                .defaultPreset(SidePreset.PROCESSOR)
+                .preset(Channel.FLUID, SidePreset.STORAGE)
+                .allow(Channel.FLUID, SideMode.INPUT, false).allow(Channel.FLUID, SideMode.IO, false)
+                .autoEject(Channel.FLUID, true)
+                .allow(Channel.ENERGY, SideMode.OUTPUT, false).build();
+    }
+
+    /** The grow bed's declared surface (crop.GrowBedBlockEntity). */
+    private static SideConfig growBed() {
+        return SideConfig.builder()
+                .channel(Channel.ITEM, SlotGroup.of("input", 0), SlotGroup.of("output", 1, 2, 3, 4))
+                .channel(Channel.ENERGY).channel(Channel.FLUID)
+                .defaultPreset(SidePreset.PROCESSOR)
+                .preset(Channel.FLUID, SidePreset.ALL_INPUT)
+                .allow(Channel.ENERGY, SideMode.OUTPUT, false).allow(Channel.ENERGY, SideMode.IO, false)
+                .allow(Channel.FLUID, SideMode.OUTPUT, false).allow(Channel.FLUID, SideMode.IO, false).build();
+    }
+
+    /** The crop tower controller's declared surface (tower.CropTowerControllerBlockEntity). */
+    private static SideConfig cropTower() {
+        return SideConfig.builder()
+                .channel(Channel.ITEM, SlotGroup.of("input", 0, 1, 2, 3), SlotGroup.of("output", 4, 5, 6, 7, 8, 9))
+                .channel(Channel.FLUID).channel(Channel.ENERGY)
+                .defaultPreset(SidePreset.PROCESSOR)
+                .preset(Channel.FLUID, SidePreset.ALL_INPUT)
+                .allow(Channel.ENERGY, SideMode.OUTPUT, false)
+                .allow(Channel.FLUID, SideMode.OUTPUT, false).allow(Channel.FLUID, SideMode.IO, false).build();
+    }
+
     /** The Foundation Machine's declared surface, mirrored here without the game. */
     private static SideConfig foundationMachine() {
         return SideConfig.builder()

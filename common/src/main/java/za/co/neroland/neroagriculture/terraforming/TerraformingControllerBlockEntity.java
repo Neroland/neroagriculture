@@ -62,13 +62,21 @@ public final class TerraformingControllerBlockEntity extends AbstractMachineBloc
         super(ModBlockEntities.TERRAFORMING_CONTROLLER.get(), pos, state, AgricultureConfig.MACHINE_ENERGY_CAPACITY.get(),
                 AgricultureConfig.MACHINE_ENERGY_RATE.get(), 0, stack -> null);
         this.nutrient = new FluidBuffer(AgricultureConfig.MACHINE_FLUID_CAPACITY.get(), this::setChanged);
+        this.nutrientView = new za.co.neroland.neroagriculture.fluid.NutrientOnlyTank(this.nutrient);
         installSideConfig(SideConfig.builder().channel(Channel.ENERGY).channel(Channel.FLUID)
                 .defaultPreset(SidePreset.PROCESSOR)
-                .allow(Channel.ENERGY, SideMode.OUTPUT, false).allow(Channel.FLUID, SideMode.OUTPUT, false).build())
+                // Nutrient goes in through every face, the bottom included, so a duct run underneath works.
+                .preset(Channel.FLUID, SidePreset.ALL_INPUT)
+                .allow(Channel.ENERGY, SideMode.OUTPUT, false).allow(Channel.FLUID, SideMode.OUTPUT, false)
+                // IO would let a duct drain the tank; the bottom face clamped to IO before this.
+                .allow(Channel.FLUID, SideMode.IO, false).build())
                 .withFluid(this::getFluid);
     }
 
-    public NeroFluidStorage getFluid() { return nutrient; }
+    private final za.co.neroland.neroagriculture.fluid.NutrientOnlyTank nutrientView;
+
+    /** What pipes, buckets and side config see: accepts Nutrient only. */
+    public NeroFluidStorage getFluid() { return nutrientView; }
     public TerraformingStage stage() { return stage; }
     public int progress() { return progress; }
 
@@ -255,6 +263,7 @@ public final class TerraformingControllerBlockEntity extends AbstractMachineBloc
         output.putInt("Progress", progress);
         AutomationOwner.save(output, owner);
         SideConfigMigration.save(output);
+        SideConfigMigration.saveFluidLayout(output);
     }
 
     //? if >=1.21.6 {
@@ -266,8 +275,9 @@ public final class TerraformingControllerBlockEntity extends AbstractMachineBloc
         ValueInput input = ValueInput.of(tag, registries);
     *///?}
         SideConfigMigration.load(this, input);
+        SideConfigMigration.loadFluidLayout(this, input, SideMode.INPUT, false);
         Fluid fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(input.getStringOr("NutrientFluid", "minecraft:empty")));
-        nutrient.setRaw(fluid == null ? Fluids.EMPTY : fluid, input.getIntOr("NutrientAmount", 0));
+        za.co.neroland.neroagriculture.fluid.NutrientOnlyTank.load(nutrient, fluid, input.getIntOr("NutrientAmount", 0));
         seeded = input.getBooleanOr("Seeded", false);
         progress = Math.max(0, input.getIntOr("Progress", 0));
         owner = AutomationOwner.load(input);

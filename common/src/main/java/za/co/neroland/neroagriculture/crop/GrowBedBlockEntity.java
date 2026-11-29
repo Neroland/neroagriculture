@@ -68,11 +68,14 @@ public final class GrowBedBlockEntity extends AbstractMachineBlockEntity
         super(ModBlockEntities.GROW_BED.get(), pos, state, AgricultureConfig.MACHINE_ENERGY_CAPACITY.get(),
                 AgricultureConfig.MACHINE_ENERGY_RATE.get(), 0, stack -> null);
         this.nutrient = new FluidBuffer(AgricultureConfig.MACHINE_FLUID_CAPACITY.get(), this::setChanged);
+        this.nutrientView = new za.co.neroland.neroagriculture.fluid.NutrientOnlyTank(this.nutrient);
         installSideConfig(SideConfig.builder()
                 .channel(Channel.ITEM, za.co.neroland.nerolandcore.sideconfig.SlotGroup.of("input", SEED_SLOT),
                         za.co.neroland.nerolandcore.sideconfig.SlotGroup.of("output", 1, 2, 3, 4))
                 .channel(Channel.ENERGY).channel(Channel.FLUID)
                 .defaultPreset(SidePreset.PROCESSOR)
+                // Nutrient goes in through every face, the bottom included, so a duct run underneath works.
+                .preset(Channel.FLUID, SidePreset.ALL_INPUT)
                 .allow(Channel.ENERGY, SideMode.OUTPUT, false).allow(Channel.ENERGY, SideMode.IO, false)
                 .allow(Channel.FLUID, SideMode.OUTPUT, false).allow(Channel.FLUID, SideMode.IO, false).build())
                 .withItems(() -> this).withFluid(this::getFluid);
@@ -238,7 +241,10 @@ public final class GrowBedBlockEntity extends AbstractMachineBlockEntity
     public FragmentTier tier() {
         return getBlockState().getBlock() instanceof GrowBedBlock bed ? bed.tier() : FragmentTier.FORGITE;
     }
-    public NeroFluidStorage getFluid() { return nutrient; }
+    private final za.co.neroland.neroagriculture.fluid.NutrientOnlyTank nutrientView;
+
+    /** What pipes, buckets and side config see: accepts Nutrient only. */
+    public NeroFluidStorage getFluid() { return nutrientView; }
     public boolean hasGrowthResources() {
         int energyCost = AgricultureConfig.GROW_BED_ENERGY_COST.get();
         int fluidCost = AgricultureConfig.GROW_BED_NUTRIENT_COST.get();
@@ -318,6 +324,7 @@ public final class GrowBedBlockEntity extends AbstractMachineBlockEntity
         saveDose(output, "Yield", yieldDose);
         za.co.neroland.neroagriculture.automation.AutomationOwner.save(output, owner);
         SideConfigMigration.save(output);
+        SideConfigMigration.saveFluidLayout(output);
     }
 
     private static void saveDose(ValueOutput output, String key, @org.jetbrains.annotations.Nullable FertiliserDose dose) {
@@ -334,6 +341,7 @@ public final class GrowBedBlockEntity extends AbstractMachineBlockEntity
         ValueInput input = ValueInput.of(tag, registries);
     *///?}
         SideConfigMigration.load(this, input);
+        SideConfigMigration.loadFluidLayout(this, input, SideMode.INPUT, false);
         //? if >=1.21.6 {
         ContainerHelper.loadAllItems(input, items);
         //?} else {
@@ -341,7 +349,7 @@ public final class GrowBedBlockEntity extends AbstractMachineBlockEntity
         *///?}
         Fluid fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(
                 input.getStringOr("NutrientFluid", "minecraft:empty")));
-        nutrient.setRaw(fluid == null ? Fluids.EMPTY : fluid, input.getIntOr("NutrientAmount", 0));
+        za.co.neroland.neroagriculture.fluid.NutrientOnlyTank.load(nutrient, fluid, input.getIntOr("NutrientAmount", 0));
         speedDose = loadDose(input, "Speed", FertiliserType.SPEED);
         yieldDose = loadDose(input, "Yield", FertiliserType.YIELD);
         owner = za.co.neroland.neroagriculture.automation.AutomationOwner.load(input);

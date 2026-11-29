@@ -10,8 +10,10 @@ Machines publish channels for the resources they use:
 - **Item** — split into input and output slot groups. The Planter accepts seeds as input; the Harvester
   offers produce as output; the Fertiliser Processor takes Biomass/Crop Waste in and gives Fertiliser out.
 - **Energy (NF)** — machines accept Nero Flux but never push it back out.
-- **Fluid** — the Bioreactor offers Nutrient fluid as output; powered grow beds, the greenhouse controller,
-  crop towers and the terraforming controller accept it. See [Nutrient Fluid](Nutrient-Fluid.md).
+- **Fluid** — the Bioreactor and Biofuel Converter output their fluid on every face and accept none; the
+  Bioreactor also pushes Nutrient into touching machines. Powered grow beds, the greenhouse controller,
+  crop towers and the terraforming controller accept Nutrient (and only Nutrient) on every face and never
+  give it back. See [Nutrient Fluid](Nutrient-Fluid.md) for which pipe carries what.
 
 ## Faces and direction
 

@@ -8,8 +8,14 @@ gate, the wrong grow-bed tier, low light, a hostile environment needing a
 
 **Where do I get Nutrient fluid for my grow beds?**
 Craft a **Bioreactor** (shown as Oxygen Plant before 0.11.0), power it and feed it Biomass (3 Wheat + 1 Kelp).
-Then pipe the fluid into your beds or carry it with a bucket. Territe beds need none. See
-[Nutrient Fluid](Nutrient-Fluid.md).
+Place beds against it, pipe the fluid in with a Universal or Fluid Duct, or carry it with a bucket.
+Territe beds need none. See [Nutrient Fluid](Nutrient-Fluid.md).
+
+**My ducts are not moving Nutrient. What do I check?**
+Open the Bioreactor: its tank bar and status text show whether it is making Nutrient and whether it is
+leaving. Then follow the pipe checks in [Nutrient Fluid](Nutrient-Fluid.md#troubleshooting). The most
+common causes are an Item Duct or Energy Cable used for fluid, a duct face set to Disabled, or a duct
+fluid filter holding the wrong sample.
 
 **Do I need a greenhouse?**
 Only when the world is hostile (Nether, End, terraformable regions) or the crop's tier is at/above the

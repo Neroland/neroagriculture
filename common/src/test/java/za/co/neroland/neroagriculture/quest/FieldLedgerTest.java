@@ -46,8 +46,12 @@ class FieldLedgerTest {
         JsonObject objective = quest.getAsJsonArray("objectives").get(0).getAsJsonObject();
         assertEquals("neroquests:craft_item", objective.get("type").getAsString());
         assertEquals("neroagriculture:oxygen_plant", objective.get("item").getAsString());
-        JsonObject recipe = resource("data/neroagriculture/recipe/oxygen_plant.json");
-        assertEquals("neroagriculture:oxygen_plant", recipe.getAsJsonObject("result").get("id").getAsString());
+        // Minecraft before 1.21 reads recipes from the plural "recipes" folder; legacy cells ship that layout.
+        JsonObject recipe = resourceEither("data/neroagriculture/recipe/oxygen_plant.json",
+                "data/neroagriculture/recipes/oxygen_plant.json");
+        JsonObject result = recipe.getAsJsonObject("result");
+        // Before 1.20.5 a recipe result names its item under "item" rather than "id".
+        assertEquals("neroagriculture:oxygen_plant", (result.has("id") ? result.get("id") : result.get("item")).getAsString());
         assertEquals("Bioreactor", translations.get("block.neroagriculture.oxygen_plant").getAsString());
         for (String key : new String[] {"tooltip.neroagriculture.guide.bioreactor", "tooltip.neroagriculture.guide.bioreactor.more",
                 "tooltip.neroagriculture.guide.powered_grow_bed.more", "message.neroagriculture.bucket.not_enough_nutrient",
@@ -61,6 +65,10 @@ class FieldLedgerTest {
 
     @Test void missingQuestDataFailsClearly() {
         assertThrows(IllegalStateException.class, () -> resource("missing/quest.json"));
+    }
+
+    private static JsonObject resourceEither(String path, String legacyPath) {
+        return FieldLedgerTest.class.getClassLoader().getResource(path) != null ? resource(path) : resource(legacyPath);
     }
 
     private static JsonObject resource(String path) {

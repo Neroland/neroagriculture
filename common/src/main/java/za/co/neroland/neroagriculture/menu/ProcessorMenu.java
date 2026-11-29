@@ -16,12 +16,15 @@ import za.co.neroland.neroagriculture.registry.ModMenuTypes;
 
 /**
  * Shared processing-machine menu used by the Bioreactor and Biofuel Converter (one input + one
- * output) and the Fertiliser Processor (two inputs + one output). Data slots: progress, max, energy.
+ * output) and the Fertiliser Processor (two inputs + one output). Data slots: progress, max, energy,
+ * tank fill, idle status, tank fluid kind; then exact energy and tank amounts as split pairs. The
+ * Fertiliser Processor has no tank and leaves the tank slots at zero.
  */
 public final class ProcessorMenu extends AbstractContainerMenu {
-    public static final int DATA_COUNT = 3;
-    /** The fraction slots plus exact energy stored / capacity as split pairs (gauge tooltips). */
-    public static final int SYNCED_COUNT = DATA_COUNT + GaugeData.splitSlots(2);
+    public static final int DATA_COUNT = 6;
+    /** The plain slots plus exact energy and tank stored / capacity as split pairs (gauge tooltips). */
+    public static final int SYNCED_COUNT = DATA_COUNT + GaugeData.splitSlots(4);
+
     private final Container machine;
     private final ContainerData data;
     private final BlockPos blockPos;
@@ -75,6 +78,16 @@ public final class ProcessorMenu extends AbstractContainerMenu {
     public long energyStored() { return GaugeData.join(data.get(DATA_COUNT), data.get(DATA_COUNT + 1)); }
     /** Exact energy capacity. */
     public long energyCapacity() { return GaugeData.join(data.get(DATA_COUNT + 2), data.get(DATA_COUNT + 3)); }
+    /** Tank fill, 0..GaugeData.SCALE. */
+    public int fluid() { return data.get(3); }
+    /** One of the {@link ConverterStatus} {@code STATUS_*} codes. */
+    public int status() { return data.get(4); }
+    /** One of the {@link ConverterStatus} {@code FLUID_*} codes; {@code FLUID_NONE} without a tank. */
+    public int fluidKind() { return data.get(5); }
+    /** Exact tank amount in mB. */
+    public long fluidStored() { return GaugeData.join(data.get(DATA_COUNT + 4), data.get(DATA_COUNT + 5)); }
+    /** Exact tank capacity in mB. */
+    public long fluidCapacity() { return GaugeData.join(data.get(DATA_COUNT + 6), data.get(DATA_COUNT + 7)); }
 
     @Override public ItemStack quickMoveStack(Player player, int index) {
         int machineSlots = inputCount + 1;

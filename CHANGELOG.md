@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-11-29
+
+### Fixed
+
+- Ducts now move Nutrient from the Bioreactor to grow beds. The Bioreactor used to let fluid out only through
+  its bottom face, so a duct on any other side got nothing, and grow beds took no fluid through their bottom
+  face, so a duct run under a row of beds did nothing either. The Bioreactor now outputs on every face, and
+  beds, the greenhouse controller, crop towers and the terraforming controller accept Nutrient on every face.
+- Nutrient no longer leaks back out of crop towers or terraforming controllers. Their bottom face defaulted to
+  fluid output, so a duct touching it drained them.
+- A pipe can no longer fill a machine with a fluid it cannot use. The Bioreactor and Biofuel Converter accept no
+  fluid at all now, and the Nutrient consumers accept only Nutrient. Before, any fluid could get into an empty
+  tank, and the machine stopped working until it was broken. Tanks that already hold the wrong fluid are emptied
+  when the world loads, except the Bioreactor's and Biofuel Converter's, which can now be piped out.
+- The 0.11.0 quest test failed on the Minecraft 1.20.x NeoForge builds, which ship recipes in the older
+  `recipes` folder.
+
+### Added
+
+- The Bioreactor pushes Nutrient into any machine touching it, so a bed placed against it needs no pipe. You can
+  turn this off in its side configuration.
+- The Bioreactor and Biofuel Converter screens show their tank, with a hover tooltip that says whether it is
+  filling or draining, and say why the machine is idle: needs Biomass, needs power, tank full, waste slot full,
+  or wrong fluid in tank.
+- The Nutrient Fluid wiki page has a table of which NeroLogistics pipe carries what, how to set duct faces and
+  filters, and a troubleshooting checklist for a Bioreactor that is running while the beds stay empty.
+
+### Changed
+
+- Bioreactors, Biofuel Converters, grow beds, greenhouse controllers, crop towers and terraforming controllers
+  placed before 0.11.1 move to the new fluid face layout once, when the world loads. Fluid faces you change after
+  that are kept. Item and power faces are not touched.
+
 ## [0.11.0] - 2026-11-29
 
 ### Added
