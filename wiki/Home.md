@@ -46,6 +46,7 @@ See [Resource-seed economy](Resource-Seed-Economy.md) for the full walkthrough.
 - [Resource crops](Resource-Crops.md)
 - [Resource fragment](Resource-Fragment.md)
 - [Grow beds](Grow-Beds.md)
+- [Nutrient fluid (Bioreactor)](Nutrient-Fluid.md)
 - [Growth conditions](Growth-Conditions.md)
 - [Fabrication chain](Fabrication-Chain.md)
 - [Seed research](Seed-Research.md)

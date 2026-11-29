@@ -55,6 +55,9 @@ public final class TerraformingControllerBlock extends BaseEntityBlock {
     private net.minecraft.world.InteractionResult useItemOnLegacy(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
     *///?}
+        net.minecraft.world.InteractionResult bucket = za.co.neroland.neroagriculture.fluid.NutrientBuckets.use(
+                stack, level, pos, player, hand);
+        if (bucket != null) return bucket;
         if (!stack.is(ModItems.TERRAFORMING_SEED.get())) return useWithoutItem(state, level, pos, player, hit);
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer

@@ -6,6 +6,11 @@ gate, the wrong grow-bed tier, low light, a hostile environment needing a
 [greenhouse](Greenhouse-Construction.md), or a powered bed out of NF/nutrient. See
 [Growth Conditions](Growth-Conditions.md).
 
+**Where do I get Nutrient fluid for my grow beds?**
+Craft a **Bioreactor** (shown as Oxygen Plant before 0.11.0), power it and feed it Biomass (3 Wheat + 1 Kelp).
+Then pipe the fluid into your beds or carry it with a bucket. Territe beds need none. See
+[Nutrient Fluid](Nutrient-Fluid.md).
+
 **Do I need a greenhouse?**
 Only when the world is hostile (Nether, End, terraformable regions) or the crop's tier is at/above the
 configured controlled-environment threshold. Earth-tier crops grow in the open on a safe world.

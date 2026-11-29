@@ -101,6 +101,9 @@ public final class GrowBedBlock extends BaseEntityBlock {
             net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
             net.minecraft.world.phys.BlockHitResult hit) {
     *///?}
+        net.minecraft.world.InteractionResult bucket = za.co.neroland.neroagriculture.fluid.NutrientBuckets.use(
+                stack, level, pos, player, hand);
+        if (bucket != null) return bucket;
         boolean speed = stack.is(za.co.neroland.neroagriculture.registry.ModItems.SPEED_FERTILISER.get());
         boolean yield = stack.is(za.co.neroland.neroagriculture.registry.ModItems.YIELD_FERTILISER.get());
         if (speed || yield) {

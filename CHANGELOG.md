@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-11-29
+
+### Added
+
+- Buckets work with Nutrient fluid. Use an empty bucket on the Bioreactor to draw a Nutrient Bucket, and use a
+  Nutrient Bucket on a grow bed, greenhouse controller, crop tower controller or terraforming controller to tip in
+  1,000 mB. Only whole buckets move; when there is not enough fluid or room, the action bar says so. Before this,
+  beds could only be fed by pipe, and the Nutrient Bucket could not be filled or emptied into a machine.
+- The Bioreactor and powered grow bed tooltips say where Nutrient comes from and how to move it.
+- A Field Ledger quest, **Feeding the Beds**: craft a Bioreactor. Biomass Stock unlocks it.
+- A Nutrient Fluid wiki page covering who uses it, how to make it, how to move it and what to check when a bed
+  runs dry. Grow Beds, FAQ, Crafting Recipes, Side Configuration, Oxygen and Life Support and NeroQuests
+  Integration link to it.
+
+### Changed
+
+- The Oxygen Plant is now called the **Bioreactor**, which is what it does: it turns Biomass into Nutrient fluid.
+  The block id stays `neroagriculture:oxygen_plant`, so placed machines, recipes and datapacks keep working.
+- A grow bed out of Nutrient now reads "No nutrient (from a Bioreactor)".
+
 ## [0.10.0] - 2026-11-27
 
 ### Added

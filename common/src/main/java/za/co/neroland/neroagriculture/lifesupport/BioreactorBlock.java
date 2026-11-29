@@ -52,6 +52,9 @@ public final class BioreactorBlock extends BaseEntityBlock {
             BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.player.Player player,
             net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
     *///?}
+        net.minecraft.world.InteractionResult bucket = za.co.neroland.neroagriculture.fluid.NutrientBuckets.use(
+                stack, level, pos, player, hand);
+        if (bucket != null) return bucket;
         return useWithoutItem(state, level, pos, player, hit);
     }
 

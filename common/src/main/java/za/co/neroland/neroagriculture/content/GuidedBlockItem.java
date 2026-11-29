@@ -31,9 +31,8 @@ public final class GuidedBlockItem extends BlockItem {
         Consumer<Component> tooltip = lines::add;
     *///?}
         if (guideKey != null) tooltip.accept(Component.translatable(guideKey).withStyle(ChatFormatting.GRAY));
-        if ("tooltip.neroagriculture.guide.seed_synthesizer".equals(guideKey)) {
-            tooltip.accept(Component.translatable("tooltip.neroagriculture.guide.seed_synthesizer.more")
-                    .withStyle(ChatFormatting.GRAY));
+        if (BlockGuidance.hasMore(guideKey)) {
+            tooltip.accept(Component.translatable(guideKey + ".more").withStyle(ChatFormatting.GRAY));
         }
     }
 }

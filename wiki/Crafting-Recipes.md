@@ -46,7 +46,7 @@ NeroFlux source. Place a Field Generator next to it and fuel it with coal or cha
 | --- | --- | --- |
 | Genetics Station | `FGF` / `IBI` / `IRI` | `G` Glass, `B` Brewing Stand |
 | Pollination Beacon | `FHF` / `IGI` / `IRI` | `H` Honeycomb, `G` Glowstone Dust |
-| Oxygen Plant | `FKF` / `IGI` / `IRI` | `K` Kelp, `G` Glass |
+| Bioreactor (makes [Nutrient fluid](Nutrient-Fluid.md)) | `FKF` / `IGI` / `IRI` | `K` Kelp, `G` Glass |
 | Biofuel Converter | `FMF` / `ICI` / `IRI` | `M` Biomass, `C` Cauldron |
 
 ## Orbite tier

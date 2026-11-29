@@ -102,6 +102,11 @@
       "quest": "neroagriculture:field_ledger/living_resource",
       "x": 8,
       "y": 6
+    },
+    {
+      "quest": "neroagriculture:field_ledger/feeding_the_beds",
+      "x": 2,
+      "y": 8
     }
   ]
 }

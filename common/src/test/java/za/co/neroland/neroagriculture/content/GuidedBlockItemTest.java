@@ -18,11 +18,15 @@ class GuidedBlockItemTest {
         var language = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
         for (String name : new String[] {"field_generator", "fragment_extractor", "seed_research_bench",
                 "seed_synthesizer", "territe_grow_bed", "forgite_grow_bed", "orbite_grow_bed",
-                "colonite_grow_bed", "voidite_grow_bed"}) {
+                "colonite_grow_bed", "voidite_grow_bed", "oxygen_plant"}) {
             String key = BlockGuidance.guideKey(name);
             assertNotNull(key, name);
             assertTrue(language.has(key), key);
             assertTrue(language.get(key).getAsString().length() <= 65, key);
+            if (BlockGuidance.hasMore(key)) {
+                assertTrue(language.has(key + ".more"), key + ".more");
+                assertTrue(language.get(key + ".more").getAsString().length() <= 65, key + ".more");
+            }
         }
         assertTrue(language.has("tooltip.neroagriculture.guide.seed_synthesizer.more"));
         assertEquals(BlockGuidance.guideKey("forgite_grow_bed"), BlockGuidance.guideKey("voidite_grow_bed"));

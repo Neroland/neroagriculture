@@ -34,6 +34,31 @@ class FieldLedgerTest {
         }
     }
 
+    @Test void nutrientQuestPointsAtTheCraftableBioreactor() {
+        JsonObject chapter = resource("data/neroagriculture/neroquests/chapters/field_ledger.json");
+        JsonObject translations = resource("assets/neroagriculture/lang/en_us.json");
+        Set<String> listed = new HashSet<>();
+        chapter.getAsJsonArray("quests").forEach(entry -> listed.add(entry.getAsJsonObject().get("quest").getAsString()));
+        assertTrue(listed.contains("neroagriculture:field_ledger/feeding_the_beds"));
+        JsonObject quest = resource("data/neroagriculture/neroquests/quests/field_ledger/feeding_the_beds.json");
+        assertTrue(translations.has(quest.get("title").getAsString()));
+        assertTrue(translations.has(quest.get("description").getAsString()));
+        JsonObject objective = quest.getAsJsonArray("objectives").get(0).getAsJsonObject();
+        assertEquals("neroquests:craft_item", objective.get("type").getAsString());
+        assertEquals("neroagriculture:oxygen_plant", objective.get("item").getAsString());
+        JsonObject recipe = resource("data/neroagriculture/recipe/oxygen_plant.json");
+        assertEquals("neroagriculture:oxygen_plant", recipe.getAsJsonObject("result").get("id").getAsString());
+        assertEquals("Bioreactor", translations.get("block.neroagriculture.oxygen_plant").getAsString());
+        for (String key : new String[] {"tooltip.neroagriculture.guide.bioreactor", "tooltip.neroagriculture.guide.bioreactor.more",
+                "tooltip.neroagriculture.guide.powered_grow_bed.more", "message.neroagriculture.bucket.not_enough_nutrient",
+                "message.neroagriculture.bucket.tank_full"}) {
+            assertTrue(translations.has(key), key);
+        }
+        String guide = za.co.neroland.neroagriculture.content.BlockGuidance.guideKey("oxygen_plant");
+        assertEquals("tooltip.neroagriculture.guide.bioreactor", guide);
+        assertTrue(za.co.neroland.neroagriculture.content.BlockGuidance.hasMore(guide));
+    }
+
     @Test void missingQuestDataFailsClearly() {
         assertThrows(IllegalStateException.class, () -> resource("missing/quest.json"));
     }

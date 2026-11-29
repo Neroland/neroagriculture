@@ -6,7 +6,7 @@ installed the chapter appears in the quest book; without it the files are simply
 
 ## Chapter: Field Ledger
 
-Chapter id `neroagriculture:field_ledger`, 20 quests, all player-scope except Green World.
+Chapter id `neroagriculture:field_ledger`, 21 quests, all player-scope except Green World.
 
 | Quest | How to complete it | Leads to |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ Chapter id `neroagriculture:field_ledger`, 20 quests, all player-scope except Gr
 | Heavy Harvest | Craft two Yield Fertiliser | Ledger Opened |
 | Biomass Stock | Craft eight Biomass | Ledger Opened |
 | Nothing Wasted | Craft four Crop Waste | Ledger Opened |
+| Feeding the Beds | Craft a Bioreactor (unlocked by Biomass Stock) | — |
 | Ledger Opened | Finish the five crafts above | Seed Scholar |
 | First Reaping | Harvest a mature NeroAgriculture crop by hand | Under Glass |
 | Seed Scholar | Complete a research on the Seed Research Bench | — |
@@ -29,7 +30,7 @@ Chapter id `neroagriculture:field_ledger`, 20 quests, all player-scope except Gr
 | Green World (server-wide) | Any terraforming project in the world reaches Complete | — |
 
 Rewards are quest XP and NeroQuests currency; First Compost also hands out bone meal. Machine output
-never counts as a craft, so the five crafting quests want the hand-crafted vanilla-ingredient recipes.
+never counts as a craft, so the six crafting quests want the hand-crafted vanilla-ingredient recipes.
 The five introductory objectives check the player's inventory without consuming items; their descriptions
 explain the early loop and they do not depend on the fertiliser branch.
 

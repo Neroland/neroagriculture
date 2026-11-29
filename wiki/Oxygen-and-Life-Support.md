@@ -20,9 +20,9 @@ oxygen figure.
 
 ## The closed loop
 
-The **Bioreactor** (the Oxygen Plant machine) turns farmed **Biomass** into **Nutrient** fluid, spending NF,
+The **Bioreactor** (shown as Oxygen Plant before 0.11.0) turns farmed **Biomass** into **Nutrient** fluid, spending NF,
 and periodically yields a recoverable **Crop Waste** byproduct. The conversion is deliberately lossy, so the
-farm → biomass → nutrient → flora → oxygen loop can never mint net items or energy from nothing. Piping that
+farm → biomass → nutrient → flora → oxygen loop can never mint net items or energy from nothing. Piping or bucketing that
 Nutrient back into powered beds feeds more oxygen flora, which in turn lower the greenhouse's upkeep.
 
 ## Nerospace and standalone
@@ -31,5 +31,5 @@ Greenhouse oxygen is published through a public seam (`OxygenApi`). When Nerospa
 consume those contributions to feed its atmosphere/terraforming truth; standalone there are no consumers and
 the greenhouse simply uses this local life-support model. Nothing here depends on Nerospace being present.
 
-See also: [Greenhouse Construction](Greenhouse-Construction.md), [Genetics](Genetics.md),
+See also: [Nutrient Fluid](Nutrient-Fluid.md), [Greenhouse Construction](Greenhouse-Construction.md), [Genetics](Genetics.md),
 [Fertiliser](Fertiliser.md).

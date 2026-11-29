@@ -7,10 +7,13 @@ When holding a seed, use the top to plant by hand or use a side to open the scre
 | Bed | Supported tier | Growth resources |
 | --- | --- | --- |
 | Territe | Territe | Passive |
-| Forgite | Forgite and below | NF plus nutrient solution |
+| Forgite | Forgite and below | NF plus [nutrient solution](Nutrient-Fluid.md) |
 | Orbite | Orbite and below | NF plus nutrient solution |
 | Colonite | Colonite and below | NF plus nutrient solution |
 | Voidite | Voidite and below | NF plus nutrient solution |
+
+Nutrient solution comes from the **Bioreactor**. Pipe it in, or use a Nutrient Bucket on the bed to tip
+in 1,000 mB. See [Nutrient Fluid](Nutrient-Fluid.md).
 
 Forgite through Voidite beds use Neroland Core's energy and fluid storage contracts. Loader-specific
 capability seams expose input on every side. Stored NF and nutrient solution persist with the block entity

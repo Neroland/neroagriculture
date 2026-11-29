@@ -1,0 +1,26 @@
+{
+  "title": "quest.neroagriculture.field_ledger.feeding_the_beds.title",
+  "description": "quest.neroagriculture.field_ledger.feeding_the_beds.desc",
+  "icon": "neroagriculture:oxygen_plant",
+  "prerequisites": [
+    "neroagriculture:field_ledger/biomass_stock"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:craft_item",
+      "item": "neroagriculture:oxygen_plant",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 40
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 30
+    }
+  ],
+  "scope": "player"
+}
