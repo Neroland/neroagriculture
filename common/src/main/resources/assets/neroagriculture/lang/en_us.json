@@ -289,5 +289,8 @@
   "quest.neroagriculture.field_ledger.vertical_farm.desc": "Stack crop tower frames on a Crop Tower Controller until the tower forms, then open the controller.",
   "quest.neroagriculture.field_ledger.green_world.title": "Green World",
   "quest.neroagriculture.field_ledger.green_world.desc": "Somewhere on this server a terraforming project reached Complete. A whole region now grows in the open air.",
-  "stat.neroagriculture.crops_harvested": "Crops Harvested"
+  "stat.neroagriculture.crops_harvested": "Crops Harvested",
+  "blueprint.neroagriculture.seed_nursery_1": "Seed Nursery I",
+  "blueprint.neroagriculture.seed_nursery_2": "Seed Nursery II",
+  "blueprint.neroagriculture.seed_nursery_3": "Seed Nursery III"
 }

@@ -1,0 +1,74 @@
+{
+  "name": "blueprint.neroagriculture.seed_nursery_1",
+  "category": "farm",
+  "stage": "settled",
+  "priority": 31,
+  "max": 1,
+  "level": 1,
+  "upgrade_to": "neroagriculture:seed_nursery_2",
+  "unlocks": ["nerocolonies:farmer"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 2},
+  "palette": {
+    "#": "neroagriculture:greenhouse_frame",
+    "A": "neroagriculture:greenhouse_glass",
+    "B": "neroagriculture:territe_fragment_block",
+    "C": "nerocolonies:farm_station",
+    "D": "nerolandcore:void_crystal_block",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "#########",
+      "#########",
+      "#D##D####",
+      "#########",
+      "#######D#",
+      "###D#####",
+      "#########"
+    ],
+    [
+      "#########",
+      "#C_BBB__#",
+      "#_______#",
+      "#_______#",
+      "#_______#",
+      "#_______#",
+      "###___###"
+    ],
+    [
+      "#AAAAAAA#",
+      "A_______A",
+      "A_______A",
+      "A_______A",
+      "A_______A",
+      "A_______A",
+      "#A#___#A#"
+    ],
+    [
+      "#AAAAAAA#",
+      "A_______A",
+      "A_______A",
+      "A_______A",
+      "A_______A",
+      "A_______A",
+      "#A#AAA#A#"
+    ],
+    [
+      "#########",
+      "#AAAAAAA#",
+      "#AAAAAAA#",
+      "#AAAAAAA#",
+      "#AAAAAAA#",
+      "#AAAAAAA#",
+      "#########"
+    ]
+  ],
+  "materials": [
+    {"item": "neroagriculture:greenhouse_frame", "count": 56},
+    {"item": "neroagriculture:greenhouse_glass", "count": 35},
+    {"item": "nerolandcore:void_crystal_block", "count": 4},
+    {"item": "neroagriculture:territe_fragment_block", "count": 3},
+    {"item": "nerocolonies:farm_station", "count": 1}
+  ],
+  "rotate": true
+}

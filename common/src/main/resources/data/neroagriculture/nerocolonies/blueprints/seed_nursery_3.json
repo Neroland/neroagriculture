@@ -1,0 +1,98 @@
+{
+  "name": "blueprint.neroagriculture.seed_nursery_3",
+  "category": "farm",
+  "stage": "growing",
+  "priority": 33,
+  "max": 1,
+  "level": 3,
+  "unlocks": ["nerocolonies:farmer"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 3},
+  "palette": {
+    "#": "neroagriculture:colonite_fragment_block",
+    "A": "neroagriculture:crop_tower_frame",
+    "B": "neroagriculture:greenhouse_frame",
+    "C": "neroagriculture:greenhouse_glass",
+    "D": "neroagriculture:orbite_fragment_block",
+    "E": "neroagriculture:territe_fragment_block",
+    "F": "nerocolonies:farm_station",
+    "G": "nerocolonies:hydroponics_station",
+    "H": "nerolandcore:void_crystal_block",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "BBBBBBBBBBBBB",
+      "BBBBBBBBBBBBB",
+      "BHBBHBBHBBBBB",
+      "BBBBBBBBBBBBB",
+      "BBBBBBBBBBHBB",
+      "BBHBBBBBBBBBB",
+      "BBBBBBHBBBBBB",
+      "BHBBBBBBBBBBB",
+      "BBBBBBBBBHBBB",
+      "BBBBHBBBBBBBB",
+      "BBBBBBBBBBBBB"
+    ],
+    [
+      "BBBBBBBBBBBBB",
+      "BA_DDDDDDD_AB",
+      "B___________B",
+      "B_A_#####_A_B",
+      "B___________B",
+      "B__F_EEE___GB",
+      "B___________B",
+      "B___________B",
+      "B___________B",
+      "B___________B",
+      "BBBBB___BBBBB"
+    ],
+    [
+      "BCCCCCCCCCCCB",
+      "CA_________AC",
+      "C___________C",
+      "C_A_______A_C",
+      "C___________C",
+      "C___________C",
+      "C___________C",
+      "C___________C",
+      "C___________C",
+      "C___________C",
+      "BCCCB___BCCCB"
+    ],
+    [
+      "BCCCCCCCCCCCB",
+      "C___________C",
+      "C___________C",
+      "C___________C",
+      "C___________C",
+      "C___________C",
+      "C___________C",
+      "C___________C",
+      "C___________C",
+      "C___________C",
+      "BCCCBCCCBCCCB"
+    ],
+    [
+      "BBBBBBBBBBBBB",
+      "BCCCCCCCCCCCB",
+      "BCCCCCCCCCCCB",
+      "BCCCCCCCCCCCB",
+      "BCCCCCCCCCCCB",
+      "BCCCCCCCCCCCB",
+      "BCCCCCCCCCCCB",
+      "BCCCCCCCCCCCB",
+      "BCCCCCCCCCCCB",
+      "BCCCCCCCCCCCB",
+      "BBBBBBBBBBBBB"
+    ]
+  ],
+  "materials": [
+    {"item": "neroagriculture:greenhouse_frame", "count": 104},
+    {"item": "neroagriculture:greenhouse_glass", "count": 78},
+    {"item": "nerolandcore:void_crystal_block", "count": 9},
+    {"item": "neroagriculture:orbite_fragment_block", "count": 7},
+    {"item": "neroagriculture:crop_tower_frame", "count": 4},
+    {"item": "nerocolonies:hydroponics_station", "count": 1}
+  ],
+  "rotate": true
+}

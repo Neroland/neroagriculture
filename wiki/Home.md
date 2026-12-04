@@ -62,6 +62,7 @@ See [Resource-seed economy](Resource-Seed-Economy.md) for the full walkthrough.
 - [Seasonal and stellar cycles](Seasonal-Cycles.md)
 - [Terraforming](Terraforming.md)
 - [Compatibility](Compatibility.md)
+- [Colony Seed Nursery (NeroColonies building)](Colony-Seed-Nursery.md)
 - [Recipe viewers (JEI & EMI)](Recipe-Viewers.md)
 - [NeroLink module (companion clients)](Link-Module.md)
 - [Art and visuals](Art-and-Visuals.md)

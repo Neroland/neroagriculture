@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-04
+
+"Seed Nursery." Written, not yet built or run in a game client.
+
+### Added
+
+- **Seed Nursery** for NeroColonies: a mod building in three levels (`seed_nursery_1` to `_3`, settled, growing,
+  growing; 9 x 7, 11 x 9 and 13 x 11) under `data/neroagriculture/nerocolonies/blueprints/`. A small greenhouse of
+  Greenhouse Frame and Greenhouse Glass with Void Crystal lights; a Farm Station from level I, a Hydroponics
+  Station from level III, fragment-block planters and Crop Tower Frame racks that stay on the same cells as it
+  grows. It opens the Farmer trade.
+- A NeroColonies crops file (`data/neroagriculture/nerocolonies/crops/seed_nursery.json`, read by NeroColonies
+  0.23+): while a colony has a Seed Nursery, its Farmers sow Prospora Seeds from colony storage in the outer ring
+  of level-3 fields, harvest ripe Prospora and replant it; the needs list asks for 16 seeds when none is stored or
+  growing. Only Prospora: the grow-bed, food and alien crops keep their identity in a block entity, which a colony
+  never places.
+- `tools/gen_colony_blueprints.py` (standard library only; `--check` fails on drift) generates and checks the
+  blueprints and checks the crops file; `colony/ColonyBlueprintsTest` checks both.
+- Display names `Seed Nursery I` to `III` in `en_us`; wiki page `Colony-Seed-Nursery.md`.
+
+Data only: no Java or manifest dependency on NeroColonies, no new block or item, no tending file, and nothing
+gates a NeroAgriculture block, recipe or item.
+
 ## [0.11.4] - 2026-12-03
 
 ### Changed
