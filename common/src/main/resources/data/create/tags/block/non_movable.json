@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "neroagriculture:greenhouse_controller",
+    "neroagriculture:terraforming_controller"
+  ]
+}

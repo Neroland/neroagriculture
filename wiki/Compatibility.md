@@ -26,7 +26,7 @@ recipe-viewer plugins under `compat/jei` and `compat/emi`, which load only when 
 | Nerospace | `CycleApi` (space weather), terraforming overlay hand-off | Not wired — Nerospace exposes no public cycle query, and its overlay API needs a server-installed claim policy and an acting player |
 | Nerotech / NeroPower | `AgricultureApi.BIOFUEL` consumer seam + `c:` biofuel fluid/item tags | Contract-ready; live when a consumer registers |
 | Energized Power | Core Forge-Energy bridge + `c:` material/biofuel tags | Live (targets 26.1+/26.2) |
-| Create | Generic item/fluid I/O via Core side config + `c:` tags (no Create classes) | Dormant until Create ports to 26.1+ |
+| Create | Generic item/fluid I/O via Core side config + `c:` tags (no Create classes); the Greenhouse and Terraforming Controllers are tagged `create:non_movable` (see [Create compatibility](Create-Compatibility.md)) | Data loads with Create on 1.20.1 and 1.21.1; dormant on 26.1+ until Create ports |
 | AE2 | Component-backed seed/fragment variants via generic item handlers | Dormant until AE2 ports to 26.1+ |
 | Mekanism | Ore discovery via `c:ores/*`, material/biofuel tags | Dormant until Mekanism ports to 26.1+ |
 | Ad Astra | Dimension environment via `DimensionEnvironments` datapack + `EnvironmentApi` | Dormant until Ad Astra ports to 26.1+ |

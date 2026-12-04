@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-04
+
+### Added
+
+- Create compatibility (optional data, loaded only when Create is installed): the Greenhouse Controller and the
+  Terraforming Controller are tagged `create:non_movable`. The greenhouse index and a finished terraformed region
+  are keyed by the controller's position, so a contraption may no longer carry either away. See the wiki page
+  *Create compatibility*.
+
+### Changed
+
+- Dependencies: Neroland Core 1.26.4, Nerospace 2.8.0 (optional API), and the newest NeoForge, Forge and Fabric
+  API patch builds on each Minecraft line.
+
 ## [0.12.0] - 2026-12-04
 
 "Seed Nursery."
