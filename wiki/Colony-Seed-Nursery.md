@@ -1,7 +1,7 @@
 # Colony Seed Nursery
 
 With **NeroColonies** installed, a colony can build a **Seed Nursery**: a small greenhouse where the colony's
-Farmers work. Once a colony has one, and from NeroColonies 0.23 on, its Farmers also grow
+Farmers work. Once a colony has one, its Farmers also grow
 [Prospora](Resource-Seed-Economy.md) in the outer ring of their biggest fields, from the Prospora Seeds you put in
 colony storage. Each ripe Prospora gives its seed back and one or two Territe Fragments, which go to colony
 storage.

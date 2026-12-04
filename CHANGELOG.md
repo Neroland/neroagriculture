@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Station from level III, fragment-block planters and Crop Tower Frame racks that stay on the same cells as it
   grows. It opens the Farmer trade.
 - A NeroColonies crops file (`data/neroagriculture/nerocolonies/crops/seed_nursery.json`, read by NeroColonies
-  0.23+): while a colony has a Seed Nursery, its Farmers sow Prospora Seeds from colony storage in the outer ring
+  1.0.0+): while a colony has a Seed Nursery, its Farmers sow Prospora Seeds from colony storage in the outer ring
   of level-3 fields, harvest ripe Prospora and replant it; the needs list asks for 16 seeds when none is stored or
   growing. Only Prospora: the grow-bed, food and alien crops keep their identity in a block entity, which a colony
   never places.

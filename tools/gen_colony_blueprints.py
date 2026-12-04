@@ -6,14 +6,14 @@ Run from the repository root:
     python3 tools/gen_colony_blueprints.py           # write the JSON, then check it
     python3 tools/gen_colony_blueprints.py --check   # check the shipped JSON only (fails on drift)
 
-NeroColonies (0.18+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``.
+NeroColonies (1.0.0+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``.
 NeroAgriculture ships one chain there, the Seed Nursery, levels I to III. It is data only: NeroAgriculture never
 depends on NeroColonies, and nothing here gates a NeroAgriculture block, recipe or item.
 
 What it is: a small greenhouse of Greenhouse Frame and Greenhouse Glass where a colony's Farmers work. It opens the
 Farmer trade, and its work-site field (9, 11 and 13 square as it grows) is farmed like any colony farm's. The
 crops file beside the blueprints (``data/neroagriculture/nerocolonies/crops/seed_nursery.json``, NeroColonies
-0.23+) teaches the colony's Farmers to sow Prospora in the outer ring of a level-3 field from the Prospora Seeds in
+1.0.0+) teaches the colony's Farmers to sow Prospora in the outer ring of a level-3 field from the Prospora Seeds in
 colony storage. Inside stand a Farm Station from level I and a Hydroponics Station from level III (the stations a
 Farmer staffs), seed planters of fragment blocks and, from level II, seed racks of Crop Tower Frame. Every block
 is a plain block with no block entity except the two NeroColonies stations. There is no tending file: nothing here
