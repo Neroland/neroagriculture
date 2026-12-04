@@ -1,0 +1,10 @@
+{
+  "buildings": [
+    "neroagriculture:seed_nursery_1",
+    "neroagriculture:seed_nursery_2",
+    "neroagriculture:seed_nursery_3"
+  ],
+  "crops": [
+    { "seed": "neroagriculture:prospora_seed", "crop": "neroagriculture:prospora_crop", "min_field_level": 3, "keep": 16 }
+  ]
+}
