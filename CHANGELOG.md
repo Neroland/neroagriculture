@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-07
+
 ### Added
 
 - Create compatibility (optional data, loaded only when Create is installed): the Greenhouse Controller and the
@@ -16,8 +18,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependencies: Neroland Core 1.26.4, Nerospace 2.8.0 (optional API), and the newest NeoForge, Forge and Fabric
-  API patch builds on each Minecraft line.
+- Dependencies: Neroland Core 1.29.0, Nerospace 2.13.0 (optional API), JEI 19.76.1.484 (1.21.1), 27.55.0.122
+  (1.21.11), 29.54.0.123 (26.1.2) and 31.25.0.136 (26.3), the Neroland build conventions 0.2.1, and the newest
+  NeoForge, Forge and Fabric API patch builds on each Minecraft line.
+
+### Fixed
+
+- Crash reporting could crash the game: when another mod logged an error whose exception chain loops back on
+  itself, the log listener followed the loop until the stack overflowed and the log call threw. It now walks each
+  chain once, stops after 64 exceptions, and never lets its own failure reach the code that was logging.
+- The check that skips other mods' mixin failures stops after 32 causes, so a looping cause chain cannot hang it.
 
 ## [0.12.0] - 2026-12-04
 
