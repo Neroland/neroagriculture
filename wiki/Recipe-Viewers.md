@@ -39,7 +39,8 @@ pages empty.
 Official EMI has no Minecraft 26.x release yet. EMI support is built against the community **EMI
 Unofficial Port (Unstable)** on CurseForge, which keeps EMI's normal plugin API:
 
-- **NeoForge and Fabric:** supported on 26.1.2, 26.2 and 26.3.
+- **NeoForge and Fabric:** supported on 26.1.2, 26.2 and 26.3. Neither JEI nor EMI has a 26.4 release yet, so there are
+  no pages on 26.4 for now.
 - **Forge:** neither JEI nor the EMI port ships a Forge runtime for 26.x, so there are no pages on Forge.
 
 With both JEI and EMI installed, EMI takes over the recipe screens and shows these pages once, from
