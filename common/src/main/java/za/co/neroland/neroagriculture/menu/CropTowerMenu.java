@@ -48,22 +48,50 @@ public final class CropTowerMenu extends AbstractContainerMenu {
         this.blockPos = blockPos;
         machine.startOpen(inventory.player);
         // three seed slots + a fertiliser slot (inputs)
+        //? if >=26.4 {
+        /*addSlot(new Slot(machine, 0, MACHINE_X + 26, 20, Slot.Section.CONTAINER) { @Override public boolean mayPlace(ItemStack s) { return machine.canPlaceItem(0, s); } });
+        *///?} else {
         addSlot(new Slot(machine, 0, MACHINE_X + 26, 20) { @Override public boolean mayPlace(ItemStack s) { return machine.canPlaceItem(0, s); } });
+        //?}
+        //? if >=26.4 {
+        /*addSlot(new Slot(machine, 1, MACHINE_X + 44, 20, Slot.Section.CONTAINER) { @Override public boolean mayPlace(ItemStack s) { return machine.canPlaceItem(1, s); } });
+        *///?} else {
         addSlot(new Slot(machine, 1, MACHINE_X + 44, 20) { @Override public boolean mayPlace(ItemStack s) { return machine.canPlaceItem(1, s); } });
+        //?}
+        //? if >=26.4 {
+        /*addSlot(new Slot(machine, 2, MACHINE_X + 62, 20, Slot.Section.CONTAINER) { @Override public boolean mayPlace(ItemStack s) { return machine.canPlaceItem(2, s); } });
+        *///?} else {
         addSlot(new Slot(machine, 2, MACHINE_X + 62, 20) { @Override public boolean mayPlace(ItemStack s) { return machine.canPlaceItem(2, s); } });
+        //?}
+        //? if >=26.4 {
+        /*addSlot(new Slot(machine, 3, MACHINE_X + 26, 44, Slot.Section.CONTAINER) { @Override public boolean mayPlace(ItemStack s) { return machine.canPlaceItem(3, s); } });
+        *///?} else {
         addSlot(new Slot(machine, 3, MACHINE_X + 26, 44) { @Override public boolean mayPlace(ItemStack s) { return machine.canPlaceItem(3, s); } });
+        //?}
         // six output slots (locked)
         int[][] out = {{116, 20}, {134, 20}, {152, 20}, {116, 38}, {134, 38}, {152, 38}};
         for (int i = 0; i < 6; i++) {
             final int slotIndex = OUTPUT_START + i;
+            //? if >=26.4 {
+            /*addSlot(new Slot(machine, slotIndex, MACHINE_X + out[i][0], out[i][1], Slot.Section.RESULT) { @Override public boolean mayPlace(ItemStack s) { return false; } });
+            *///?} else {
             addSlot(new Slot(machine, slotIndex, MACHINE_X + out[i][0], out[i][1]) { @Override public boolean mayPlace(ItemStack s) { return false; } });
+            //?}
         }
         // Player inventory sits 26px lower than the vanilla 176x166 layout: the screen grew to 192 tall to
         // give the gauges, the growth bar and the status line each their own uncramped row under the slots.
         for (int row = 0; row < 3; row++) {
+            //? if >=26.4 {
+            /*for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, MACHINE_X + 8 + col * 18, 110 + row * 18, Slot.Section.INVENTORY));
+            *///?} else {
             for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, MACHINE_X + 8 + col * 18, 110 + row * 18));
+            //?}
         }
+        //? if >=26.4 {
+        /*for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, MACHINE_X + 8 + col * 18, 168, Slot.Section.HOTBAR));
+        *///?} else {
         for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, MACHINE_X + 8 + col * 18, 168));
+        //?}
         addDataSlots(data);
     }
 

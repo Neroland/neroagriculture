@@ -97,10 +97,18 @@ public final class CropTowerScreen extends AbstractContainerScreen<CropTowerMenu
     }
 
     *///?}
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
+    *///?} else if >=26.1 {
     @Override
-    //?}
     public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    /*public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    *///?}
         int x = leftPos;
         int y = topPos;
         int w = imageWidth;
@@ -185,7 +193,9 @@ public final class CropTowerScreen extends AbstractContainerScreen<CropTowerMenu
                 Component.translatable("screen.neroagriculture.guide.tower.title"), guideRows);
         drawPanel(g, x, y);
 
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*super.extractContents(g);
+        *///?} else if >=26.1 {
         super.extractContents(g, mouseX, mouseY, partialTick);
         hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);
         //?}
@@ -240,7 +250,11 @@ public final class CropTowerScreen extends AbstractContainerScreen<CropTowerMenu
                 || super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
+    //? if >=26.4 {
+    /*@Override protected void extractLabels(GuiGraphicsExtractor g) {
+    *///?} else {
     @Override protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    //?}
         g.text(font, title, titleLabelX, titleLabelY, TEXT, false);
         g.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED, false);
     }

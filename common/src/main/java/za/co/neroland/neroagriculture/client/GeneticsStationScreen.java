@@ -60,10 +60,18 @@ public final class GeneticsStationScreen extends AbstractContainerScreen<Genetic
     }
 
     *///?}
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
+    *///?} else if >=26.1 {
     @Override
-    //?}
     public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    //?} else {
+    /*public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    *///?}
         int x = leftPos;
         int y = topPos;
         int w = imageWidth;
@@ -116,13 +124,19 @@ public final class GeneticsStationScreen extends AbstractContainerScreen<Genetic
                         + "  ∑" + genetics.total() + "/15");
         g.text(font, traits, x + 8, y + 50, MUTED, false);
 
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*super.extractContents(g);
+        *///?} else if >=26.1 {
         super.extractContents(g, mouseX, mouseY, partialTick);
         hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);
         //?}
     }
 
+    //? if >=26.4 {
+    /*@Override protected void extractLabels(GuiGraphicsExtractor g) {
+    *///?} else {
     @Override protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    //?}
         g.text(font, title, titleLabelX, titleLabelY, TEXT, false);
         g.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED, false);
     }

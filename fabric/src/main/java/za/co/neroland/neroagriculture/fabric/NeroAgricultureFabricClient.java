@@ -49,7 +49,18 @@ public final class NeroAgricultureFabricClient implements ClientModInitializer {
             @Override
             public <M extends AbstractContainerMenu, U extends AbstractContainerScreen<M>> void register(
                     MenuType<M> type, ScreenBindings.ScreenFactory<M, U> factory) {
+                //? if >=26.4 {
+                /*// 26.4 keeps menu screens in a client registry; Fabric leaves it open during mod init.
+                MenuScreens.ScreenConstructor<M, U> ctor = factory::create;
+                net.minecraft.core.Registry.register(
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                        net.minecraft.resources.ResourceKey.create(
+                                net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN,
+                                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type)),
+                        ctor);
+                *///?} else {
                 MenuScreens.register(type, factory::create);
+                //?}
             }
         });
         // Register the crop tint through Fabric API's BlockColorRegistry: the same CropTintSource the
@@ -80,7 +91,13 @@ public final class NeroAgricultureFabricClient implements ClientModInitializer {
      */
     private static void registerFluidModels() {
         for (FluidKind kind : FluidKind.values()) {
-            //? if >=26.1 {
+            //? if >=26.4 {
+            /*FluidRenderingRegistry.register(kind.source().get(), new FluidModel.Unbaked(
+                    new Material(Identifier.fromNamespaceAndPath(NeroAgricultureCommon.MOD_ID, "block/" + kind.id() + "_still")),
+                    new Material(Identifier.fromNamespaceAndPath(NeroAgricultureCommon.MOD_ID, "block/" + kind.id() + "_flow")),
+                    (Material) null,
+                    (BlockTintSource) null));
+            *///?} else if >=26.1 {
             FluidRenderingRegistry.register(kind.source().get(), kind.flowing().get(), new FluidModel.Unbaked(
                     new Material(Identifier.fromNamespaceAndPath(NeroAgricultureCommon.MOD_ID, "block/" + kind.id() + "_still")),
                     new Material(Identifier.fromNamespaceAndPath(NeroAgricultureCommon.MOD_ID, "block/" + kind.id() + "_flow")),
