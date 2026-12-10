@@ -531,7 +531,11 @@ public final class CropTowerControllerBlockEntity extends AbstractMachineBlockEn
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot >= OUTPUT_START; }
     @Override public void clearContent() { items.clear(); setChanged(); }
 
+    //? if >=26.4 {
+    /*@Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     @Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+    //?}
         var tag = saveCustomOnly(registries);
         tag.remove("Owner");
         return tag;
