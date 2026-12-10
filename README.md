@@ -13,11 +13,12 @@ Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
 ## Build targets
 
 - **Minecraft:** 1.20 through 1.20.6, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2,
-  26.2 and 26.3. Fabric has every version, Forge every version but 1.20.5, and NeoForge 1.20.2 and later (54 cells).
+  26.2, 26.3 and 26.4. Fabric has every version, Forge every version but 1.20.5 (Forge has not released
+  it), and NeoForge 1.20.2 and later (57 cells).
   Legacy NeoForge 1.20.1 uses the Forge 1.20.1 jar.
 - **Java:** 17 through 1.20.4, 21 for later 1.x releases, and 25 for 26.x
-- **Neroland Core:** 1.24.0 or newer (below 2.0)
-- **Recipe viewers:** JEI and EMI integration begin with Minecraft 1.21.1
+- **Neroland Core:** 1.30.0 or newer (below 2.0)
+- **Recipe viewers:** JEI and EMI integration begin with Minecraft 1.21.1 (not yet on 26.4)
 - Mod id: `neroagriculture` · package `za.co.neroland.neroagriculture`
 
 ## Layout

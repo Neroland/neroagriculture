@@ -1,7 +1,9 @@
 package za.co.neroland.neroagriculture.platform;
 
+//? if <26.4 {
 import java.util.EnumMap;
 import java.util.Map;
+//?}
 
 //? if <26.1 {
 /*import net.minecraft.resources.Identifier;
@@ -9,11 +11,13 @@ import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtension
 *///?}
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
+//? if <26.4 {
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+//?}
 
 import za.co.neroland.neroagriculture.NeroAgricultureCommon;
 import za.co.neroland.neroagriculture.fluid.FluidKind;
@@ -23,6 +27,25 @@ import za.co.neroland.neroagriculture.fluid.FluidKind;
  * {@link BaseFlowingFluid.Properties} per {@link FluidKind}.
  */
 public final class NeoForgeFluidFactory implements FluidFactory {
+    //? if >=26.4 {
+    /*// 26.4 has no fluid types: one fluid per liquid, with NeoForge's extended properties on Fluid.Properties
+    // and BaseFlowingFluid's old flow values (slope 4, drop-off 1, every 5 ticks). Density and viscosity are gone.
+    public static void registerFluidTypes(IEventBus bus) {
+    }
+
+    @Override
+    public Fluid createSource(FluidKind kind) {
+        return new za.co.neroland.neroagriculture.fluid.AgricultureLiquidFluid(
+                za.co.neroland.neroagriculture.fluid.AgricultureLiquidFluid.properties(kind)
+                        .descriptionId("fluid." + NeroAgricultureCommon.MOD_ID + "." + kind.id()),
+                kind, 4, 1, 5, true);
+    }
+
+    @Override
+    public Fluid createFlowing(FluidKind kind) {
+        throw new UnsupportedOperationException("26.4 has no separate flowing fluid");
+    }
+    *///?} else {
     private static final DeferredRegister<FluidType> TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, NeroAgricultureCommon.MOD_ID);
     private static final Map<FluidKind, DeferredHolder<FluidType, FluidType>> TYPE_BY_KIND =
@@ -90,4 +113,5 @@ public final class NeoForgeFluidFactory implements FluidFactory {
         return PROPERTIES_BY_KIND.computeIfAbsent(kind, k -> new BaseFlowingFluid.Properties(
                 TYPE_BY_KIND.get(k), k.source(), k.flowing()).bucket(k.bucket()).block(k.block()));
     }
+    //?}
 }

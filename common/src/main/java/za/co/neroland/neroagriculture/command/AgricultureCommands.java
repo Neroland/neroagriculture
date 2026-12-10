@@ -20,7 +20,10 @@ public final class AgricultureCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("neroagriculture")
-                //? if >=1.21.6 {
+                //? if >=26.4 {
+                /*.requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                        net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
+                *///?} else if >=1.21.6 {
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 //?} else {
                 /*.requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
