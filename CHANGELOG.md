@@ -7,8 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.3] - 2026-12-10
+
+### Fixed
+
+- Minecraft 26.4: creating or loading a world no longer stops on "Preparing for world creation". Minecraft 26.4
+  accepts only its own command argument types, and this mod's commands used Brigadier's text and number arguments,
+  which crashed the command setup. They now use Neroland Core's `CommandArguments`, which picks the right type for
+  each Minecraft version; the commands work as before.
+- Minecraft 26.4: the Biofuel and Nutrients fluid tags no longer name the flowing fluids, which 26.4 folded into
+  their source fluids, so the tags load again.
+
 ### Changed
 
+- Dependencies: Neroland Core 1.32.0, NeroSpace 2.14.0.
 - Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
 
 ## [0.14.2] - 2026-12-10
