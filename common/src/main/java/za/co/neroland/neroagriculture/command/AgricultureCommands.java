@@ -13,6 +13,7 @@ import za.co.neroland.neroagriculture.balance.TierBalance;
 import za.co.neroland.neroagriculture.catalog.MaterialCatalog;
 import za.co.neroland.neroagriculture.config.AgricultureConfig;
 import za.co.neroland.neroagriculture.crop.YieldCurve;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /** Operator-only catalog diagnostics. Output contains material metadata only, never player data. */
 public final class AgricultureCommands {
@@ -31,7 +32,7 @@ public final class AgricultureCommands {
                 .then(Commands.literal("catalog")
                         .then(Commands.literal("list").executes(context -> list(context.getSource())))
                         .then(Commands.literal("show")
-                                .then(Commands.argument("material", StringArgumentType.greedyString())
+                                .then(Commands.argument("material", CommandArguments.greedyString())
                                         .executes(context -> show(context.getSource(),
                                                 StringArgumentType.getString(context, "material")))))
                         .then(Commands.literal("errors").executes(context -> errors(context.getSource())))
