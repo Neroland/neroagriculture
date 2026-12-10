@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-10
+
+### Fixed
+
+- The Research Bench now researches Hybrid Gloomvine from Weeping Vines. Vines alone researched both Hybrid Gloomvine and Greenxertz Oxyvine, so the bench picked one of them; Vines now always give Greenxertz Oxyvine.
+
 ## [0.14.0] - 2026-12-08
 
 ### Added
