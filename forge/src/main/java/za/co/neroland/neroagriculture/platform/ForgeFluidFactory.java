@@ -55,6 +55,20 @@ public final class ForgeFluidFactory implements FluidFactory {
         TYPES.register(bus);
     }
 
+    //? if >=26.4 {
+    /*// 26.4: one fluid per liquid (the flowing form is a state), built from the shared vanilla properties (bucket,
+    // explosion resistance) and Forge's (fluid type, block; flow values keep ForgeFlowingFluid's defaults).
+    @Override
+    public Fluid createSource(FluidKind kind) {
+        return new ForgeFlowingFluid(za.co.neroland.neroagriculture.fluid.AgricultureLiquidFluid.properties(kind),
+                new ForgeFlowingFluid.Properties(TYPE_BY_KIND.get(kind)).block(kind.block()));
+    }
+
+    @Override
+    public Fluid createFlowing(FluidKind kind) {
+        throw new UnsupportedOperationException("26.4 has no separate flowing fluid");
+    }
+    *///?} else {
     @Override
     public Fluid createSource(FluidKind kind) {
         return new ForgeFlowingFluid.Source(properties(kind));
@@ -64,6 +78,7 @@ public final class ForgeFluidFactory implements FluidFactory {
     public Fluid createFlowing(FluidKind kind) {
         return new ForgeFlowingFluid.Flowing(properties(kind));
     }
+    //?}
 
     /**
      * Built on first use rather than in the static initialiser: the registry entries these properties
@@ -95,8 +110,10 @@ public final class ForgeFluidFactory implements FluidFactory {
     }
 
     *///?}
+    //? if <26.4 {
     private static ForgeFlowingFluid.Properties properties(FluidKind kind) {
         return PROPERTIES_BY_KIND.computeIfAbsent(kind, k -> new ForgeFlowingFluid.Properties(
                 TYPE_BY_KIND.get(k), k.source(), k.flowing()).bucket(k.bucket()).block(k.block()));
     }
+    //?}
 }

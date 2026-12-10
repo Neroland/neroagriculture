@@ -84,10 +84,39 @@ public final class ForgeClientSetup {
             @Override
             public <M extends AbstractContainerMenu, U extends AbstractContainerScreen<M>> void register(
                     MenuType<M> type, ScreenBindings.ScreenFactory<M, U> factory) {
+                //? if >=26.4 {
+                /*screen(type, factory::create);
+                *///?} else {
                 MenuScreens.register(type, factory::create);
+                //?}
             }
         });
     }
+
+    //? if >=26.4 {
+    /*// 26.4 keeps menu screens in a client registry. Forge 26.4 freezes it before mods load and fires no register
+    // event for it, so the registry is opened just long enough to add this mod's screens.
+    private static <M extends AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void screen(MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> ctor) {
+        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), ctor);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> void registerClient(net.minecraft.core.Registry<T> registry,
+            net.minecraft.resources.Identifier id, T value) {
+        net.minecraft.core.MappedRegistry<T> mapped = (net.minecraft.core.MappedRegistry<T>) registry;
+        synchronized (mapped) {
+            mapped.unfreeze();
+            try {
+                net.minecraft.core.Registry.register(mapped, id, value);
+            } finally {
+                mapped.freeze();
+            }
+        }
+    }
+    *///?}
 
     /**
      * Give every NeroAgriculture fluid its still/flow sprites. 26.x renders fluids from a

@@ -20,8 +20,8 @@
   --mod neroagriculture <that blueprints folder>`. Edit the Python, never the blueprint JSON.
   `colony/ColonyBlueprintsTest` checks both. No tending file. No Java or manifest dependency on NeroColonies;
   nothing gates a NeroAgriculture block, recipe or item.
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5 and
-  26.4, which Forge has not released), and Fabric** → **56 cells**, the same matrix as Neroland Core (1.21.8 also runs
+- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
+  Forge has not released), and Fabric** → **57 cells**, the same matrix as Neroland Core (1.21.8 also runs
   on 1.21.7, 1.21.10 on 1.21.9).
   **Java 25** for 26.x, **Java 21** for 1.20.5-1.21.x, **Java 17** for 1.20-1.20.4. Mappings = official Mojang names (26.x ships de-obfuscated;
   1.21.x Fabric cells use Mojang mappings + remap). Source is written for 26.x; older lines use `//?`
