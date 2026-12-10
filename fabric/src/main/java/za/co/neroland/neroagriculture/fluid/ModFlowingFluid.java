@@ -1,5 +1,7 @@
 package za.co.neroland.neroagriculture.fluid;
 
+// Minecraft 26.4 has one fluid per liquid; Fabric builds AgricultureLiquidFluid there instead.
+//? if <26.4 {
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -75,3 +77,4 @@ public abstract class ModFlowingFluid extends FlowingFluid {
         @Override public boolean isSource(FluidState state) { return false; }
     }
 }
+//?}

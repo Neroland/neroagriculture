@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-08
+
 ### Added
 
+- Minecraft 26.4 on NeoForge, Fabric and Forge.
+- The code is updated for the Minecraft 26.4 API (block sound sets, menu slot sections, the new screen, command permission and client registry calls).
 - Create compatibility (optional data, loaded only when Create is installed): the Greenhouse Controller and the
   Terraforming Controller are tagged `create:non_movable`. The greenhouse index and a finished terraformed region
   are keyed by the controller's position, so a contraption may no longer carry either away. See the wiki page
@@ -16,8 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependencies: Neroland Core 1.26.4, Nerospace 2.8.0 (optional API), and the newest NeoForge, Forge and Fabric
-  API patch builds on each Minecraft line.
+- Dependencies: Forge 26.4-67.0.0, NeoForge 26.4.0.4-beta, Fabric API 0.169.3+26.4, Neroland Core 1.31.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, JEI 19.76.1.484 (1.21.1), JEI 27.55.0.122
+  (1.21.11), JEI 29.54.0.123 (26.1.2), JEI 31.25.0.136 (26.3), Nerospace 2.13.0, the Neroland convention plugins
+  0.3.0.
 
 ## [0.12.0] - 2026-12-04
 

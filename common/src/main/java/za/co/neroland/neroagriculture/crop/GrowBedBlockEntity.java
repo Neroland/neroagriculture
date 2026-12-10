@@ -362,7 +362,11 @@ public final class GrowBedBlockEntity extends AbstractMachineBlockEntity
         return new FertiliserDose(type, amount, input.getLongOr(key + "Expiry", 0L));
     }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+    //? if >=26.4 {
+    /*@Override public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         // Data minimisation: the owner UUID is server-only; clients never need it.
         CompoundTag tag = saveCustomOnly(registries);
         tag.remove("Owner");

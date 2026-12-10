@@ -86,5 +86,11 @@ public final class SpeciesCropBlockEntity extends BlockEntity {
 
     // Client sync (chunk load + explicit updates) so client-side rendering sees the real species.
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+    //? if >=26.4 {
+    /*@Override public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+        return saveCustomOnly(registries);
+    }
+    *///?} else {
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return saveCustomOnly(registries); }
+    //?}
 }
