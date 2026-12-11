@@ -16,8 +16,6 @@ import za.co.neroland.neroagriculture.content.MaterialVariant;
 import za.co.neroland.neroagriculture.content.MaterialVariantItem;
 import za.co.neroland.neroagriculture.content.ResourceSeedItem;
 import za.co.neroland.neroagriculture.content.ChargedSeedItem;
-import za.co.neroland.neroagriculture.content.AgricultureUpgradeItem;
-import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
 
@@ -50,8 +48,6 @@ public final class ModItems {
     public static final RegistryEntry<Item> CROP_WASTE = item("crop_waste");
     public static final RegistryEntry<Item> BIOFUEL_CANISTER = item("biofuel_canister");
     public static final RegistryEntry<Item> TERRAFORMING_SEED = item("terraforming_seed");
-    public static final RegistryEntry<Item> SPEED_MODULE = upgrade("speed_module", UpgradeType.SPEED);
-    public static final RegistryEntry<Item> EFFICIENCY_MODULE = upgrade("efficiency_module", UpgradeType.EFFICIENCY);
 
     static {
         for (RegistryEntry<? extends net.minecraft.world.level.block.Block> block : ModBlocks.ALL) {
@@ -118,13 +114,6 @@ public final class ModItems {
     private static RegistryEntry<Item> chargedSeed() {
         RegistryEntry<Item> entry = ITEMS.register("charged_seed", key ->
                 new ChargedSeedItem(new Item.Properties().setId(key)));
-        TAB_ITEMS.add(entry);
-        return entry;
-    }
-
-    private static RegistryEntry<Item> upgrade(String name, UpgradeType type) {
-        RegistryEntry<Item> entry = ITEMS.register(name, key ->
-                new AgricultureUpgradeItem(new Item.Properties().setId(key).stacksTo(16), type));
         TAB_ITEMS.add(entry);
         return entry;
     }

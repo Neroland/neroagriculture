@@ -25,7 +25,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.neroagriculture.config.AgricultureConfig;
-import za.co.neroland.neroagriculture.content.AgricultureUpgradeItem;
+import za.co.neroland.nerolandcore.upgrade.UpgradeModules;
 import za.co.neroland.neroagriculture.machine.SideConfigMigration;
 import za.co.neroland.neroagriculture.menu.AreaMachineMenu;
 import za.co.neroland.neroagriculture.registry.ModBlockEntities;
@@ -55,7 +55,7 @@ public final class AreaMachineBlockEntity extends AbstractMachineBlockEntity
 
     public AreaMachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AREA_MACHINE.get(), pos, state, AgricultureConfig.MACHINE_ENERGY_CAPACITY.get(),
-                AgricultureConfig.MACHINE_ENERGY_RATE.get(), UPGRADE_SLOTS, AgricultureUpgradeItem.CLASSIFIER);
+                AgricultureConfig.MACHINE_ENERGY_RATE.get(), UPGRADE_SLOTS, UpgradeModules.CLASSIFIER);
         installSideConfig(SideConfig.builder()
                 .channel(Channel.ITEM, za.co.neroland.nerolandcore.sideconfig.SlotGroup.of("input", SLOTS),
                         za.co.neroland.nerolandcore.sideconfig.SlotGroup.of("output", SLOTS))

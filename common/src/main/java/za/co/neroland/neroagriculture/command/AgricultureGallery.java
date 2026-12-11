@@ -409,7 +409,7 @@ public final class AgricultureGallery {
         }
         BlockPos planterPos = new BlockPos(bx - 2, fy + 1, bz + 1);
         liveMachine(level, planterPos, ModBlocks.PLANTER.get(),
-                resourceSeed(), 0, "Planter — auto-sows a 7x7 area (hologram on)");
+                resourceSeed(), 0, "Auto Planter — auto-sows a 7x7 area (hologram on)");
         showArea(level, planterPos);
         BlockPos harvesterPos = new BlockPos(bx + cols * 3 + 1, fy + 1, bz + 1);
         liveMachine(level, harvesterPos, ModBlocks.HARVESTER.get(),

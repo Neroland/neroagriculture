@@ -1,7 +1,7 @@
 # Genetics
 
 Every seed can carry **genetics** — five traits that tune how a crop performs. Genetics travel with the
-seed and the planted crop through planting, harvest, breaking, the Planter/Harvester, storage, and reloads.
+seed and the planted crop through planting, harvest, breaking, the Auto Planter/Harvester, storage, and reloads.
 Seed tooltips show each current trait and the total against the 15-point cap.
 
 A resource crop can roll the configured bonus-seed chance only on its first harvest. The bonus seed

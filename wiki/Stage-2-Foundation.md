@@ -9,7 +9,7 @@ another Nero mod can introduce a material without creating another registered it
 - Generic `resource_seed` and `resource_fragment`, five neutral fragments, and blank/charged seeds.
 - Nutrient solution as a still/flowing fluid, bucket, and portable canister.
 - Five affinity grow beds and the generic resource crop.
-- Fragment Extractor, Fragment Infuser, Seed Synthesizer, Planter, and Harvester.
+- Fragment Extractor, Fragment Infuser, Seed Synthesizer, Auto Planter, and Harvester.
 - Stable shells for food and alien crops, research, greenhouses, fertiliser, genetics, oxygen,
   biofuel, crop towers, pollination, compacted fragment/decor, and terraforming.
 

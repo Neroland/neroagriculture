@@ -6,6 +6,9 @@ fragments of that tier. Letters below are grid positions, read left to right, to
 `I` = Iron Ingot, `R` = Redstone Dust, `T` = Territe Fragment, `F` = Forgite Fragment,
 `O` = Orbite Fragment.
 
+The upgrade modules the machines take (Speed, Efficiency, Range, Capacity) are Neroland Core's and use Core's
+recipes; see [Automation](Automation.md#upgrades-and-area-size).
+
 ## Start of the ladder (vanilla parts only)
 
 | Result | Pattern | Key |
@@ -25,7 +28,7 @@ NeroFlux source. Place a Field Generator next to it and fuel it with coal or cha
 | Fragment Infuser | `TRT` / `IBI` / `TRT` | `B` Blast Furnace |
 | Seed Synthesizer | `TST` / `ICI` / `IRI` | `S` Wheat Seeds, `C` Crafting Table |
 | Seed Research Bench | `TBT` / `ICI` / `III` | `B` Book, `C` Crafting Table |
-| Planter | `ISI` / `IDI` / `TRT` | `S` Wheat Seeds, `D` Dispenser |
+| Auto Planter | `ISI` / `IDI` / `TRT` | `S` Wheat Seeds, `D` Dispenser |
 | Harvester | `IHI` / `IDI` / `TRT` | `H` Iron Hoe, `D` Dispenser |
 | Fertiliser Applicator | `IFI` / `IDI` / `TRT` | `F` Fertiliser, `D` Dispenser |
 | Fertiliser Processor | `IBI` / `ICI` / `TRT` | `B` Bone Meal, `C` Composter |
@@ -35,8 +38,6 @@ NeroFlux source. Place a Field Generator next to it and fuel it with coal or cha
 | Greenhouse Controller | `TGT` / `ICI` / `IRI` | `G` Greenhouse Glass, `C` Redstone Comparator |
 | Crop Tower Frame (x4) | `I I` / `ITI` / `I I` | |
 | Crop Tower Controller | `TFT` / `IHI` / `IRI` | `F` Crop Tower Frame, `H` Hopper |
-| Speed Module | `TRT` / `RCR` / `TRT` | `C` Clock |
-| Efficiency Module | `TLT` / `LCL` / `TLT` | `L` Lapis Lazuli, `C` Redstone Comparator |
 | Prospora Seed | shapeless | Wheat Seeds + 2 Territe Fragment |
 | Blank Seed | shapeless | Wheat Seeds + Paper + Territe Fragment |
 

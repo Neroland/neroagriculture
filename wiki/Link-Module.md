@@ -17,7 +17,7 @@ to a client. With no bridge installed, this whole feature costs one registry ent
 | Section | Contents |
 | --- | --- |
 | `crops` | One row per grow bed **you own**: tier, stored NeroFlux and nutrient, whether it can afford to grow, whether it is inside a sealed greenhouse, what is planted above it (material, age, growth %, ready), and the current growth blocker if there is one. |
-| `machines` | Your Fragment Extractor / Infuser / Seed Synthesizer / Seed Research Bench (kind, state, progress), your Planter / Harvester / Fertiliser Applicator (mode, power), and your Terraforming Controllers (stage, progress, radius). |
+| `machines` | Your Fragment Extractor / Infuser / Seed Synthesizer / Seed Research Bench (kind, state, progress), your Auto Planter / Harvester / Fertiliser Applicator (mode, power), and your Terraforming Controllers (stage, progress, radius). |
 | `greenhouse` | The greenhouses that **enclose your grow beds**: seal state, volume, crop count, oxygen, power and nutrient, and where the leak is when one is breached. |
 | `fragments` | Your progress up the Cosmic-ascent ladder — Territe → Forgite → Orbite → Colonite → Voidite. Per tier: how many catalog materials you have discovered out of how many exist, and whether that tier's gate is open. |
 

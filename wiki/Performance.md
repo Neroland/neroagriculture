@@ -7,7 +7,7 @@ whole world, a whole structure, or a whole work area every tick.**
 
 - **Crops** grow on vanilla random ticks and store their identity/genetics in a non-ticking block entity —
   there is no crop registry and no world scan.
-- **Area machines** (Planter, Harvester, Fertiliser Applicator) process a capped number of columns per
+- **Area machines** (Auto Planter, Harvester, Fertiliser Applicator) process a capped number of columns per
   pass from a rolling cursor, on an interval, phase-offset so neighbours do not all fire on the same tick,
   and skip unloaded columns.
 - **Greenhouses** flood-fill their interior only on a slow safety interval or a structural change, cache the
