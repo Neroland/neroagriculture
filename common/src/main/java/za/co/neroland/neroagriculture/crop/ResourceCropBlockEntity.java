@@ -107,10 +107,10 @@ public final class ResourceCropBlockEntity extends BlockEntity {
     // Client sync (chunk load + explicit updates) so in-world tints see the real material, not the default.
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
     //? if >=26.4 {
-    /*@Override public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    @Override public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return saveCustomOnly(registries);
     }
-    *///?} else {
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return saveCustomOnly(registries); }
-    //?}
+    //?} else {
+    /*@Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return saveCustomOnly(registries); }
+    *///?}
 }

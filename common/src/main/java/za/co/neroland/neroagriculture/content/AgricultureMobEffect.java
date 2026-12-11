@@ -35,10 +35,10 @@ public final class AgricultureMobEffect extends MobEffect {
 
     @Override
     //? if >=1.20.2 {
-    //public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
     //?} else {
-    public boolean isDurationEffectTick(int duration, int amplifier) {
-    //?}
+    /^public boolean isDurationEffectTick(int duration, int amplifier) {
+    ^///?}
         return true;
     }
     *///?}

@@ -8,8 +8,8 @@ import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 //? if >=1.20.4 <26.4 {
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+*///?}
 
 import za.co.neroland.neroagriculture.client.CropTintSource;
 import za.co.neroland.neroagriculture.client.ScreenBindings;
@@ -55,10 +55,10 @@ public final class NeoForgeClientSetup {
     private static void fluidExtensions(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event) {
         for (FluidKind kind : FluidKind.values()) {
             //? if >=26.4 {
-            /*event.register(kind.source(), fluidModel(kind));
-            *///?} else {
-            event.register(fluidModel(kind), kind.source(), kind.flowing());
-            //?}
+            event.register(kind.source(), fluidModel(kind));
+            //?} else {
+            /*event.register(fluidModel(kind), kind.source(), kind.flowing());
+            *///?}
         }
     }
 
@@ -70,10 +70,10 @@ public final class NeoForgeClientSetup {
                         net.minecraft.resources.Identifier.fromNamespaceAndPath("neroagriculture", "block/" + kind.id() + "_flow")),
                 null,
                 //? if >=26.4 {
-                /*(net.minecraft.client.color.block.BlockTintSource) null);
-                *///?} else {
-                (net.neoforged.neoforge.client.fluid.FluidTintSource) null);
-                //?}
+                (net.minecraft.client.color.block.BlockTintSource) null);
+                //?} else {
+                /*(net.neoforged.neoforge.client.fluid.FluidTintSource) null);
+                *///?}
     }
     private static void blockTints(RegisterColorHandlersEvent.BlockTintSources event) {
         event.register(List.of(new CropTintSource()), ModBlocks.RESOURCE_CROP.get());
@@ -113,7 +113,7 @@ public final class NeoForgeClientSetup {
         });
     }
     *///?} else if >=26.4 {
-    /*// 26.4 keeps menu screens in a client registry, filled through RegisterEvent.
+    // 26.4 keeps menu screens in a client registry, filled through RegisterEvent.
     private static void screens(net.neoforged.neoforge.registries.RegisterEvent event) {
         event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper ->
                 ScreenBindings.registerAll(new ScreenBindings.Registrar() {
@@ -125,8 +125,8 @@ public final class NeoForgeClientSetup {
                     }
                 }));
     }
-    *///?} else {
-    private static void screens(RegisterMenuScreensEvent event) {
+    //?} else {
+    /*private static void screens(RegisterMenuScreensEvent event) {
         // One canonical menu->screen table in common; adapted onto the NeoForge event here.
         ScreenBindings.registerAll(new ScreenBindings.Registrar() {
             @Override
@@ -136,5 +136,5 @@ public final class NeoForgeClientSetup {
             }
         });
     }
-    //?}
+    *///?}
 }

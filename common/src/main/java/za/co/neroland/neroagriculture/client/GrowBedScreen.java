@@ -85,15 +85,15 @@ public final class GrowBedScreen extends AbstractContainerScreen<GrowBedMenu> {
 
     *///?}
     //? if >=26.4 {
-    /*@Override
+    @Override
     public void extractContents(GuiGraphicsExtractor g) {
         int mouseX = g.mouseX();
         int mouseY = g.mouseY();
         float partialTick = g.partialTicks();
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-    //?} else {
+    *///?} else {
     /*public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
     *///?}
         int x = leftPos;
@@ -173,11 +173,11 @@ public final class GrowBedScreen extends AbstractContainerScreen<GrowBedMenu> {
         drawPanel(g, x, y, bedTier);
 
         //? if >=26.4 {
-        /*super.extractContents(g);
-        *///?} else if >=26.1 {
-        super.extractContents(g, mouseX, mouseY, partialTick);
+        super.extractContents(g);
+        //?} else if >=26.1 {
+        /*super.extractContents(g, mouseX, mouseY, partialTick);
         hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);
-        //?}
+        *///?}
     }
 
     private void drawPanel(GuiGraphicsExtractor g, int x, int y, @Nullable FragmentTier bedTier) {
@@ -219,10 +219,10 @@ public final class GrowBedScreen extends AbstractContainerScreen<GrowBedMenu> {
     }
 
     //? if >=26.4 {
-    /*@Override protected void extractLabels(GuiGraphicsExtractor g) {
-    *///?} else {
-    @Override protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-    //?}
+    @Override protected void extractLabels(GuiGraphicsExtractor g) {
+    //?} else {
+    /*@Override protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    *///?}
         g.text(font, title, titleLabelX, titleLabelY, TEXT, false);
         g.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED, false);
     }

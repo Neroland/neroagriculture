@@ -16,18 +16,18 @@ public final class ModFluids {
     public static final RegistrationProvider<Fluid> FLUIDS = RegistrationProvider.get(Registries.FLUID, NeroAgricultureCommon.MOD_ID);
     public static final RegistryEntry<Fluid> NUTRIENT = FLUIDS.register("nutrient", key -> FluidFactory.INSTANCE.createSource(FluidKind.NUTRIENT));
     //? if >=26.4 {
-    /*// 26.4: one fluid per liquid; the flowing form is a state of the source fluid.
+    // 26.4: one fluid per liquid; the flowing form is a state of the source fluid.
     public static final RegistryEntry<Fluid> FLOWING_NUTRIENT = NUTRIENT;
-    *///?} else {
-    public static final RegistryEntry<Fluid> FLOWING_NUTRIENT = FLUIDS.register("flowing_nutrient", key -> FluidFactory.INSTANCE.createFlowing(FluidKind.NUTRIENT));
-    //?}
+    //?} else {
+    /*public static final RegistryEntry<Fluid> FLOWING_NUTRIENT = FLUIDS.register("flowing_nutrient", key -> FluidFactory.INSTANCE.createFlowing(FluidKind.NUTRIENT));
+    *///?}
     public static final RegistryEntry<Fluid> BIOFUEL = FLUIDS.register("biofuel", key -> FluidFactory.INSTANCE.createSource(FluidKind.BIOFUEL));
     //? if >=26.4 {
-    /*// 26.4: one fluid per liquid; the flowing form is a state of the source fluid.
+    // 26.4: one fluid per liquid; the flowing form is a state of the source fluid.
     public static final RegistryEntry<Fluid> FLOWING_BIOFUEL = BIOFUEL;
-    *///?} else {
-    public static final RegistryEntry<Fluid> FLOWING_BIOFUEL = FLUIDS.register("flowing_biofuel", key -> FluidFactory.INSTANCE.createFlowing(FluidKind.BIOFUEL));
-    //?}
+    //?} else {
+    /*public static final RegistryEntry<Fluid> FLOWING_BIOFUEL = FLUIDS.register("flowing_biofuel", key -> FluidFactory.INSTANCE.createFlowing(FluidKind.BIOFUEL));
+    *///?}
     private ModFluids() { }
     public static void init() { }
 }

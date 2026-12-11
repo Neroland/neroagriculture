@@ -467,10 +467,10 @@ public final class FoundationMachineBlockEntity extends AbstractMachineBlockEnti
                 ModDataComponents.SPECIES_VARIANT.set(seed,
                         za.co.neroland.neroagriculture.content.SpeciesVariant.of(definition.id()));
                 //? if >=26.3 {
-                /*if (!player.getInventory().add(seed)) player.drop(seed, false, net.minecraft.util.Prediction.SERVER_ONLY);
-                *///?} else {
-                if (!player.getInventory().add(seed)) player.drop(seed, false);
-                //?}
+                if (!player.getInventory().add(seed)) player.drop(seed, false, net.minecraft.util.Prediction.SERVER_ONLY);
+                //?} else {
+                /*if (!player.getInventory().add(seed)) player.drop(seed, false);
+                *///?}
             });
         }
         blockedReason = MachineBlockedReason.COMPLETE;

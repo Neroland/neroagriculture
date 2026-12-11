@@ -85,16 +85,16 @@ public final class ForgeClientSetup {
             public <M extends AbstractContainerMenu, U extends AbstractContainerScreen<M>> void register(
                     MenuType<M> type, ScreenBindings.ScreenFactory<M, U> factory) {
                 //? if >=26.4 {
-                /*screen(type, factory::create);
-                *///?} else {
-                MenuScreens.register(type, factory::create);
-                //?}
+                screen(type, factory::create);
+                //?} else {
+                /*MenuScreens.register(type, factory::create);
+                *///?}
             }
         });
     }
 
     //? if >=26.4 {
-    /*// 26.4 keeps menu screens in a client registry. Forge 26.4 freezes it before mods load and fires no register
+    // 26.4 keeps menu screens in a client registry. Forge 26.4 freezes it before mods load and fires no register
     // event for it, so the registry is opened just long enough to add this mod's screens.
     private static <M extends AbstractContainerMenu,
             U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
@@ -116,7 +116,7 @@ public final class ForgeClientSetup {
             }
         }
     }
-    *///?}
+    //?}
 
     /**
      * Give every NeroAgriculture fluid its still/flow sprites. 26.x renders fluids from a

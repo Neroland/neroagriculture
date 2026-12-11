@@ -532,10 +532,10 @@ public final class CropTowerControllerBlockEntity extends AbstractMachineBlockEn
     @Override public void clearContent() { items.clear(); setChanged(); }
 
     //? if >=26.4 {
-    /*@Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
-    *///?} else {
-    @Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
-    //?}
+    @Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    //?} else {
+    /*@Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+    *///?}
         var tag = saveCustomOnly(registries);
         tag.remove("Owner");
         return tag;

@@ -67,9 +67,9 @@ public final class ModRecipeSerializers {
                     FabricationRecipe.mapCodec(type::get, self::get).codec(),
                     FabricationRecipe.streamCodec(type::get, self::get),
                     //? if <1.20.2 {
-                    FabricationRecipe::bindId
-                    //?} else {
-                    //(recipe, id) -> {}
+                    /^FabricationRecipe::bindId
+                    ^///?} else {
+                    (recipe, id) -> {}
                     //?}
             );
             *///?}

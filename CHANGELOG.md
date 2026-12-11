@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Planter is now called the **Auto Planter** (its id, `neroagriculture:planter`, is unchanged).
 - Dependencies: Neroland Core 1.33.0 (now the minimum), NeoForge 26.4.0.16-beta, Forge 26.4-67.0.2,
   NeroSpace 2.15.2.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
 
 ## [0.14.3] - 2026-12-10
 

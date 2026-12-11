@@ -40,35 +40,35 @@ public final class AreaMachineMenu extends AbstractContainerMenu {
         for (int i = 0; i < ITEM_SLOTS; i++) {
             final int index = i;
             //? if >=26.4 {
-            /*addSlot(new Slot(machine, index, 26 + (i % 3) * 18, 18 + (i / 3) * 18, Slot.Section.CONTAINER) {
-            *///?} else {
-            addSlot(new Slot(machine, index, 26 + (i % 3) * 18, 18 + (i / 3) * 18) {
-            //?}
+            addSlot(new Slot(machine, index, 26 + (i % 3) * 18, 18 + (i / 3) * 18, Slot.Section.CONTAINER) {
+            //?} else {
+            /*addSlot(new Slot(machine, index, 26 + (i % 3) * 18, 18 + (i / 3) * 18) {
+            *///?}
                 @Override public boolean mayPlace(ItemStack s) { return machine.canPlaceItem(index, s); }
             });
         }
         for (int i = 0; i < 3; i++) {
             final int index = UPGRADE_START + i;
             //? if >=26.4 {
-            /*addSlot(new Slot(machine, index, 152, 18 + i * 18, Slot.Section.CONTAINER) {
-            *///?} else {
-            addSlot(new Slot(machine, index, 152, 18 + i * 18) {
-            //?}
+            addSlot(new Slot(machine, index, 152, 18 + i * 18, Slot.Section.CONTAINER) {
+            //?} else {
+            /*addSlot(new Slot(machine, index, 152, 18 + i * 18) {
+            *///?}
                 @Override public boolean mayPlace(ItemStack s) { return machine.canPlaceItem(index, s); }
             });
         }
         for (int row = 0; row < 3; row++) {
             //? if >=26.4 {
-            /*for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
-            *///?} else {
-            for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
-            //?}
+            for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
+            //?} else {
+            /*for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+            *///?}
         }
         //? if >=26.4 {
-        /*for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
-        *///?} else {
-        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 142));
-        //?}
+        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
+        //?} else {
+        /*for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 142));
+        *///?}
         addDataSlots(data);
     }
 
