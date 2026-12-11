@@ -5,10 +5,10 @@ import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -36,28 +36,28 @@ public final class ModBlocks {
     public static final RegistryEntry<ResourceCropBlock> RESOURCE_CROP = BLOCKS.register("resource_crop",
             key -> new ResourceCropBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.PLANT)
                     //? if >=26.4 {
-                    /*.strength(0.5F).sound(BlockSoundSets.CROP).noOcclusion().noCollision().randomTicks().noLootTable()
-                    *///?} else {
-                    .strength(0.5F).sound(SoundType.CROP).noOcclusion().noCollision().randomTicks().noLootTable()
-                    //?}
+                    .strength(0.5F).sound(BlockSoundSets.CROP).noOcclusion().noCollision().randomTicks().noLootTable()
+                    //?} else {
+                    /*.strength(0.5F).sound(SoundType.CROP).noOcclusion().noCollision().randomTicks().noLootTable()
+                    *///?}
                     //? if >=26.3 {
-                    /*.pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE)));
-                    *///?} else {
-                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
-                    //?}
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE)));
+                    //?} else {
+                    /*.pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+                    *///?}
     // Base crop planted from the Prospora Seed; not in ALL, so no block item (placed via the seed).
     public static final RegistryEntry<ProsporaCropBlock> PROSPORA_CROP = BLOCKS.register("prospora_crop",
             key -> new ProsporaCropBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.PLANT)
                     //? if >=26.4 {
-                    /*.instabreak().sound(BlockSoundSets.CROP).noOcclusion().noCollision().randomTicks()
-                    *///?} else {
-                    .instabreak().sound(SoundType.CROP).noOcclusion().noCollision().randomTicks()
-                    //?}
+                    .instabreak().sound(BlockSoundSets.CROP).noOcclusion().noCollision().randomTicks()
+                    //?} else {
+                    /*.instabreak().sound(SoundType.CROP).noOcclusion().noCollision().randomTicks()
+                    *///?}
                     //? if >=26.3 {
-                    /*.pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
-                    *///?} else {
-                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
-                    //?}
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
+                    //?} else {
+                    /*.pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+                    *///?}
     public static final RegistryEntry<SpeciesCropBlock> ENGINEERED_FOOD_CROP =
             speciesCrop("engineered_food_crop", za.co.neroland.neroagriculture.food.FoodDefinition.Kind.FOOD, MapColor.PLANT);
     public static final RegistryEntry<SpeciesCropBlock> ALIEN_CROP =
@@ -67,24 +67,24 @@ public final class ModBlocks {
             BLOCKS.register("greenhouse_glass", key -> new za.co.neroland.neroagriculture.greenhouse.GreenhouseGlassBlock(
                     BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.COLOR_LIGHT_BLUE)
                             //? if >=26.4 {
-                            /*.strength(2.0F, 6.0F).sound(BlockSoundSets.GLASS).noOcclusion()));
-                            *///?} else {
-                            .strength(2.0F, 6.0F).sound(SoundType.GLASS).noOcclusion()));
-                            //?}
+                            .strength(2.0F, 6.0F).sound(BlockSoundSets.GLASS).noOcclusion()));
+                            //?} else {
+                            /*.strength(2.0F, 6.0F).sound(SoundType.GLASS).noOcclusion()));
+                            *///?}
     // Not in ALL: needs a DoubleHighBlockItem (registered in ModItems), not the auto plain BlockItem.
     public static final RegistryEntry<za.co.neroland.neroagriculture.greenhouse.GreenhouseDoorBlock> GREENHOUSE_DOOR =
             BLOCKS.register("greenhouse_door", key -> new za.co.neroland.neroagriculture.greenhouse.GreenhouseDoorBlock(
                     BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).strength(3.0F, 6.0F)
                             //? if >=26.4 {
-                            /*.sound(BlockSoundSets.METAL).noOcclusion()
-                            *///?} else {
-                            .sound(SoundType.METAL).noOcclusion()
-                            //?}
+                            .sound(BlockSoundSets.METAL).noOcclusion()
+                            //?} else {
+                            /*.sound(SoundType.METAL).noOcclusion()
+                            *///?}
                             //? if >=26.3 {
-                            /*.pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
-                            *///?} else {
-                            .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
-                            //?}
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
+                            //?} else {
+                            /*.pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+                            *///?}
     public static final RegistryEntry<Block> CROP_TOWER_FRAME = plain("crop_tower_frame", MapColor.METAL);
     public static final RegistryEntry<Block> TERRITE_FRAGMENT_BLOCK = plain("territe_fragment_block", MapColor.GRASS);
     public static final RegistryEntry<Block> FORGITE_FRAGMENT_BLOCK = plain("forgite_fragment_block", MapColor.METAL);
@@ -112,67 +112,67 @@ public final class ModBlocks {
             BLOCKS.register("greenhouse_controller", key -> new za.co.neroland.neroagriculture.greenhouse.GreenhouseControllerBlock(
                     BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).strength(3.5F, 8.0F)
                             //? if >=26.4 {
-                            /*.requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
-                            *///?} else {
-                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
-                            //?}
+                            .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
+                            //?} else {
+                            /*.requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+                            *///?}
     public static final RegistryEntry<za.co.neroland.neroagriculture.fertiliser.FertiliserProcessorBlock> FERTILISER_PROCESSOR =
             BLOCKS.register("fertiliser_processor", key -> new za.co.neroland.neroagriculture.fertiliser.FertiliserProcessorBlock(
                     BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).strength(3.5F, 8.0F)
                             //? if >=26.4 {
-                            /*.requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
-                            *///?} else {
-                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
-                            //?}
+                            .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
+                            //?} else {
+                            /*.requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+                            *///?}
     public static final RegistryEntry<za.co.neroland.neroagriculture.automation.AreaMachineBlock> FERTILISER_APPLICATOR = areaMachine("fertiliser_applicator");
     public static final RegistryEntry<za.co.neroland.neroagriculture.genetics.GeneticsStationBlock> GENETICS_STATION =
             BLOCKS.register("genetics_station", key -> new za.co.neroland.neroagriculture.genetics.GeneticsStationBlock(
                     BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).strength(3.5F, 8.0F)
                             //? if >=26.4 {
-                            /*.requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
-                            *///?} else {
-                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
-                            //?}
+                            .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
+                            //?} else {
+                            /*.requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+                            *///?}
     public static final RegistryEntry<za.co.neroland.neroagriculture.lifesupport.BioreactorBlock> OXYGEN_PLANT =
             BLOCKS.register("oxygen_plant", key -> new za.co.neroland.neroagriculture.lifesupport.BioreactorBlock(
                     BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).strength(3.5F, 8.0F)
                             //? if >=26.4 {
-                            /*.requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
-                            *///?} else {
-                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
-                            //?}
+                            .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
+                            //?} else {
+                            /*.requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+                            *///?}
     public static final RegistryEntry<za.co.neroland.neroagriculture.biofuel.BiofuelConverterBlock> BIOFUEL_CONVERTER =
             BLOCKS.register("biofuel_converter", key -> new za.co.neroland.neroagriculture.biofuel.BiofuelConverterBlock(
                     BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).strength(3.5F, 8.0F)
                             //? if >=26.4 {
-                            /*.requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
-                            *///?} else {
-                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
-                            //?}
+                            .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
+                            //?} else {
+                            /*.requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+                            *///?}
     public static final RegistryEntry<za.co.neroland.neroagriculture.tower.CropTowerControllerBlock> CROP_TOWER_CONTROLLER =
             BLOCKS.register("crop_tower_controller", key -> new za.co.neroland.neroagriculture.tower.CropTowerControllerBlock(
                     BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).strength(3.5F, 8.0F)
                             //? if >=26.4 {
-                            /*.requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
-                            *///?} else {
-                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
-                            //?}
+                            .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
+                            //?} else {
+                            /*.requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+                            *///?}
     public static final RegistryEntry<za.co.neroland.neroagriculture.genetics.PollinationBeaconBlock> POLLINATION_BEACON =
             BLOCKS.register("pollination_beacon", key -> new za.co.neroland.neroagriculture.genetics.PollinationBeaconBlock(
                     BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).strength(3.5F, 8.0F)
                             //? if >=26.4 {
-                            /*.requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
-                            *///?} else {
-                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
-                            //?}
+                            .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
+                            //?} else {
+                            /*.requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+                            *///?}
     public static final RegistryEntry<za.co.neroland.neroagriculture.terraforming.TerraformingControllerBlock> TERRAFORMING_CONTROLLER =
             BLOCKS.register("terraforming_controller", key -> new za.co.neroland.neroagriculture.terraforming.TerraformingControllerBlock(
                     BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).strength(3.5F, 8.0F)
                             //? if >=26.4 {
-                            /*.requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
-                            *///?} else {
-                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
-                            //?}
+                            .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
+                            //?} else {
+                            /*.requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+                            *///?}
 
     public static final List<RegistryEntry<? extends Block>> ALL = List.of(TERRITE_GROW_BED, FORGITE_GROW_BED,
             ORBITE_GROW_BED, COLONITE_GROW_BED, VOIDITE_GROW_BED, RESOURCE_CROP, ENGINEERED_FOOD_CROP,
@@ -186,54 +186,54 @@ public final class ModBlocks {
     private static RegistryEntry<Block> plain(String name, MapColor color) {
         return BLOCKS.register(name, key -> new Block(BlockBehaviour.Properties.of().setId(key).mapColor(color)
                 //? if >=26.4 {
-                /*.strength(2.0F, 6.0F).sound(BlockSoundSets.METAL)));
-                *///?} else {
-                .strength(2.0F, 6.0F).sound(SoundType.METAL)));
-                //?}
+                .strength(2.0F, 6.0F).sound(BlockSoundSets.METAL)));
+                //?} else {
+                /*.strength(2.0F, 6.0F).sound(SoundType.METAL)));
+                *///?}
     }
 
     private static RegistryEntry<za.co.neroland.neroagriculture.automation.AreaMachineBlock> areaMachine(String name) {
         return BLOCKS.register(name, key -> new za.co.neroland.neroagriculture.automation.AreaMachineBlock(
                 BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).strength(3.5F, 8.0F)
                         //? if >=26.4 {
-                        /*.requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
-                        *///?} else {
-                        .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
-                        //?}
+                        .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
+                        //?} else {
+                        /*.requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+                        *///?}
     }
 
     private static RegistryEntry<FoundationMachineBlock> machine(String name) {
         return BLOCKS.register(name, key -> new FoundationMachineBlock(BlockBehaviour.Properties.of().setId(key)
                 //? if >=26.4 {
-                /*.mapColor(MapColor.METAL).strength(3.5F, 8.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
-                *///?} else {
-                .mapColor(MapColor.METAL).strength(3.5F, 8.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
-                //?}
+                .mapColor(MapColor.METAL).strength(3.5F, 8.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
+                //?} else {
+                /*.mapColor(MapColor.METAL).strength(3.5F, 8.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+                *///?}
     }
 
     private static RegistryEntry<SpeciesCropBlock> speciesCrop(String name,
             za.co.neroland.neroagriculture.food.FoodDefinition.Kind kind, MapColor color) {
         return BLOCKS.register(name, key -> new SpeciesCropBlock(kind, BlockBehaviour.Properties.of().setId(key)
                 //? if >=26.4 {
-                /*.mapColor(color).strength(0.5F).sound(BlockSoundSets.CROP).noOcclusion().noCollision().randomTicks()
-                *///?} else {
-                .mapColor(color).strength(0.5F).sound(SoundType.CROP).noOcclusion().noCollision().randomTicks()
-                //?}
+                .mapColor(color).strength(0.5F).sound(BlockSoundSets.CROP).noOcclusion().noCollision().randomTicks()
+                //?} else {
+                /*.mapColor(color).strength(0.5F).sound(SoundType.CROP).noOcclusion().noCollision().randomTicks()
+                *///?}
                 //? if >=26.3 {
-                /*.noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE)));
-                *///?} else {
-                .noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
-                //?}
+                .noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE)));
+                //?} else {
+                /*.noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+                *///?}
     }
 
     private static RegistryEntry<GrowBedBlock> bed(String name,
             za.co.neroland.neroagriculture.content.FragmentTier tier, MapColor color) {
         return BLOCKS.register(name, key -> new GrowBedBlock(tier, BlockBehaviour.Properties.of().setId(key)
                 //? if >=26.4 {
-                /*.mapColor(color).strength(2.5F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
-                *///?} else {
-                .mapColor(color).strength(2.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
-                //?}
+                .mapColor(color).strength(2.5F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion()));
+                //?} else {
+                /*.mapColor(color).strength(2.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+                *///?}
     }
 
     public static za.co.neroland.neroagriculture.content.FragmentTier growBedTier(Block block) {

@@ -36,12 +36,12 @@ public final class ProsporaCropBlock extends CropBlock {
 
     /** Breaking a mature Prospora crop is the first harvest many players make; record it (gates nothing). */
     //? if >=26.3 {
-    /*@Override public void playerDestroy(net.minecraft.server.level.ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state,
+    @Override public void playerDestroy(net.minecraft.server.level.ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state,
             @Nullable BlockEntity blockEntity, ItemStack destroyedWith) {
-    *///?} else {
-    @Override public void playerDestroy(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, BlockPos pos, BlockState state,
+    //?} else {
+    /*@Override public void playerDestroy(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, BlockPos pos, BlockState state,
             @Nullable BlockEntity blockEntity, ItemStack destroyedWith) {
-    //?}
+    *///?}
         super.playerDestroy(level, player, pos, state, blockEntity, destroyedWith);
         if (player instanceof ServerPlayer serverPlayer && isMaxAge(state)) {
             AgricultureMilestones.harvested(serverPlayer);

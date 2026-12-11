@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-11
+
+### Changed
+
+- Upgrade modules now come from Neroland Core. NeroAgriculture no longer registers its own Agriculture Speed Module
+  and Agriculture Efficiency Module; every machine takes Core's Speed, Efficiency, Range and Capacity Modules
+  (`nerolandcore:speed_module` and the rest) and anything in Core's `neroland:upgrades/*` item tags. Core's Range
+  Module now widens the Auto Planter, Harvester and Fertiliser Applicator work area. The old
+  `neroagriculture:speed_module` and `neroagriculture:efficiency_module` items convert to Core's automatically when a
+  world loads, wherever they are, so modules already in a machine keep working. Their recipes and textures are gone;
+  use Core's recipes.
+- The Planter is now called the **Auto Planter** (its id, `neroagriculture:planter`, is unchanged).
+- Dependencies: Neroland Core 1.33.0 (now the minimum), NeoForge 26.4.0.16-beta, Forge 26.4-67.0.2,
+  NeroSpace 2.15.2.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
+
 ## [0.14.3] - 2026-12-10
 
 ### Fixed

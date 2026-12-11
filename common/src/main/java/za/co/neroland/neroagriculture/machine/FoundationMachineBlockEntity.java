@@ -37,7 +37,7 @@ import za.co.neroland.neroagriculture.catalog.MaterialCatalog;
 import za.co.neroland.neroagriculture.catalog.ResolvedMaterial;
 import za.co.neroland.neroagriculture.config.AgricultureConfig;
 import za.co.neroland.neroagriculture.content.FragmentCharge;
-import za.co.neroland.neroagriculture.content.AgricultureUpgradeItem;
+import za.co.neroland.nerolandcore.upgrade.UpgradeModules;
 import za.co.neroland.neroagriculture.content.FragmentTier;
 import za.co.neroland.neroagriculture.content.MaterialVariant;
 import za.co.neroland.neroagriculture.menu.FoundationMachineMenu;
@@ -112,7 +112,7 @@ public final class FoundationMachineBlockEntity extends AbstractMachineBlockEnti
     public FoundationMachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FOUNDATION_MACHINE.get(), pos, state,
                 AgricultureConfig.MACHINE_ENERGY_CAPACITY.get(), AgricultureConfig.MACHINE_ENERGY_RATE.get(),
-                2, AgricultureUpgradeItem.CLASSIFIER);
+                2, UpgradeModules.CLASSIFIER);
         this.fluid = new FluidBuffer(AgricultureConfig.MACHINE_FLUID_CAPACITY.get(), this::setChanged);
         boolean generator = kind() == MachineKind.GENERATOR;
         installSideConfig(SideConfig.builder()
@@ -467,10 +467,10 @@ public final class FoundationMachineBlockEntity extends AbstractMachineBlockEnti
                 ModDataComponents.SPECIES_VARIANT.set(seed,
                         za.co.neroland.neroagriculture.content.SpeciesVariant.of(definition.id()));
                 //? if >=26.3 {
-                /*if (!player.getInventory().add(seed)) player.drop(seed, false, net.minecraft.util.Prediction.SERVER_ONLY);
-                *///?} else {
-                if (!player.getInventory().add(seed)) player.drop(seed, false);
-                //?}
+                if (!player.getInventory().add(seed)) player.drop(seed, false, net.minecraft.util.Prediction.SERVER_ONLY);
+                //?} else {
+                /*if (!player.getInventory().add(seed)) player.drop(seed, false);
+                *///?}
             });
         }
         blockedReason = MachineBlockedReason.COMPLETE;

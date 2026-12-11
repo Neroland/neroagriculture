@@ -27,10 +27,10 @@ public final class MaterialItemTint {
         CustomModelData data = stack.get(DataComponents.CUSTOM_MODEL_DATA);
         int rgb = data == null ? DEFAULT_RGB : data.value();
         //?} else {
-        //var tag = stack.getTag();
-        //int rgb = tag == null || !tag.contains("CustomModelData", net.minecraft.nbt.Tag.TAG_ANY_NUMERIC)
-        //        ? DEFAULT_RGB : tag.getInt("CustomModelData");
-        //?}
+        /^var tag = stack.getTag();
+        int rgb = tag == null || !tag.contains("CustomModelData", net.minecraft.nbt.Tag.TAG_ANY_NUMERIC)
+                ? DEFAULT_RGB : tag.getInt("CustomModelData");
+        ^///?}
         return 0xFF000000 | (rgb & 0xFFFFFF);
     }
 }

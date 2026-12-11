@@ -2,7 +2,7 @@ package za.co.neroland.neroagriculture.fluid;
 
 // Minecraft 26.4 has one fluid per liquid; Fabric builds AgricultureLiquidFluid there instead.
 //? if <26.4 {
-import net.minecraft.core.BlockPos;
+/*import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -16,12 +16,12 @@ import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
-/**
+/^*
  * Fabric has no fluid-type abstraction of its own, so NeroAgriculture's fluids are plain
  * {@link FlowingFluid}s. Every identity question — source, flowing, bucket, liquid block — is
  * answered from the {@link FluidKind} the instance was built for, so biofuel resolves to biofuel
  * rather than to nutrient.
- */
+ ^/
 public abstract class ModFlowingFluid extends FlowingFluid {
     private final FluidKind kind;
 
@@ -40,8 +40,8 @@ public abstract class ModFlowingFluid extends FlowingFluid {
     //? if >=1.21.2 {
     @Override protected boolean canConvertToSource(ServerLevel level) { return false; }
     //?} else {
-    /*@Override protected boolean canConvertToSource(net.minecraft.world.level.Level level) { return false; }
-    *///?}
+    /^@Override protected boolean canConvertToSource(net.minecraft.world.level.Level level) { return false; }
+    ^///?}
     @Override protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) { }
     @Override protected int getSlopeFindDistance(LevelReader level) { return 2; }
     @Override protected int getDropOff(LevelReader level) { return 2; }
@@ -77,4 +77,4 @@ public abstract class ModFlowingFluid extends FlowingFluid {
         @Override public boolean isSource(FluidState state) { return false; }
     }
 }
-//?}
+*///?}

@@ -24,6 +24,6 @@ crafting recipes so the loop is usable before Stage 12 adds crop-derived biomass
 Use speed or yield fertiliser on a bed by hand, or use the **Fertiliser Applicator** —
 an area machine that doses grow beds in its 3×3–9×9 range, consuming one fertiliser item per bed
 and spending NF per application. It obeys the same ownership/claim checks, loaded-chunk limits, and exact
-item accounting as the Planter and Harvester.
+item accounting as the Auto Planter and Harvester.
 
 See also: [Automation](Automation.md), [Grow Beds](Grow-Beds.md).

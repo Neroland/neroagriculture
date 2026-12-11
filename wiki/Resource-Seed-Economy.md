@@ -97,6 +97,6 @@ their own energy and nutrient costs.
 ## Automation
 
 The full loop automates end to end once you have paid in: hoppers/pipes, the
-[Planter & Harvester](Automation.md), and [crop towers](Crop-Towers.md).
+[Auto Planter & Harvester](Automation.md), and [crop towers](Crop-Towers.md).
 
 The tier yield cap applies to the final fragment count after genetics, fertiliser, cycle and automation bonuses. Manual harvesting, grow-bed storage, harvesters and crop towers follow the same cap. Catalog-defined colours are applied to newly produced seeds and fragments; older items retain their saved tint and may occupy separate inventory stacks after a colour changes.

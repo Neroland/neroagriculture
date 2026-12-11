@@ -1,6 +1,6 @@
-# Automation — Planter and Harvester
+# Automation — Auto Planter and Harvester
 
-The **Planter** and **Harvester** are NF-powered machines that work a square area of grow beds around
+The **Auto Planter** and **Harvester** are NF-powered machines that work a square area of grow beds around
 themselves, so a flat farm can run hands-free. Both use the same bounded, interval-batched engine and never
 scan the whole area every tick or force-load chunks.
 
@@ -9,7 +9,7 @@ scan the whole area every tick or force-load chunks.
 Build a flat field of grow beds around the machine at the machine's own Y level. Each work interval the
 machine processes a bounded number of columns from a rolling cursor:
 
-- The **Planter** looks for an empty bed with a spare space above it and plants a matching seed from its
+- The **Auto Planter** looks for an empty bed with a spare space above it and plants a matching seed from its
   inventory, validating the same catalog, tier, gate and dimension rules as manual planting.
 - The **Harvester** takes any mature crop in the area in place — the plant and its harvest history are
   preserved (no block replacement), and produce goes to its inventory or drops at the machine if full.
@@ -19,16 +19,22 @@ of columns are handled per pass, unloaded columns are skipped, and each operatio
 
 ## Loading items and upgrades
 
-Hoppers and pipes load seeds into a Planter and pull produce from a Harvester through the machine's item
+Hoppers and pipes load seeds into an Auto Planter and pull produce from a Harvester through the machine's item
 faces and Core [side configuration](Side-Configuration.md). You can also right-click the machine with a
 seed, a fertiliser, or an upgrade module in hand to drop it straight into a free slot; right-click with an
 empty hand to read the machine's status (mode, area size, NF, owner, speed).
 
 ## Upgrades and area size
 
-Core upgrade modules slot into every machine. **Range** modules step the work area 3×3 → 5×5 → 7×7 → 9×9
+Neroland Core's upgrade modules (`nerolandcore:speed_module`, `efficiency_module`, `range_module`,
+`capacity_module`, crafted from Core's recipes) slot into every machine, as does any item a mod or data pack
+adds to Core's `neroland:upgrades/*` item tags. **Range** modules step the work area 3×3 → 5×5 → 7×7 → 9×9
 (clamped at 9×9). **Speed** modules make passes more effective and **Efficiency** modules lower the energy
 cost, exactly as on the fabrication machines.
+
+NeroAgriculture used to register its own Agriculture Speed and Efficiency Modules. Worlds that still hold
+them load them as Core's Speed and Efficiency Modules automatically, wherever they sit: in a machine's
+upgrade slots, a chest or a player's inventory.
 
 ## Ownership and claims
 

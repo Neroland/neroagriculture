@@ -25,10 +25,10 @@ public final class NutrientOnlyTank implements NeroFluidStorage {
 
     public static boolean isNutrient(@Nullable Fluid fluid) {
         //? if >=26.4 {
-        /*return fluid != null && fluid != Fluids.EMPTY && fluid == ModFluids.NUTRIENT.get();
-        *///?} else {
-        return fluid != null && fluid != Fluids.EMPTY && fluid.isSame(ModFluids.NUTRIENT.get());
-        //?}
+        return fluid != null && fluid != Fluids.EMPTY && fluid == ModFluids.NUTRIENT.get();
+        //?} else {
+        /*return fluid != null && fluid != Fluids.EMPTY && fluid.isSame(ModFluids.NUTRIENT.get());
+        *///?}
     }
 
     @Override public Fluid getFluid() { return delegate.getFluid(); }

@@ -130,7 +130,7 @@ per loader.
 `/neroagriculture gallery` builds a working farm: a 3×2 grid of tier grow beds, each powered
 (Creative Battery) and nutrient-filled, with a fully grown ore crop on top (Coal — a Territe crop — on a
 Forgite bed;
-Iron, Copper, Gold on Forgite; Diamond, Emerald on Orbite), flanked by a Planter and Harvester. Every
+Iron, Copper, Gold on Forgite; Diamond, Emerald on Orbite), flanked by an Auto Planter and Harvester. Every
 crop is at max age, so **right-clicking a grown crop harvests its fragment and leaves the crop planted**
 (age resets to 0). Higher-tier ores still need their Core progression gate open to harvest — intended
 behaviour. Note: a freshly placed crop block with no material variant (e.g. from the block-grid

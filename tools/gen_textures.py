@@ -1015,64 +1015,7 @@ def gen_lump(name, ramp):
     item_generated(name)
 
 
-def gen_module(name, glyph, accent):
-    img = new_img()
-    px = img.load()
-    # chip / circuit board
-    board = mix(accent, (0, 0, 0, 255), 0.45)
-    for y in range(7, 26):
-        for x in range(7, 26):
-            px[x, y] = board if (x + y) % 2 else mix(board, (0, 0, 0, 255), 0.25)
-    bevel_box(px, 7, 7, 25, 25, mix(accent, (255, 255, 255, 255), 0.3), (0, 0, 0, 255))
-    # pins
-    for i in range(9, 24, 3):
-        px[i, 5] = LAB[2]
-        px[i, 6] = LAB_DARK
-        px[i, 26] = LAB[2]
-        px[i, 27] = LAB_DARK
-    # traces
-    for i in range(9, 24):
-        px[i, 16] = mix(accent, (255, 255, 255, 255), 0.2)
-    # glyph
-    if glyph == "speed":
-        for i in range(6):
-            px[13 + i, 12 + i] = G4
-            px[13 + i, 13 + i] = accent
-            px[12 + i, 18 - i] = accent
-    elif glyph == "gear":
-        for a in range(0, 360, 45):
-            x = 16 + int(5 * math.cos(math.radians(a)))
-            y = 16 + int(5 * math.sin(math.radians(a)))
-            px[x, y] = G4
-        px[16, 16] = accent
-    save_tex(img, "item", name)
-    item_generated(name)
-
-
-def gen_variant_fragment():
-    # resource_fragment — a component-tinted generic fragment mote (neutral green)
-    name = "resource_fragment"
-    img = new_img()
-    px = img.load()
-    for y in range(S):
-        for x in range(S):
-            d = math.hypot(x - 16, y - 16)
-            if d < 8:
-                px[x, y] = mix(G1, G2, 1 - d / 8)
-            elif d < 10:
-                px[x, y] = mix(G0, G1, (10 - d) / 2)
-    for a in range(0, 360, 45):
-        x = 16 + int(9 * math.cos(math.radians(a)))
-        y = 16 + int(9 * math.sin(math.radians(a)))
-        px[x, y] = G4
-    px[16, 16] = G4
-    save_tex(img, "item", name)
-    item_generated(name)
-
-
-def gen_module_wrappers():
-    gen_module("speed_module", "speed", TIER["orbite"])
-    gen_module("efficiency_module", "gear", G2)
+# The Speed and Efficiency Modules are Neroland Core's (nerolandcore:*_module) and are painted there.
 
 
 # ================= GUI =================
@@ -1203,7 +1146,6 @@ def main():
     gen_fertiliser("yield_fertiliser", (226, 208, 120, 255))
     gen_lump("biomass", [G0, G1, mix(G1, SOIL[0], 0.5)])
     gen_lump("crop_waste", [SOIL[1], SOIL[0], (96, 92, 60, 255)])
-    gen_module_wrappers()
 
     greyscale_tint_base("resource_seed")
     greyscale_tint_base("resource_fragment")

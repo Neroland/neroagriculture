@@ -139,12 +139,12 @@ public final class SpeciesCropBlock extends BaseEntityBlock {
     }
 
     //? if >=26.3 {
-    /*@Override public void playerDestroy(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player, BlockPos pos, BlockState state,
+    @Override public void playerDestroy(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player, BlockPos pos, BlockState state,
             @Nullable BlockEntity blockEntity, ItemStack destroyedWith) {
-    *///?} else {
-    @Override public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
+    //?} else {
+    /*@Override public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
             @Nullable BlockEntity blockEntity, ItemStack destroyedWith) {
-    //?}
+    *///?}
         super.playerDestroy(level, player, pos, state, blockEntity, destroyedWith);
         if (player instanceof ServerPlayer serverPlayer && state.getValue(AGE) >= MAX_AGE) {
             AgricultureMilestones.harvested(serverPlayer);

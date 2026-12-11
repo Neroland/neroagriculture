@@ -50,7 +50,7 @@ public final class NeroAgricultureFabricClient implements ClientModInitializer {
             public <M extends AbstractContainerMenu, U extends AbstractContainerScreen<M>> void register(
                     MenuType<M> type, ScreenBindings.ScreenFactory<M, U> factory) {
                 //? if >=26.4 {
-                /*// 26.4 keeps menu screens in a client registry; Fabric leaves it open during mod init.
+                // 26.4 keeps menu screens in a client registry; Fabric leaves it open during mod init.
                 MenuScreens.ScreenConstructor<M, U> ctor = factory::create;
                 net.minecraft.core.Registry.register(
                         net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
@@ -58,9 +58,9 @@ public final class NeroAgricultureFabricClient implements ClientModInitializer {
                                 net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN,
                                 net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type)),
                         ctor);
-                *///?} else {
-                MenuScreens.register(type, factory::create);
-                //?}
+                //?} else {
+                /*MenuScreens.register(type, factory::create);
+                *///?}
             }
         });
         // Register the crop tint through Fabric API's BlockColorRegistry: the same CropTintSource the
@@ -92,18 +92,18 @@ public final class NeroAgricultureFabricClient implements ClientModInitializer {
     private static void registerFluidModels() {
         for (FluidKind kind : FluidKind.values()) {
             //? if >=26.4 {
-            /*FluidRenderingRegistry.register(kind.source().get(), new FluidModel.Unbaked(
+            FluidRenderingRegistry.register(kind.source().get(), new FluidModel.Unbaked(
                     new Material(Identifier.fromNamespaceAndPath(NeroAgricultureCommon.MOD_ID, "block/" + kind.id() + "_still")),
                     new Material(Identifier.fromNamespaceAndPath(NeroAgricultureCommon.MOD_ID, "block/" + kind.id() + "_flow")),
                     (Material) null,
                     (BlockTintSource) null));
-            *///?} else if >=26.1 {
-            FluidRenderingRegistry.register(kind.source().get(), kind.flowing().get(), new FluidModel.Unbaked(
+            //?} else if >=26.1 {
+            /*FluidRenderingRegistry.register(kind.source().get(), kind.flowing().get(), new FluidModel.Unbaked(
                     new Material(Identifier.fromNamespaceAndPath(NeroAgricultureCommon.MOD_ID, "block/" + kind.id() + "_still")),
                     new Material(Identifier.fromNamespaceAndPath(NeroAgricultureCommon.MOD_ID, "block/" + kind.id() + "_flow")),
                     (Material) null,
                     (BlockTintSource) null));
-            //?} else {
+            *///?} else {
             /*FluidRenderHandlerRegistry.INSTANCE.register(kind.source().get(), kind.flowing().get(),
                     new SimpleFluidRenderHandler(
                             Identifier.fromNamespaceAndPath(NeroAgricultureCommon.MOD_ID, "block/" + kind.id() + "_still"),

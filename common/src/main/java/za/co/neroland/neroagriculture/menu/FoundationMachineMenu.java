@@ -44,68 +44,68 @@ public final class FoundationMachineMenu extends AbstractContainerMenu {
         // Inputs enforce the machine's own hopper filter so a click can't stash items the resolvers
         // never consume (every other menu already routes mayPlace through canPlaceItem).
         //? if >=26.4 {
-        /*addSlot(new Slot(machine, 0, 17, 30, Slot.Section.CONTAINER) {
-        *///?} else {
-        addSlot(new Slot(machine, 0, 17, 30) {
-        //?}
+        addSlot(new Slot(machine, 0, 17, 30, Slot.Section.CONTAINER) {
+        //?} else {
+        /*addSlot(new Slot(machine, 0, 17, 30) {
+        *///?}
             @Override public boolean mayPlace(ItemStack stack) { return machine.canPlaceItem(0, stack); }
         });
         //? if >=26.4 {
-        /*addSlot(new Slot(machine, 1, 39, 30, Slot.Section.CONTAINER) {
-        *///?} else {
-        addSlot(new Slot(machine, 1, 39, 30) {
-        //?}
+        addSlot(new Slot(machine, 1, 39, 30, Slot.Section.CONTAINER) {
+        //?} else {
+        /*addSlot(new Slot(machine, 1, 39, 30) {
+        *///?}
             @Override public boolean mayPlace(ItemStack stack) { return machine.canPlaceItem(1, stack); }
         });
         //? if >=26.4 {
-        /*addSlot(new Slot(machine, 2, 61, 30, Slot.Section.CONTAINER) {
-        *///?} else {
-        addSlot(new Slot(machine, 2, 61, 30) {
-        //?}
+        addSlot(new Slot(machine, 2, 61, 30, Slot.Section.CONTAINER) {
+        //?} else {
+        /*addSlot(new Slot(machine, 2, 61, 30) {
+        *///?}
             @Override public boolean mayPlace(ItemStack stack) { return machine.canPlaceItem(2, stack); }
         });
         //? if >=26.4 {
-        /*addSlot(new Slot(machine, 3, 127, 30, Slot.Section.RESULT) {
-        *///?} else {
-        addSlot(new Slot(machine, 3, 127, 30) {
-        //?}
+        addSlot(new Slot(machine, 3, 127, 30, Slot.Section.RESULT) {
+        //?} else {
+        /*addSlot(new Slot(machine, 3, 127, 30) {
+        *///?}
             @Override public boolean mayPlace(ItemStack stack) { return false; }
         });
         //? if >=26.4 {
-        /*addSlot(new Slot(machine, 4, 149, 30, Slot.Section.RESULT) {
-        *///?} else {
-        addSlot(new Slot(machine, 4, 149, 30) {
-        //?}
+        addSlot(new Slot(machine, 4, 149, 30, Slot.Section.RESULT) {
+        //?} else {
+        /*addSlot(new Slot(machine, 4, 149, 30) {
+        *///?}
             @Override public boolean mayPlace(ItemStack stack) { return false; }
         });
         //? if >=26.4 {
-        /*addSlot(new Slot(machine, 5, 83, 30, Slot.Section.CONTAINER) {
-        *///?} else {
-        addSlot(new Slot(machine, 5, 83, 30) {
-        //?}
+        addSlot(new Slot(machine, 5, 83, 30, Slot.Section.CONTAINER) {
+        //?} else {
+        /*addSlot(new Slot(machine, 5, 83, 30) {
+        *///?}
             @Override public boolean mayPlace(ItemStack stack) { return machine.canPlaceItem(5, stack); }
         });
         //? if >=26.4 {
-        /*addSlot(new Slot(machine, 6, 105, 30, Slot.Section.CONTAINER) {
-        *///?} else {
-        addSlot(new Slot(machine, 6, 105, 30) {
-        //?}
+        addSlot(new Slot(machine, 6, 105, 30, Slot.Section.CONTAINER) {
+        //?} else {
+        /*addSlot(new Slot(machine, 6, 105, 30) {
+        *///?}
             @Override public boolean mayPlace(ItemStack stack) { return machine.canPlaceItem(6, stack); }
         });
         for (int row = 0; row < 3; row++) {
             //? if >=26.4 {
-            /*for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9,
-                    8 + col * 18, 88 + row * 18, Slot.Section.INVENTORY));
-            *///?} else {
             for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9,
+                    8 + col * 18, 88 + row * 18, Slot.Section.INVENTORY));
+            //?} else {
+            /*for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9,
                     8 + col * 18, 88 + row * 18));
-            //?}
+            *///?}
         }
         //? if >=26.4 {
-        /*for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 146, Slot.Section.HOTBAR));
-        *///?} else {
-        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 146));
-        //?}
+        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 146, Slot.Section.HOTBAR));
+        //?} else {
+        /*for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 146));
+        *///?}
         addDataSlots(data);
     }
 

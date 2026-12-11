@@ -67,18 +67,18 @@ public final class NeroAgricultureEmiPlugin implements EmiPlugin {
     /** EMI's copy of the synced fabrication recipes, else NeroAgriculture's own copy of the same packet. */
     private static List<RecipeHolder<FabricationRecipe>> syncedRecipes(EmiRegistry registry) {
         //? if >=26.3 {
-        /*return ViewerRecipes.all();
-        *///?} else {
-        Collection<RecipeHolder<?>> fromEmi;
+        return ViewerRecipes.all();
+        //?} else {
+        /*Collection<RecipeHolder<?>> fromEmi;
         try {
             //? if >=1.21.2 {
             net.minecraft.world.item.crafting.RecipeMap recipeMap = registry.getRecipeMap();
             fromEmi = recipeMap == null ? null : recipeMap.values();
             //?}
             //? if <1.21.2 {
-            /*// EMI for 1.21.1 hands out the client's full recipe manager (every recipe still syncs there).
+            /^// EMI for 1.21.1 hands out the client's full recipe manager (every recipe still syncs there).
             fromEmi = registry.getRecipeManager().getRecipes();
-            *///?}
+            ^///?}
         } catch (LinkageError e) {
             // The EMI build installed changed its registry API (MC-NEROAGRICULTURE-4: a missing
             // EmiRegistry method crashed EMI's reload). Fall back to our own synced copy instead.
@@ -87,6 +87,6 @@ public final class NeroAgricultureEmiPlugin implements EmiPlugin {
         }
         List<RecipeHolder<FabricationRecipe>> fabrication = fromEmi == null ? List.of() : ViewerRecipes.fabrication(fromEmi);
         return fabrication.isEmpty() ? ViewerRecipes.all() : fabrication;
-        //?}
+        *///?}
     }
 }

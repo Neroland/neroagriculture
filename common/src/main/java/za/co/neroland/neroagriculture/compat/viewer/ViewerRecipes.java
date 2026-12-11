@@ -61,9 +61,9 @@ public final class ViewerRecipes {
             //? if >=1.20.2 {
             return fabrication(level.getRecipeManager().getRecipes());
             //?} else {
-            //return fabrication(level.getRecipeManager().getRecipes().stream()
-            //        .<RecipeHolder<?>>map(recipe -> new RecipeHolder<>(recipe.getId(), recipe)).toList());
-            //?}
+            /^return fabrication(level.getRecipeManager().getRecipes().stream()
+                    .<RecipeHolder<?>>map(recipe -> new RecipeHolder<>(recipe.getId(), recipe)).toList());
+            ^///?}
         }
         *///?}
         return recipes;
