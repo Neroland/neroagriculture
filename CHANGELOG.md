@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-12
+
+### Added
+
+- Hovering an empty upgrade slot now shows which modules the machine accepts: Range Modules on the Auto Planter,
+  Harvester and Fertiliser Applicator (with how far they widen the work area), Speed and Efficiency Modules on the
+  Fragment Extractor, Fragment Infuser and Seed Synthesizer. The Field Generator and Seed Research Bench say that
+  modules have no effect on them.
+
+### Changed
+
+- Dependencies: Neroland Core 1.35.0 (now the minimum), NeoForge 26.4.0.24-beta, Forge 26.4-67.0.4,
+  NeroSpace 2.17.1.
+
 ## [0.15.0] - 2026-12-11
 
 ### Changed

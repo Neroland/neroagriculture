@@ -1,6 +1,9 @@
 package za.co.neroland.neroagriculture.menu;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -12,6 +15,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import za.co.neroland.neroagriculture.registry.ModMenuTypes;
+import za.co.neroland.nerolandcore.upgrade.UpgradeHints;
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
 /** Planter / Harvester / Fertiliser-Applicator menu: a 3x3 seed/output grid, three upgrade slots, and mode/energy/range sync. */
 public final class AreaMachineMenu extends AbstractContainerMenu {
@@ -21,6 +26,11 @@ public final class AreaMachineMenu extends AbstractContainerMenu {
     private static final int DATA_COUNT = 4;
     /** The base slots plus exact energy stored / capacity as split pairs (gauge tooltips). */
     public static final int SYNCED_COUNT = DATA_COUNT + GaugeData.splitSlots(2);
+    /** Planter, Harvester and Fertiliser Applicator: only Range modules change their work. */
+    private static final List<Component> UPGRADE_HINT = UpgradeHints.builder()
+            .accepts(UpgradeType.RANGE)
+            .note(Component.translatable("screen.neroagriculture.upgrade_hint.range"))
+            .build();
     private final Container machine;
     private final ContainerData data;
     private final BlockPos blockPos;
@@ -48,14 +58,7 @@ public final class AreaMachineMenu extends AbstractContainerMenu {
             });
         }
         for (int i = 0; i < 3; i++) {
-            final int index = UPGRADE_START + i;
-            //? if >=26.4 {
-            addSlot(new Slot(machine, index, 152, 18 + i * 18, Slot.Section.CONTAINER) {
-            //?} else {
-            /*addSlot(new Slot(machine, index, 152, 18 + i * 18) {
-            *///?}
-                @Override public boolean mayPlace(ItemStack s) { return machine.canPlaceItem(index, s); }
-            });
+            addSlot(new ModuleSlot(machine, UPGRADE_START + i, 152, 18 + i * 18, () -> UPGRADE_HINT));
         }
         for (int row = 0; row < 3; row++) {
             //? if >=26.4 {
