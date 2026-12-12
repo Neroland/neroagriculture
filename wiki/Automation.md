@@ -29,8 +29,8 @@ empty hand to read the machine's status (mode, area size, NF, owner, speed).
 Neroland Core's upgrade modules (`nerolandcore:speed_module`, `efficiency_module`, `range_module`,
 `capacity_module`, crafted from Core's recipes) slot into every machine, as does any item a mod or data pack
 adds to Core's `neroland:upgrades/*` item tags. **Range** modules step the work area 3×3 → 5×5 → 7×7 → 9×9
-(clamped at 9×9). **Speed** modules make passes more effective and **Efficiency** modules lower the energy
-cost, exactly as on the fabrication machines.
+(clamped at 9×9). Range is the only module that changes these machines' work. Hover over an empty upgrade slot
+to see which modules the machine accepts.
 
 NeroAgriculture used to register its own Agriculture Speed and Efficiency Modules. Worlds that still hold
 them load them as Core's Speed and Efficiency Modules automatically, wherever they sit: in a machine's

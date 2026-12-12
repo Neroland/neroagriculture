@@ -51,5 +51,9 @@ tracking is enabled. The screen shows progress,
 NF, and explicit blocked states such as no power, closed gate, missing research, invalid components, or
 full output.
 
+Each fabrication machine has two upgrade slots. Speed Modules shorten a fabrication and Efficiency Modules lower
+its energy cost on the Fragment Extractor, Fragment Infuser and Seed Synthesizer; modules have no effect on the
+Field Generator or the Seed Research Bench. Hover over an empty upgrade slot to see which modules a machine accepts.
+
 Removing a machine by any means — survival or creative break, or an explosion — drops its inventory,
 including installed upgrade modules; nothing inside is ever voided.

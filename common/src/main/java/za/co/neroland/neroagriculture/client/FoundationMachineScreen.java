@@ -15,6 +15,7 @@ import za.co.neroland.neroagriculture.menu.FoundationMachineMenu;
 import za.co.neroland.neroagriculture.network.ClientMachineMenuPositions;
 import za.co.neroland.neroagriculture.network.MachineActionPayload;
 import za.co.neroland.neroagriculture.platform.Services;
+import za.co.neroland.nerolandcore.client.UpgradeSlotTooltip;
 
 /**
  * The one registered container screen for every NeroAgriculture foundation machine (the four blocks
@@ -76,7 +77,9 @@ public final class FoundationMachineScreen extends AbstractContainerScreen<Found
 
     @Override public void render(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
-        hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);
+        if (!UpgradeSlotTooltip.show(g, font, upgradeHintSlot(), mouseX, mouseY)) {
+            hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);
+        }
         this.renderTooltip(g, mouseX, mouseY);
     }
 
@@ -160,9 +163,12 @@ public final class FoundationMachineScreen extends AbstractContainerScreen<Found
 
         //? if >=26.4 {
         super.extractContents(g);
+        UpgradeSlotTooltip.show(g, font, upgradeHintSlot(), mouseX, mouseY);
         //?} else if >=26.1 {
         /*super.extractContents(g, mouseX, mouseY, partialTick);
-        hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);
+        if (!UpgradeSlotTooltip.show(g, font, upgradeHintSlot(), mouseX, mouseY)) {
+            hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);
+        }
         *///?}
     }
 
@@ -199,5 +205,15 @@ public final class FoundationMachineScreen extends AbstractContainerScreen<Found
     private BlockPos machinePosition() {
         if (machinePos == null) machinePos = ClientMachineMenuPositions.poll(menu.containerId);
         return machinePos;
+    }
+
+    /** The slot under the mouse, for the upgrade slot hint (26.4 keeps it behind a slot widget). */
+    private Slot upgradeHintSlot() {
+        //? if >=26.4 {
+        net.minecraft.client.gui.components.inventory.SlotWidget widget = getHoveredSlot();
+        return widget == null ? null : widget.slot();
+        //?} else {
+        /*return this.hoveredSlot;
+        *///?}
     }
 }

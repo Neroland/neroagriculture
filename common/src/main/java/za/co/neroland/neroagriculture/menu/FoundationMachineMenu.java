@@ -1,6 +1,9 @@
 package za.co.neroland.neroagriculture.menu;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -15,6 +18,8 @@ import za.co.neroland.neroagriculture.machine.FoundationMachineBlockEntity;
 import za.co.neroland.neroagriculture.machine.MachineBlockedReason;
 import za.co.neroland.neroagriculture.machine.MachineKind;
 import za.co.neroland.neroagriculture.registry.ModMenuTypes;
+import za.co.neroland.nerolandcore.upgrade.UpgradeHints;
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
 /** Five-slot fabrication menu with bounded progress, energy, status, and machine-kind sync. */
 public final class FoundationMachineMenu extends AbstractContainerMenu {
@@ -23,6 +28,13 @@ public final class FoundationMachineMenu extends AbstractContainerMenu {
     public static final int BASE_COUNT = 5;
     /** The base slots plus exact energy stored / capacity as split pairs (gauge tooltips). */
     public static final int SYNCED_COUNT = BASE_COUNT + GaugeData.splitSlots(2);
+    /** Extractor, Infuser and Synthesizer: Speed shortens a fabrication, Efficiency lowers its energy cost. */
+    private static final List<Component> FABRICATION_HINT = UpgradeHints.forTypes(UpgradeType.SPEED,
+            UpgradeType.EFFICIENCY);
+    /** Field Generator and Seed Research Bench: no module changes what they do. */
+    private static final List<Component> NO_EFFECT_HINT = UpgradeHints.builder()
+            .note(Component.translatable("screen.neroagriculture.upgrade_hint.no_effect"))
+            .build();
     private final Container machine;
     private final ContainerData data;
     private final BlockPos blockPos;
@@ -78,20 +90,8 @@ public final class FoundationMachineMenu extends AbstractContainerMenu {
         *///?}
             @Override public boolean mayPlace(ItemStack stack) { return false; }
         });
-        //? if >=26.4 {
-        addSlot(new Slot(machine, 5, 83, 30, Slot.Section.CONTAINER) {
-        //?} else {
-        /*addSlot(new Slot(machine, 5, 83, 30) {
-        *///?}
-            @Override public boolean mayPlace(ItemStack stack) { return machine.canPlaceItem(5, stack); }
-        });
-        //? if >=26.4 {
-        addSlot(new Slot(machine, 6, 105, 30, Slot.Section.CONTAINER) {
-        //?} else {
-        /*addSlot(new Slot(machine, 6, 105, 30) {
-        *///?}
-            @Override public boolean mayPlace(ItemStack stack) { return machine.canPlaceItem(6, stack); }
-        });
+        addSlot(new ModuleSlot(machine, 5, 83, 30, () -> upgradeHint(machineKind())));
+        addSlot(new ModuleSlot(machine, 6, 105, 30, () -> upgradeHint(machineKind())));
         for (int row = 0; row < 3; row++) {
             //? if >=26.4 {
             for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9,
@@ -123,6 +123,14 @@ public final class FoundationMachineMenu extends AbstractContainerMenu {
     public MachineKind machineKind() {
         int value = data.get(4);
         return value >= 0 && value < MachineKind.values().length ? MachineKind.values()[value] : MachineKind.OTHER;
+    }
+
+    /** The hover hint for this machine's empty upgrade slots. */
+    private static List<Component> upgradeHint(MachineKind kind) {
+        return switch (kind) {
+            case EXTRACTOR, INFUSER, SYNTHESIZER -> FABRICATION_HINT;
+            default -> NO_EFFECT_HINT;
+        };
     }
 
     @Override public ItemStack quickMoveStack(Player player, int index) {

@@ -128,6 +128,8 @@
   "screen.neroagriculture.genetics.insert_seed": "Insert a seed to read its traits",
   "screen.neroagriculture.area.show": "Show area",
   "screen.neroagriculture.area.hide": "Hide area",
+  "screen.neroagriculture.upgrade_hint.range": "Range widens the work area, up to 9×9",
+  "screen.neroagriculture.upgrade_hint.no_effect": "Modules have no effect on this machine",
   "screen.neroagriculture.tower.unformed": "Not formed",
   "screen.neroagriculture.tower.status": "Height %s — %s slots active",
   "machine.neroagriculture.status.idle": "Idle",

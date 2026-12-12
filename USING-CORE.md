@@ -1,11 +1,11 @@
 # Consuming Neroland Core
 
-NeroAgriculture hard-depends on **Neroland Core 1.33.0 or newer within the 1.x API line**. The
+NeroAgriculture hard-depends on **Neroland Core 1.35.0 or newer within the 1.x API line**. The
 build pin lives in `gradle.properties` and selects one artifact for each loader and Minecraft
 version:
 
 ```text
-za.co.neroland.nerolandcore:nerolandcore-<loader>-<mc>:1.33.0
+za.co.neroland.nerolandcore:nerolandcore-<loader>-<mc>:1.35.0
 ```
 
 ## Upgrade modules
@@ -14,6 +14,10 @@ Every machine builds its `UpgradeContainer` with `upgrade.UpgradeModules.CLASSIF
 Core's Speed, Efficiency, Range and Capacity Modules and anything in the `neroland:upgrades/*` item tags.
 NeroAgriculture registers no module items of its own; Core's `registry.LegacyIds` loads the old
 `neroagriculture:speed_module` and `neroagriculture:efficiency_module` ids as Core's.
+
+The menus' upgrade slots are `menu.ModuleSlot`, an `upgrade.HintedSlot` (Core 1.35.0) whose lines come from
+`upgrade.UpgradeHints`; the Area Machine and Foundation Machine screens show them through
+`client.UpgradeSlotTooltip` while the slot is empty.
 
 ## Local development
 

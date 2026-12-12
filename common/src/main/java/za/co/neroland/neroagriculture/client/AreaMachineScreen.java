@@ -7,6 +7,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
 import za.co.neroland.neroagriculture.menu.AreaMachineMenu;
+import za.co.neroland.nerolandcore.client.UpgradeSlotTooltip;
 
 /**
  * Texture-free screen for the Planter / Harvester / Fertiliser Applicator (all one block entity): a 3x3
@@ -55,7 +56,9 @@ public final class AreaMachineScreen extends AbstractContainerScreen<AreaMachine
 
     @Override public void render(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
-        hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);
+        if (!UpgradeSlotTooltip.show(g, font, upgradeHintSlot(), mouseX, mouseY)) {
+            hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);
+        }
         this.renderTooltip(g, mouseX, mouseY);
     }
 
@@ -118,9 +121,12 @@ public final class AreaMachineScreen extends AbstractContainerScreen<AreaMachine
 
         //? if >=26.4 {
         super.extractContents(g);
+        UpgradeSlotTooltip.show(g, font, upgradeHintSlot(), mouseX, mouseY);
         //?} else if >=26.1 {
         /*super.extractContents(g, mouseX, mouseY, partialTick);
-        hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);
+        if (!UpgradeSlotTooltip.show(g, font, upgradeHintSlot(), mouseX, mouseY)) {
+            hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);
+        }
         *///?}
     }
 
@@ -155,5 +161,15 @@ public final class AreaMachineScreen extends AbstractContainerScreen<AreaMachine
     *///?}
         g.text(font, title, titleLabelX, titleLabelY, TEXT, false);
         g.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED, false);
+    }
+
+    /** The slot under the mouse, for the upgrade slot hint (26.4 keeps it behind a slot widget). */
+    private Slot upgradeHintSlot() {
+        //? if >=26.4 {
+        net.minecraft.client.gui.components.inventory.SlotWidget widget = getHoveredSlot();
+        return widget == null ? null : widget.slot();
+        //?} else {
+        /*return this.hoveredSlot;
+        *///?}
     }
 }
