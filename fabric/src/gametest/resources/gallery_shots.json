@@ -1,6 +1,14 @@
 {
   "prefix": "neroagriculture",
-  "origin": { "pos": [0.5, 200.0, 0.5], "yaw": 0.0, "pitch": 0.0 },
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0
+  },
   "setup": [
     "fill -31 199 -32 44 199 29 minecraft:dirt",
     "fill -31 200 -32 44 200 29 minecraft:grass_block",
@@ -12,14 +20,114 @@
     "wait 20"
   ],
   "shots": [
-    { "slug": "ore_crop_farm", "camera": [9.5, 204.0, 16.5], "yaw": -137.0, "pitch": 20.0 },
-    { "slug": "overview", "camera": [-12.0, 220.0, 30.0], "yaw": -150.0, "pitch": 30.0 },
-    { "slug": "block_collection", "camera": [17.0, 209.0, -11.0], "yaw": -45.0, "pitch": 22.0 },
-    { "slug": "greenhouse_and_crop_tower", "camera": [1.5, 205.5, -12.0], "yaw": -159.0, "pitch": 16.0 },
-    { "slug": "fabrication_chain", "camera": [2.5, 204.5, 13.0], "yaw": 0.0, "pitch": 21.0 },
-    { "slug": "life_support_and_genetics", "camera": [-2.0, 207.0, 6.5], "yaw": 90.0, "pitch": 23.0 },
-    { "slug": "grow_bed_screen", "camera": [15.5, 202.0, 6.4], "yaw": 0.0, "pitch": 40.0, "open": [15, 201, 8] },
-    { "slug": "crop_tower_screen", "camera": [12.5, 202.0, -22.6], "yaw": 180.0, "pitch": 40.0, "open": [12, 201, -25] },
-    { "slug": "seed_synthesizer_screen", "commands": ["tick unfreeze", "wait 100"], "camera": [7.5, 202.0, 22.2], "yaw": 0.0, "pitch": 40.0, "open": [7, 201, 24] }
+    {
+      "slug": "ore_crop_farm",
+      "camera": [
+        16.5,
+        203.5,
+        14.0
+      ],
+      "yaw": 180.0,
+      "pitch": 24.0
+    },
+    {
+      "slug": "overview",
+      "camera": [
+        42.0,
+        216.0,
+        30.0
+      ],
+      "yaw": 132.0,
+      "pitch": 24.0
+    },
+    {
+      "slug": "block_collection",
+      "camera": [
+        20.0,
+        205.0,
+        12.0
+      ],
+      "yaw": -140.0,
+      "pitch": 11.0
+    },
+    {
+      "slug": "greenhouse_and_crop_tower",
+      "camera": [
+        6.0,
+        202.0,
+        -17.5
+      ],
+      "yaw": 180.0,
+      "pitch": 2.0
+    },
+    {
+      "slug": "fabrication_chain",
+      "camera": [
+        2.5,
+        203.5,
+        16.5
+      ],
+      "yaw": 0.0,
+      "pitch": 16.0
+    },
+    {
+      "slug": "life_support_and_prospora",
+      "camera": [
+        -15.0,
+        203.5,
+        19.5
+      ],
+      "yaw": 132.0,
+      "pitch": 24.0
+    },
+    {
+      "slug": "grow_bed_screen",
+      "camera": [
+        15.5,
+        202.0,
+        6.4
+      ],
+      "yaw": 0.0,
+      "pitch": 40.0,
+      "open": [
+        15,
+        201,
+        8
+      ]
+    },
+    {
+      "slug": "crop_tower_screen",
+      "camera": [
+        12.5,
+        202.0,
+        -22.6
+      ],
+      "yaw": 180.0,
+      "pitch": 40.0,
+      "open": [
+        12,
+        201,
+        -25
+      ]
+    },
+    {
+      "slug": "seed_synthesizer_screen",
+      "commands": [
+        "tick unfreeze",
+        "wait 100"
+      ],
+      "camera": [
+        7.5,
+        202.0,
+        22.2
+      ],
+      "yaw": 0.0,
+      "pitch": 40.0,
+      "open": [
+        7,
+        201,
+        24
+      ]
+    }
   ]
 }
