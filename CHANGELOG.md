@@ -27,6 +27,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The creative inventory no longer crashes when a Forge client joins a server without NeroAgriculture.
+- Two breeding crosses that shipped but were never loaded now work: Grain Loaf with Sunfruit gives Driftmelon, and
+  Emberroot with Magmagourd gives Glowcap.
+- The End's stellar cycle now applies: crops grow faster in Stellar Bright and slower in Stellar Dark.
+- The Seed Synthesizer and seed fusion run on servers that turned owner tracking off, and in machines without an owner
+  when research is not required.
+- The gallery's Fertiliser Applicator holds a fertiliser it can use.
 
 ## [0.17.0] - 2026-12-20
 

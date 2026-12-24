@@ -293,13 +293,8 @@ public final class FoundationMachineBlockEntity extends AbstractMachineBlockEnti
         var definition = lookup.material().orElseThrow().definition();
         FragmentTier tier = definition.tier();
         if (tier.ordinal() > fusionMaxTier().ordinal()) return fail(MachineBlockedReason.CATALOG_DISABLED);
-        ServerPlayer player = gatePlayer(level);
-        if (player == null || !gateOpen(player, tier)
-                || definition.gate() != null && !ProgressionGates.isOpen(player, definition.gate())) {
-            return fail(MachineBlockedReason.GATE_CLOSED);
-        }
-        MachineBlockedReason researchBlock = researchBlock(player, alloy);
-        if (researchBlock != null) return fail(researchBlock);
+        MachineBlockedReason progressionBlock = progressionBlock(level, tier, definition.gate(), alloy);
+        if (progressionBlock != null) return fail(progressionBlock);
         ItemStack seed = new ItemStack(ModItems.RESOURCE_SEED.get());
         ModDataComponents.MATERIAL_VARIANT.set(seed, MaterialVariant.of(alloy, tier));
         za.co.neroland.neroagriculture.content.MaterialTints.apply(seed, definition.color(), definition.visualFamily());
@@ -336,19 +331,36 @@ public final class FoundationMachineBlockEntity extends AbstractMachineBlockEnti
                 || !items.get(TERTIARY).is(ModItems.PROSPORA_SEED.get())) {
             return fail(MachineBlockedReason.INVALID_COMPONENT);
         }
-        ServerPlayer player = gatePlayer(level);
-        if (player == null || !gateOpen(player, definition.tier())
-                || definition.gate() != null && !ProgressionGates.isOpen(player, definition.gate())) {
-            return fail(MachineBlockedReason.GATE_CLOSED);
-        }
-        MachineBlockedReason researchBlock = researchBlock(player, definition.id());
-        if (researchBlock != null) return fail(researchBlock);
+        MachineBlockedReason progressionBlock =
+                progressionBlock(level, definition.tier(), definition.gate(), definition.id());
+        if (progressionBlock != null) return fail(progressionBlock);
         ItemStack seed = new ItemStack(ModItems.RESOURCE_SEED.get());
         ModDataComponents.MATERIAL_VARIANT.set(seed, MaterialVariant.of(definition.id(), definition.tier()));
         za.co.neroland.neroagriculture.content.MaterialTints.apply(seed, definition.color(), definition.visualFamily());
         Operation operation = recipe == null ? catalogOperation("synthesize", definition, 1, fragmentCost, 1, seed, ItemStack.EMPTY)
                 : operation(recipe, recipe.inputCount(), fragmentCost, 1, seed, ItemStack.EMPTY);
         return canOutput(operation) ? ok(operation) : fail(MachineBlockedReason.OUTPUT_FULL);
+    }
+
+    /**
+     * What the owner's progression still blocks for {@code material}, or null when it may be made. A machine without
+     * an owner has no progression to check: see {@link FabricationRules#ownerlessMayRun}. An owner who is offline
+     * keeps it closed.
+     */
+    @Nullable
+    private MachineBlockedReason progressionBlock(ServerLevel level, FragmentTier tier,
+            net.minecraft.resources.@Nullable Identifier gate, net.minecraft.resources.Identifier material) {
+        ServerPlayer player = gatePlayer(level);
+        if (player == null) {
+            boolean gated = gate != null || MachineProgression.gate(tier) != null
+                    || !za.co.neroland.neroagriculture.progression.SiblingOverlays.tierSatisfied(null, tier);
+            return FabricationRules.ownerlessMayRun(owner != null, gated, AgricultureConfig.REQUIRE_RESEARCH.get(),
+                    AutomationOwner.trackingEnabled()) ? null : MachineBlockedReason.GATE_CLOSED;
+        }
+        if (!gateOpen(player, tier) || gate != null && !ProgressionGates.isOpen(player, gate)) {
+            return MachineBlockedReason.GATE_CLOSED;
+        }
+        return researchBlock(player, material);
     }
 
     @Nullable
@@ -365,17 +377,9 @@ public final class FoundationMachineBlockEntity extends AbstractMachineBlockEnti
         if (!lookup.permitsGrowth()) return fail(MachineBlockedReason.CATALOG_DISABLED);
         var definition = lookup.material().orElseThrow().definition();
         if (variant.family() != definition.tier()) return fail(MachineBlockedReason.INVALID_COMPONENT);
-        ServerPlayer player = gatePlayer(level);
-        if (player == null || !gateOpen(player, definition.tier())
-                || definition.gate() != null && !ProgressionGates.isOpen(player, definition.gate())) {
-            return fail(MachineBlockedReason.GATE_CLOSED);
-        }
-        if (AgricultureConfig.REQUIRE_RESEARCH.get()) {
-            if (!MaterialMilestones.isObserved(player, MaterialMilestoneDefinitions.MATERIAL_DISCOVERED,
-                    definition.id())) return fail(MachineBlockedReason.MILESTONE_REQUIRED);
-            if (!MaterialMilestones.isObserved(player, MachineProgression.RESOURCE_RESEARCH,
-                    definition.id())) return fail(MachineBlockedReason.RESEARCH_REQUIRED);
-        }
+        MachineBlockedReason progressionBlock =
+                progressionBlock(level, definition.tier(), definition.gate(), definition.id());
+        if (progressionBlock != null) return fail(progressionBlock);
         // Prefer a material-specific conversion recipe; otherwise fall back to the generic one so EVERY
         // catalog material (auto-discovered included) can convert — output and cost come from the catalog.
         FabricationRecipe recipe = findRecipe(level, ModRecipeSerializers.CONVERSION.get(), candidate ->

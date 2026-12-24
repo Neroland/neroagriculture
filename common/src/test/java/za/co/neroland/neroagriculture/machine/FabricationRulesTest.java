@@ -64,6 +64,14 @@ class FabricationRulesTest {
         assertEquals(null, FabricationRules.researchBlock(false, false, false));
     }
 
+    @Test void aMachineWithoutAPlayerToCheckRunsOnlyWhereNothingCanBeChecked() {
+        assertTrue(FabricationRules.ownerlessMayRun(false, false, true, false), "the server keeps no owners");
+        assertTrue(FabricationRules.ownerlessMayRun(false, false, false, true), "research is not required");
+        assertFalse(FabricationRules.ownerlessMayRun(false, false, true, true), "an owner could still claim it");
+        assertFalse(FabricationRules.ownerlessMayRun(true, false, false, false), "its owner is offline");
+        assertFalse(FabricationRules.ownerlessMayRun(false, true, false, false), "gated materials stay closed");
+    }
+
     @Test void generatorPausesWithoutDiscardingFuelWhenItsBufferIsFull() {
         assertTrue(FabricationRules.canGenerate(92, 100, 8));
         assertFalse(FabricationRules.canGenerate(93, 100, 8));

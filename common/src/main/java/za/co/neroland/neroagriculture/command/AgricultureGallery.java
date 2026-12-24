@@ -170,7 +170,7 @@ public final class AgricultureGallery {
         liveMachine(level, new BlockPos(wx + EXHIBIT_STEP * 2, fy + 1, wz), ModBlocks.FERTILISER_PROCESSOR.get(),
                 new ItemStack(ModItems.BIOMASS.get(), 64), 0, "Fertiliser Processor — making fertiliser");
         liveMachine(level, new BlockPos(wx + EXHIBIT_STEP * 3, fy + 1, wz), ModBlocks.FERTILISER_APPLICATOR.get(),
-                new ItemStack(ModItems.FERTILISER.get(), 64), 0, "Fertiliser Applicator — auto-doses beds");
+                new ItemStack(ModItems.SPEED_FERTILISER.get(), 64), 0, "Fertiliser Applicator — auto-doses beds");
 
         // PROSPORA PLOT (SW corner): the base crop on plain farmland — the standalone ladder entry.
         int fx2 = wx;

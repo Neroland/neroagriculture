@@ -25,7 +25,8 @@ footprint. See [Art and Visuals](Art-and-Visuals.md) for what the gallery demons
 ## Datapacks
 
 Data-driven content is hand-authored under `data/neroagriculture/neroagriculture/`:
-`materials/`, `foods/`, `environments/`, `cycles/`, and `breeding/`. See
+`materials/`, `foods/`, `environments/`, and `breeding/`. A dimension's cycle goes in the `neroagriculture/cycles/`
+folder of that dimension's own namespace. See
 [Material Recipe Datapacks](Material-Recipe-Datapacks.md) and the per-system pages for formats. Reloads take
 effect on the next server access; catalogs are reload-safe and never reassign material ids.
 

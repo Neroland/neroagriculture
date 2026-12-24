@@ -13,15 +13,17 @@ and **environment** multipliers (clamped to 0.1–4.0), which multiply the norma
 amount. With cycles disabled (`cycles.enabled = false`) or no profile for a dimension, everything resolves
 to 1.0.
 
-A gentle four-season cycle ships for the Overworld by default. Active and upcoming phases show in the crop
-shift-click readout and in the greenhouse and crop-tower status.
+A gentle four-season cycle ships for the Overworld by default, and a two-phase stellar cycle for the End: Stellar
+Bright (growth x1.4, yield x1.2), then Stellar Dark (growth x0.6, yield x0.9), one Minecraft day each. Active and
+upcoming phases show in the crop shift-click readout and in the greenhouse and crop-tower status.
 When a cycle period does not divide evenly into its phases, the final phase includes the remaining
 ticks and the forecast counts down to the actual wraparound.
 
 ## Datapack configuration
 
 Add or replace a dimension's cycle at
-`data/neroagriculture/neroagriculture/cycles/<dimension>.json` (the file name is the dimension path):
+`data/<namespace>/neroagriculture/cycles/<path>.json`, where `<namespace>:<path>` is the dimension's id. The End's
+cycle, for example, is `data/minecraft/neroagriculture/cycles/the_end.json`:
 
 ```json
 {
