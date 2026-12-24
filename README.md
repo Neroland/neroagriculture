@@ -17,7 +17,7 @@ Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
   it), and NeoForge 1.20.2 and later (60 cells).
   Legacy NeoForge 1.20.1 uses the Forge 1.20.1 jar.
 - **Java:** 17 through 1.20.4, 21 for later 1.x releases, and 25 for 26.x
-- **Neroland Core:** 1.37.2 or newer (below 2.0)
+- **Neroland Core:** 1.37.3 or newer (below 2.0)
 - **Recipe viewers:** JEI and EMI integration begin with Minecraft 1.21.1 (not yet on 26.4)
 - Mod id: `neroagriculture` · package `za.co.neroland.neroagriculture`
 
@@ -34,7 +34,7 @@ The build is the repo root, with a flattened cross-loader structure driven by St
 
 ## Building
 
-Neroland Core `1.37.2` is a required dependency. Local builds prefer artifacts published by the
+Neroland Core `1.37.3` is a required dependency. Local builds prefer artifacts published by the
 sibling `../neroland-core` checkout; CI and fresh clones use GitHub Packages. See
 [`USING-CORE.md`](USING-CORE.md) for setup and authentication details.
 
