@@ -1,65 +1,64 @@
-[![NeroLink App](https://img.shields.io/badge/NeroLink_App-Available_Now-60d4e8?style=for-the-badge)](https://nerolandmc.net/nerolink/) [![Explore the Neroland ecosystem](https://img.shields.io/badge/Explore-The_Neroland_Ecosystem-1a5a6c?style=for-the-badge)](https://nerolandmc.net/ecosystem/)
-
-> 📱 **The NeroLink App — your Neroland world on your phone.** Check energy, alerts and machines live, claim quest rewards and search your storage without logging in. **[Get the app at nerolandmc.net →](https://nerolandmc.net/nerolink/)**
->
-> 🌌 **Explore the Neroland ecosystem.** See how NeroAgriculture fits together with the rest of the Nero mods — every mod, wiki and changelog in one place. **[View the ecosystem at nerolandmc.net →](https://nerolandmc.net/ecosystem/)** · [NeroAgriculture on the website](https://nerolandmc.net/mods/neroagriculture/)
-
----
-
 # NeroAgriculture
 
-**Grow it anywhere — hydroponics, alien crops, greenhouses and terraforming that turn a dead planet green in the Neroland universe.**
+**Plant a seed, harvest iron. Then gold, redstone, diamonds and, one day, Nether Stars.**
 
-NeroAgriculture is the **futuristic farming & terraforming** mod of the Neroland ecosystem — the system that makes a colony self-sufficient and a hostile world liveable. Crops become infrastructure here: they feed populations, breathe oxygen into sealed habitats, and burn as biofuel to power the grid. Farm off-world where there is no soil, no air and no sun unless you build it, engineer your crops with genetics, and terraform whole regions as a long, late-game project.
+![Iron, gold and copper crops growing in grow beds](https://raw.githubusercontent.com/Neroland/neroagriculture/main/art/gallery/neroagriculture_gallery_01_ore_crop_farm.png)
 
-Built on **Neroland Core**, so its power/upgrade framework, progression gates, config and `c:` material tags are shared with the rest of the lineup. *(Planned — in design; not yet released.)*
+NeroAgriculture is a Minecraft resource crops farming mod with a sci-fi greenhouse feel. Find a material once, turn it into a seed and grow more of it. Your first small coal patch can become sealed greenhouses, crop towers and a farm that plants and harvests itself.
 
----
+## Why you'll want it
 
-## Farming as infrastructure
+- 💎 **Grow your ores.** Coal, copper, iron, gold, redstone, lapis, quartz, diamonds, emeralds, echo shards and Nether Stars all grow as crops. So do leather, string, ender pearls and more.
+- 🏙️ **Farm straight up.** Stack a crop tower and every layer adds four more crop slots. It plants and harvests by itself.
+- 🤖 **Put your feet up.** An Auto Planter and a Harvester look after a whole field while you do something more fun.
+- 🧬 **Breed better seeds.** Combine crops for more yield, faster growth or a tougher plant that shrugs off harsh places.
+- 🏡 **Grow anywhere.** Seal a greenhouse in the Nether or the End and your crops feel right at home. Walk in through the airlock door without letting the air out.
+- 🍇 **Eat something odd.** Special foods can give you night vision, faster mining, fire resistance or protection from falls.
+- 🔬 **Never get stuck.** Sneak and use a crop, and it tells you exactly what it needs.
 
-1. **Hydroponics.** Soil-free growing blocks and multiblocks supply water and nutrients directly, letting crops grow where there is no dirt — the foundation of off-world farming, running on Core's power framework.
-2. **Greenhouse blocks.** Sealed, lit, pressurised enclosures create an Earth-like pocket on hostile worlds, satisfying atmosphere and light requirements artificially for a power cost.
-3. **Growth conditions.** Every crop checks its environment — light, water/nutrient, atmosphere, oxygen, temperature and planet tags — and grows only when satisfied, so vanilla dirt-farming simply fails in vacuum.
-4. **Fertiliser machines.** Recipe-driven processors turn raw inputs into fertiliser that accelerates growth or boosts yield on nearby crops.
-5. **Genetic crop upgrades.** Stations apply persistent trait modifiers — yield, growth speed, hardiness, oxygen output — stored on the seed/crop, so you can engineer your farm over time.
-6. **Automated crop towers.** Multiblock vertical farms plant, grow and harvest on a **batched** cycle, exposing item I/O for logistics and storage networks — the automation endgame of farming.
-7. **Biofuel production.** Converters turn biomass and crop surplus into a Core-power-tagged fuel/energy output, closing the loop between farming and power.
+![A sealed greenhouse next to a tall crop tower](https://raw.githubusercontent.com/Neroland/neroagriculture/main/art/gallery/neroagriculture_gallery_04_greenhouse_and_crop_tower.png)
 
-## Off-world & terraforming
+## Your first hour
 
-- 🌱 **Alien crops & planet-specific food** — new species with non-Earth growth needs and planet-gated produce that carries planet-themed buffs, giving you a reason to farm each world.
-- 🫁 **Oxygen-producing plants** — flora that generate breathable oxygen for a sealed area and double as life support, tied into Nerospace's oxygen/atmosphere system.
-- 🌍 **Terraforming seeds** — specialised seeds that, once established, slowly shift a region's local atmosphere or biome toward habitability through Nerospace atmosphere hooks — a slow, area-based arc, never a single click.
-- 🎛️ **Configurable realism** — server owners dial how punishing off-world growing is (oxygen/atmosphere strictness), plus growth rates, genetics ceilings, biofuel energy values, and terraforming speed and reversibility.
-- 🧵 **Server-friendly** — growth, terraforming and machine state are server-authoritative and persist with the world; terraforming respects claims/territory and harvest cycles are batched to avoid thrashing chunk updates.
+1. Craft a **Field Generator** from iron, copper, a furnace and redstone, and feed it coal or charcoal.
+2. Put a **Fragment Extractor** next to it and drop in more coal. Each piece gives you two Territe Fragments.
+3. Combine two fragments with wheat seeds to make a **Prospora Seed**. Plant one on ordinary farmland and it will give you more fragments.
+4. Build a **Seed Research Bench** and study a piece of coal. Then use a **Seed Synthesizer** to turn coal, fragments and a Prospora Seed into your first coal seed.
+5. Plant it on a **Territe Grow Bed**. No power needed. Next stop: iron.
 
-## Privacy (POPIA / GDPR)
+## Even better together
 
-NeroAgriculture stores **no personal data**. Crop, genetics and terraforming state is world/gameplay data tied to the save, never to a player's identity.
+All of these are optional.
 
-> **Telemetry notice:** NeroAgriculture sends anonymous error reports (stack trace, mod/game versions and the loaded-mod id list — never IPs, usernames, UUIDs, or world data) to the developers via Sentry (EU servers) so crashes can be fixed. On by default — opt out any time by setting `telemetryEnabled = false` in `config/neroagriculture.properties`. Full details: [PRIVACY.md](https://github.com/Neroland/neroagriculture/blob/main/PRIVACY.md).
+- **[Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace)**: grow planet materials such as Cindrite and Glacite on their home worlds, and let your greenhouses add oxygen there.
+- **[NeroLogistics](https://www.curseforge.com/minecraft/mc-mods/nerologistics)**: move seeds, harvests and nutrients through ducts.
+- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)**: colonies can build a Seed Nursery, and their Farmers grow Prospora for you.
+- **[NeroCreatures](https://www.curseforge.com/minecraft/mc-mods/nerocreatures)**: turn creature hides and sinew into crops.
+- **[NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests)**: the Field Ledger chapter guides you from the first generator to a green world.
 
-## Why it fits the ecosystem
+## Good to know
 
-- 🧩 **Built on Neroland Core** — one power/upgrade framework, one progression arc, shared `c:` material and power tags, and its own creative tab.
-- 🚀 **Interoperates, never hard-depends** — **Nerospace** is the key partner (planet tags, atmosphere/oxygen rules and biome hooks that the growth and terraforming systems build on), while **NeroColonies** is the main consumer of food, oxygen and produce. **Nerotech**/**NeroPower** can burn biofuel and power your greenhouses, and **NeroLogistics** routes crop-tower output — all optional, all soft.
-- 🔌 **External-ready via Core tags** — crop-tower item I/O and biofuel energy interoperate with Create, AE2, Mekanism and Ad Astra planet dimensions through Core's tags as the 26.x ecosystem fills in; **Energized Power** interop (its Plant Growth Chamber and FE machines) is live now.
-- 🧱 **Cross-loader** — NeoForge, Forge and Fabric on Minecraft **26.1.2** and **26.2**.
-
-## Requirements & compatibility
-
-- **Requires [Neroland Core](https://nerolandmc.net/mods/neroland-core/)** — install it alongside NeroAgriculture (it loads first).
-- Optional but recommended: **[Nerospace](https://nerolandmc.net/mods/nerospace/)** for the planet, atmosphere and oxygen rules that give off-world farming and terraforming their meaning.
-- **Modpacks are allowed and encouraged** — any platform, no need to ask. Use the official files and credit *NeroAgriculture by Neroland* with links to the [CurseForge page](https://www.curseforge.com/minecraft/mc-mods/neroagriculture) and the [GitHub repository](https://github.com/Neroland/neroagriculture). Full terms: [LICENSE](https://github.com/Neroland/neroagriculture/blob/main/LICENSE).
+- **Minecraft 1.20 to 26.4.1** on NeoForge (1.20.2 and later), Forge (every version except 1.20.5) and Fabric.
+- **Requires [Neroland Core](https://www.curseforge.com/minecraft/mc-mods/neroland-core)**, plus Fabric API on Fabric.
+- **Plays on its own.** Everything from coal to Nether Stars works without another Nero mod.
+- **You need to find it first.** A seed always starts with a real sample of the material.
+- **Multiplayer:** research is per player. Machines that need your research pause while you are offline.
+- **See everything:** operators in creative can run `/neroagriculture gallery`.
+- **Pack makers:** materials, foods and recipes can be changed with data packs.
+- **Modpacks:** allowed and encouraged, no need to ask. Use the official files and credit *NeroAgriculture by Neroland* with links to this page and the [GitHub repository](https://github.com/Neroland/neroagriculture). Full terms: [LICENSE](https://github.com/Neroland/neroagriculture/blob/main/LICENSE).
 
 ## Links
 
-- 📖 **[Wiki](https://github.com/Neroland/neroagriculture/wiki)** — every crop, machine, and system documented.
-- 💬 **[Discord](https://discord.gg/ArPXvYUzJG)** — chat, help, and sneak peeks.
-- 🐞 **[Issues](https://github.com/Neroland/neroagriculture/issues)** — bug reports and feature requests.
-- 🗒️ **[Changelog](https://github.com/Neroland/neroagriculture/blob/main/CHANGELOG.md)**
-- 🔥 **[Also on CurseForge](https://www.curseforge.com/minecraft/mc-mods/neroagriculture)**
+- 🌐 [NeroAgriculture on the Neroland website](https://nerolandmc.net/mods/neroagriculture/)
+- 📖 [Wiki](https://github.com/Neroland/neroagriculture/wiki)
+- 💬 [Discord](https://discord.gg/ArPXvYUzJG)
+- 🐞 [Issues](https://github.com/Neroland/neroagriculture/issues)
+- 🗒️ [Changelog](https://github.com/Neroland/neroagriculture/blob/main/CHANGELOG.md)
+- 📱 [NeroLink app](https://nerolandmc.net/nerolink/): check your crops, machines and greenhouses from your phone, and get a warning if a greenhouse springs a leak.
+
+## Privacy
+
+Crash reports are on by default and contain the error, version numbers, one mod setting, your list of other mods and anonymous crash counts, sent to Sentry in the EU. They never contain your name, IP address, player ID or world data. To turn them off, set `telemetryEnabled=false` in `config/neroagriculture.properties`. Your server stores your player ID on machines you place and your research progress. Set `automation.track_owner=false` to stop storing machine owners, or use `/neroland data eraseme` to remove your data. Full details: [PRIVACY.md](https://github.com/Neroland/neroagriculture/blob/main/PRIVACY.md).
 
 ---
 
