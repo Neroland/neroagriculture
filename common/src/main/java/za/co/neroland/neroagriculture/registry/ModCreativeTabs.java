@@ -17,7 +17,7 @@ public final class ModCreativeTabs {
     public static final RegistryEntry<CreativeModeTab> NEROAGRICULTURE = CREATIVE_TABS.register("neroagriculture",
             key -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                     .title(Component.translatable("itemGroup.neroagriculture"))
-                    .icon(() -> new ItemStack(ModItems.RESOURCE_SEED.get()))
+                    .icon(() -> ModItems.resolve(() -> new ItemStack(ModItems.RESOURCE_SEED.get())))
                     .displayItems((parameters, output) -> ModItems.populateTab(output::accept))
                     .build());
 

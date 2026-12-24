@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-24
+
+### Added
+
+- An exhibit in Neroland Core's Nero Mods Demo world (**Singleplayer**, then **Nero Mods Demo**) on Minecraft 26.3 and
+  newer: a sealed greenhouse, an ore farm with a Harvester, a fragment and seed line, a crop tower with a Bioreactor and
+  a genetics corner, ready-built and powered. See the wiki page Demo World.
+
+### Changed
+
+- Requires Neroland Core 1.37.2.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+- Builds against Nerospace 2.21.0.
+- Crash reports name two tags differently (`mc_side` and `build`), because Sentry reserves the old names.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroAgriculture.
+
 ## [0.17.0] - 2026-12-20
 
 ### Added

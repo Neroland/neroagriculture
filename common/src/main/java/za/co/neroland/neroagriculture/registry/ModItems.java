@@ -2,6 +2,8 @@ package za.co.neroland.neroagriculture.registry;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -23,6 +25,8 @@ import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
 public final class ModItems {
     public static final RegistrationProvider<Item> ITEMS = RegistrationProvider.get(Registries.ITEM, NeroAgricultureCommon.MOD_ID);
     private static final List<RegistryEntry<? extends Item>> TAB_ITEMS = new ArrayList<>();
+    /** Logs the "unbound entry skipped" warning once per session, not once per item. */
+    private static final AtomicBoolean UNBOUND_LOGGED = new AtomicBoolean();
 
     public static final RegistryEntry<Item> RESOURCE_SEED = seedItem("resource_seed");
     public static final RegistryEntry<Item> RESOURCE_FRAGMENT = variantItem("resource_fragment");
@@ -142,23 +146,46 @@ public final class ModItems {
      * back to the curated built-in examples so the tab is never empty.
      */
     public static void populateTab(java.util.function.Consumer<ItemStack> output) {
-        for (RegistryEntry<? extends Item> entry : TAB_ITEMS) output.accept(new ItemStack(entry.get()));
+        for (RegistryEntry<? extends Item> entry : TAB_ITEMS) accept(output, () -> new ItemStack(entry.get()));
         var catalog = za.co.neroland.neroagriculture.catalog.ClientMaterialCatalog.entries();
         if (catalog.isEmpty()) {
-            output.accept(example("c:coal", FragmentTier.TERRITE));
-            output.accept(example("c:iron", FragmentTier.FORGITE));
-            output.accept(example("c:diamond", FragmentTier.ORBITE));
-            output.accept(example("minecraft:nether_star", FragmentTier.COLONITE));
-            output.accept(example("minecraft:echo_shard", FragmentTier.VOIDITE));
+            accept(output, () -> example("c:coal", FragmentTier.TERRITE));
+            accept(output, () -> example("c:iron", FragmentTier.FORGITE));
+            accept(output, () -> example("c:diamond", FragmentTier.ORBITE));
+            accept(output, () -> example("minecraft:nether_star", FragmentTier.COLONITE));
+            accept(output, () -> example("minecraft:echo_shard", FragmentTier.VOIDITE));
         } else {
             catalog.values().stream()
                     .sorted(java.util.Comparator.comparing(entry -> entry.id().toString()))
-                    .forEach(entry -> output.accept(resourceSeed(entry.id(), entry.tier())));
+                    .forEach(entry -> accept(output, () -> resourceSeed(entry.id(), entry.tier())));
         }
         for (var definition : za.co.neroland.neroagriculture.food.BuiltinFoods.definitions()) {
             boolean alien = definition.kind() == za.co.neroland.neroagriculture.food.FoodDefinition.Kind.ALIEN;
-            output.accept(speciesExample(alien ? ALIEN_SEED.get() : FOOD_SEED.get(), definition.id()));
-            output.accept(speciesExample(alien ? ALIEN_PRODUCE.get() : ENGINEERED_FOOD.get(), definition.id()));
+            accept(output, () -> speciesExample(alien ? ALIEN_SEED.get() : FOOD_SEED.get(), definition.id()));
+            accept(output, () -> speciesExample(alien ? ALIEN_PRODUCE.get() : ENGINEERED_FOOD.get(), definition.id()));
+        }
+    }
+
+    private static void accept(java.util.function.Consumer<ItemStack> output, Supplier<ItemStack> stack) {
+        ItemStack resolved = resolve(stack);
+        if (!resolved.isEmpty()) output.accept(resolved);
+    }
+
+    /**
+     * Builds a tab stack, or returns {@link ItemStack#EMPTY} when an id it needs is not bound. On Forge a client that
+     * joins a server without NeroAgriculture has every NeroAgriculture id removed by registry sync, so
+     * {@code RegistryObject.get()} throws when the tab is built. Skip the entry instead of crashing the creative
+     * inventory.
+     */
+    static ItemStack resolve(Supplier<ItemStack> stack) {
+        try {
+            return stack.get();
+        } catch (RuntimeException e) {
+            if (UNBOUND_LOGGED.compareAndSet(false, true)) {
+                NeroAgricultureCommon.LOGGER.warn("[NeroAgriculture] Skipping creative-tab entries that are not"
+                        + " registered in this session (is the server running without NeroAgriculture?)");
+            }
+            return ItemStack.EMPTY;
         }
     }
 

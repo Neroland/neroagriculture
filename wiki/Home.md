@@ -12,9 +12,9 @@ Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
 ## Minecraft versions
 
 NeroAgriculture supports Minecraft 1.20 through 1.20.6, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11,
-26.1, 26.1.1, 26.1.2, 26.2, 26.3 and 26.4. Fabric has every version, Forge every version but 1.20.5 (Forge has
+26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1. Fabric has every version, Forge every version but 1.20.5 (Forge has
 not released it), and NeoForge 1.20.2 and later. Legacy NeoForge 1.20.1 uses the Forge 1.20.1 jar.
-Use Java 17 through 1.20.4, Java 21 for later 1.x releases, and Neroland Core 1.35.0 or newer
+Use Java 17 through 1.20.4, Java 21 for later 1.x releases, and Neroland Core 1.37.2 or newer
 (below 2.0) for the same game version and loader. JEI and EMI integration begins with 1.21.1 and is not yet available on
 26.4.
 
@@ -37,6 +37,7 @@ See [Resource-seed economy](Resource-Seed-Economy.md) for the full walkthrough.
 
 ## Contents
 
+- [Demo World](Demo-World.md) — walk through a ready-built, running farm from the Singleplayer menu.
 - [Resource-seed economy](Resource-Seed-Economy.md)
 - [Fusion and alloy seeds](Fusion-and-Alloy-Seeds.md)
 - [Sibling-mod progression overlays](Sibling-Overlays.md)

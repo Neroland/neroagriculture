@@ -292,5 +292,21 @@
   "stat.neroagriculture.crops_harvested": "Crops Harvested",
   "blueprint.neroagriculture.seed_nursery_1": "Seed Nursery I",
   "blueprint.neroagriculture.seed_nursery_2": "Seed Nursery II",
-  "blueprint.neroagriculture.seed_nursery_3": "Seed Nursery III"
+  "blueprint.neroagriculture.seed_nursery_3": "Seed Nursery III",
+  "demo.neroagriculture.name": "NeroAgriculture",
+  "demo.neroagriculture.guide.1": "Grow ore, food and air in beds and towers",
+  "demo.neroagriculture.guide.2": "Break ore into fragments, press them into seeds",
+  "demo.neroagriculture.guide.3": "Left: greenhouse, tower. Right: ore farm",
+  "demo.neroagriculture.greenhouse.title": "Greenhouse: any crop, any world",
+  "demo.neroagriculture.greenhouse.try": "Walk in and right-click a ripe crop",
+  "demo.neroagriculture.farm.title": "Ore Farm: beds that sow and reap",
+  "demo.neroagriculture.farm.try": "Open a bed and take its fragments",
+  "demo.neroagriculture.fragments.title": "Fragments: ore broken down, pressed up",
+  "demo.neroagriculture.fragments.try": "Open the barrels for the output",
+  "demo.neroagriculture.seeds.title": "Seeds: research, then synthesize",
+  "demo.neroagriculture.seeds.try": "Research the coal, then open the Synthesizer",
+  "demo.neroagriculture.tower.title": "Crop Tower: a farm on one block",
+  "demo.neroagriculture.tower.try": "Open the base, then the barrel",
+  "demo.neroagriculture.genetics.title": "Genetics: splice seeds, breed crops",
+  "demo.neroagriculture.genetics.try": "Pick up a seed the ripe crops drop"
 }
