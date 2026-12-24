@@ -7,9 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-24
+
+### Added
+
+- An exhibit in Neroland Core's Nero Mods Demo world (**Singleplayer**, then **Nero Mods Demo**) on Minecraft 26.3 and
+  newer: a sealed greenhouse, an ore farm with a Harvester, a fragment and seed line, a crop tower with a Bioreactor and
+  a genetics corner, ready-built and powered. See the wiki page Demo World.
+
 ### Changed
 
+- Requires Neroland Core 1.37.3.
+- Updated the Neroland build plugins to 0.6.1.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+- Builds against Nerospace 2.21.0.
+- Crash reports name two tags differently (`mc_side` and `build`), because Sentry reserves the old names.
 - Rewritten store page description: shorter, current, with a first-hour guide.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroAgriculture.
+- Two breeding crosses that shipped but were never loaded now work: Grain Loaf with Sunfruit gives Driftmelon, and
+  Emberroot with Magmagourd gives Glowcap.
+- The End's stellar cycle now applies: crops grow faster in Stellar Bright and slower in Stellar Dark.
+- The Seed Synthesizer and seed fusion run on servers that turned owner tracking off, and in machines without an owner
+  when research is not required.
+- The gallery's Fertiliser Applicator holds a fertiliser it can use.
 
 ## [0.17.0] - 2026-12-20
 

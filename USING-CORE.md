@@ -1,11 +1,11 @@
 # Consuming Neroland Core
 
-NeroAgriculture hard-depends on **Neroland Core 1.35.0 or newer within the 1.x API line**. The
+NeroAgriculture hard-depends on **Neroland Core 1.37.3 or newer within the 1.x API line**. The
 build pin lives in `gradle.properties` and selects one artifact for each loader and Minecraft
 version:
 
 ```text
-za.co.neroland.nerolandcore:nerolandcore-<loader>-<mc>:1.35.0
+za.co.neroland.nerolandcore:nerolandcore-<loader>-<mc>:1.37.3
 ```
 
 ## Upgrade modules

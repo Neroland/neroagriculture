@@ -12,7 +12,7 @@
   through each loader entry point.
 - Mod id: **`neroagriculture`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroagriculture`. Author: **Neroland**.
-- Version: **0.16.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.35.0). 0.16.0 adds hover hints on empty upgrade slots (Core `HintedSlot`, `menu/ModuleSlot`). 0.15.0 drops
+- Version: **0.18.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.37.3). 0.18.0 adds the exhibit in Core's Nero Mods Demo world (`demo/NeroAgricultureDemoModule`, Minecraft 26.3+ only; nothing in it is owned or stored; check it with `./gradlew :fabric:26.4.1:captureDemo`). 0.16.0 adds hover hints on empty upgrade slots (Core `HintedSlot`, `menu/ModuleSlot`). 0.15.0 drops
   the mod's own Speed and Efficiency Modules for Neroland Core's (`nerolandcore:*_module`; machines classify modules
   through `UpgradeModules.CLASSIFIER`, and Core's `LegacyIds` loads the old `neroagriculture:*_module` ids as Core's)
   and names the `planter` block "Auto Planter". 0.12.0 added the

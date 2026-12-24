@@ -170,7 +170,7 @@ public final class AgricultureGallery {
         liveMachine(level, new BlockPos(wx + EXHIBIT_STEP * 2, fy + 1, wz), ModBlocks.FERTILISER_PROCESSOR.get(),
                 new ItemStack(ModItems.BIOMASS.get(), 64), 0, "Fertiliser Processor — making fertiliser");
         liveMachine(level, new BlockPos(wx + EXHIBIT_STEP * 3, fy + 1, wz), ModBlocks.FERTILISER_APPLICATOR.get(),
-                new ItemStack(ModItems.FERTILISER.get(), 64), 0, "Fertiliser Applicator — auto-doses beds");
+                new ItemStack(ModItems.SPEED_FERTILISER.get(), 64), 0, "Fertiliser Applicator — auto-doses beds");
 
         // PROSPORA PLOT (SW corner): the base crop on plain farmland — the standalone ladder entry.
         int fx2 = wx;
@@ -298,7 +298,8 @@ public final class AgricultureGallery {
         return seed;
     }
 
-    private static ItemStack resourceSeed(Identifier material, FragmentTier tier) {
+    /** A stack of 16 seeds of {@code material}, tinted; also used by the demo-world exhibit. */
+    public static ItemStack resourceSeed(Identifier material, FragmentTier tier) {
         ItemStack seed = new ItemStack(ModItems.RESOURCE_SEED.get(), 16);
         ModDataComponents.MATERIAL_VARIANT.set(seed, MaterialVariant.of(material, tier));
         za.co.neroland.neroagriculture.content.MaterialTints.apply(seed, material);
@@ -316,11 +317,25 @@ public final class AgricultureGallery {
         place(level, pos, za.co.neroland.nerolandcore.registry.ModBlocks.CREATIVE_BATTERY.get().defaultBlockState());
     }
 
-    private static void charge(ServerLevel level, BlockPos pos) {
+    /** Fill a machine's energy buffer; also used by the demo-world exhibit. */
+    public static void charge(ServerLevel level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof AbstractMachineBlockEntity machine
                 && machine.getEnergy() instanceof EnergyBuffer buffer) {
             buffer.setRaw(Integer.MAX_VALUE);
             machine.setChanged();
+        }
+    }
+
+    /** Fill the Nutrient tank of a bed, greenhouse or tower; also used by the demo-world exhibit. */
+    public static void fillNutrient(ServerLevel level, BlockPos pos) {
+        var entity = level.getBlockEntity(pos);
+        var tank = entity instanceof GrowBedBlockEntity bed ? bed.getFluid()
+                : entity instanceof za.co.neroland.neroagriculture.greenhouse.GreenhouseControllerBlockEntity house
+                ? house.getFluid()
+                : entity instanceof za.co.neroland.neroagriculture.tower.CropTowerControllerBlockEntity tower
+                ? tower.getFluid() : null;
+        if (tank instanceof za.co.neroland.neroagriculture.fluid.NutrientOnlyTank view) {
+            view.buffer().setRaw(ModFluids.NUTRIENT.get(), 100_000);
         }
     }
 
@@ -429,9 +444,7 @@ public final class AgricultureGallery {
         battery(level, bedPos.below());
         charge(level, bedPos);
         if (level.getBlockEntity(bedPos) instanceof GrowBedBlockEntity growBed) {
-            if (growBed.getFluid() instanceof za.co.neroland.neroagriculture.fluid.NutrientOnlyTank view) {
-                view.buffer().setRaw(ModFluids.NUTRIENT.get(), 100_000);
-            }
+            fillNutrient(level, bedPos);
             growBed.setItem(GrowBedBlockEntity.SEED_SLOT, resourceSeed(material, tier));
             growBed.setChanged();
         }

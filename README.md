@@ -2,8 +2,8 @@
 
 > Part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
 
-**Status:** `0.1.0-beta.1` (tag `v0.1.0-beta.1`, 2026-07-30) — the **resource-seed economy**
-release. Progression runs on the standalone Cosmic-ascent fragment ladder — Territe → Forgite →
+**Status:** in development — version `0.18.0`, built around the **resource-seed economy**.
+Progression runs on the standalone Cosmic-ascent fragment ladder — Territe → Forgite →
 Orbite → Colonite → Voidite — with the Fragment Extractor, Fragment Infuser, Seed Synthesizer and
 Seed Research Bench driving the datapack-driven resource-fragment conversion chain, plus grow beds,
 greenhouses, crop towers, genetics, automation and terraforming.
@@ -13,11 +13,11 @@ Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
 ## Build targets
 
 - **Minecraft:** 1.20 through 1.20.6, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2,
-  26.2, 26.3 and 26.4. Fabric has every version, Forge every version but 1.20.5 (Forge has not released
+  26.2, 26.3, 26.4 and 26.4.1. Fabric has every version, Forge every version but 1.20.5 (Forge has not released
   it), and NeoForge 1.20.2 and later (60 cells).
   Legacy NeoForge 1.20.1 uses the Forge 1.20.1 jar.
 - **Java:** 17 through 1.20.4, 21 for later 1.x releases, and 25 for 26.x
-- **Neroland Core:** 1.35.0 or newer (below 2.0)
+- **Neroland Core:** 1.37.3 or newer (below 2.0)
 - **Recipe viewers:** JEI and EMI integration begin with Minecraft 1.21.1 (not yet on 26.4)
 - Mod id: `neroagriculture` · package `za.co.neroland.neroagriculture`
 
@@ -34,7 +34,7 @@ The build is the repo root, with a flattened cross-loader structure driven by St
 
 ## Building
 
-Neroland Core `1.24.0` is a required dependency. Local builds prefer artifacts published by the
+Neroland Core `1.37.3` is a required dependency. Local builds prefer artifacts published by the
 sibling `../neroland-core` checkout; CI and fresh clones use GitHub Packages. See
 [`USING-CORE.md`](USING-CORE.md) for setup and authentication details.
 

@@ -20,6 +20,14 @@ The optional `research` field ties a breed to the [Research Bench](Seed-Research
 that milestone is met, the pair will not produce its child. Built-in entries ship with the mod and can be
 added to or replaced by datapacks.
 
+These crosses ship with the mod:
+
+| Parents | Child |
+| --- | --- |
+| Earth Grain Loaf + Earth Sunfruit | Greenxertz Driftmelon |
+| Cindara Emberroot + Cindara Magmagourd | Glacira Glowcap |
+| Earth Sunfruit + Glacira Glowcap | Hybrid Gloomvine |
+
 Breeding never bypasses progression. A bred child seed still has to satisfy its own tier, gate, environment
 and research rules to grow, and **natural alien strains can never be a breeding child** — those are found in
 the world, not created.

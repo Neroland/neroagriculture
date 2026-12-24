@@ -23,7 +23,8 @@ import za.co.neroland.neroagriculture.NeroAgricultureCommon;
 
 /**
  * Server-owned, reload-safe cycle catalog. A built-in Overworld season profile ships in code; datapacks add
- * or replace per-dimension profiles under {@code data/neroagriculture/neroagriculture/cycles/<dimension>.json}.
+ * or replace per-dimension profiles under {@code data/<namespace>/neroagriculture/cycles/<path>.json}, where
+ * {@code <namespace>:<path>} is the dimension id.
  */
 public final class CycleCatalog {
     private static final String DIRECTORY = "neroagriculture/cycles";

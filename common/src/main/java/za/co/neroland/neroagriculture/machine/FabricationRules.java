@@ -44,6 +44,16 @@ public final class FabricationRules {
         return null;
     }
 
+    /**
+     * Whether a fabrication that normally checks its owner's progression may run without a player to check. Never for
+     * an owned machine (its owner is offline) and never behind a gate. A machine nobody owns yet runs when research is
+     * not required; when the server keeps no owners at all, nobody's research can be checked, so it runs too.
+     */
+    public static boolean ownerlessMayRun(boolean owned, boolean gated, boolean researchRequired,
+            boolean ownersTracked) {
+        return !owned && !gated && (!researchRequired || !ownersTracked);
+    }
+
     public static boolean canGenerate(long stored, long capacity, int rate) {
         return rate > 0 && stored >= 0 && capacity >= stored && capacity - stored >= rate;
     }
