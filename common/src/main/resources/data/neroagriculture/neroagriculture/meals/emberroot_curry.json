@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:emberroot_curry",
+  "serves": 3,
+  "time": 300,
+  "ingredients": [
+    {"species": "neroagriculture:food/cindara_emberroot", "count": 2},
+    {"item": "minecraft:chicken"},
+    {"item": "minecraft:potato"}
+  ]
+}

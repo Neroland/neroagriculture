@@ -55,6 +55,13 @@ public final class ModDataComponents {
                     .networkSynchronized(FragmentCharge.STREAM_CODEC)
                     .build()));
 
+    public static final StackData<za.co.neroland.neroagriculture.kitchen.KnownMeals> KNOWN_MEALS =
+            new StackData<>(COMPONENTS.register("known_meals", key ->
+                    DataComponentType.<za.co.neroland.neroagriculture.kitchen.KnownMeals>builder()
+                    .persistent(za.co.neroland.neroagriculture.kitchen.KnownMeals.CODEC)
+                    .networkSynchronized(za.co.neroland.neroagriculture.kitchen.KnownMeals.STREAM_CODEC)
+                    .build()));
+
     //?} else {
     /*public static final StackData<MaterialVariant> MATERIAL_VARIANT =
             new StackData<>("neroagriculture:material_variant", MaterialVariant.CODEC);
@@ -66,6 +73,8 @@ public final class ModDataComponents {
             new StackData<>("neroagriculture:species_variant", SpeciesVariant.CODEC);
     public static final StackData<FragmentCharge> FRAGMENT_CHARGE =
             new StackData<>("neroagriculture:fragment_charge", FragmentCharge.CODEC);
+    public static final StackData<za.co.neroland.neroagriculture.kitchen.KnownMeals> KNOWN_MEALS =
+            new StackData<>("neroagriculture:known_meals", za.co.neroland.neroagriculture.kitchen.KnownMeals.CODEC);
     *///?}
 
     //? if >=1.20.5 {

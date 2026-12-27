@@ -1,0 +1,24 @@
+{
+  "buildings": ["neroagriculture:mess_hall_2", "neroagriculture:mess_hall_3"],
+  "machines": [
+    {
+      "block": "neroagriculture:galley_stove",
+      "inputs": [
+        {"item": "minecraft:potato", "keep": 16, "reserve": 32},
+        {"item": "minecraft:carrot", "keep": 8, "reserve": 32},
+        {"item": "minecraft:beetroot", "keep": 8, "reserve": 16}
+      ],
+      "outputs": [
+        {"item": "neroagriculture:field_stew"}
+      ],
+      "budget": 32
+    },
+    {
+      "block": "neroagriculture:field_generator",
+      "fuel": [
+        {"item": "minecraft:coal", "keep": 8, "reserve": 16}
+      ],
+      "budget": 8
+    }
+  ]
+}

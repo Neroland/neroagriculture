@@ -18,7 +18,8 @@ class GuidedBlockItemTest {
         var language = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
         for (String name : new String[] {"field_generator", "fragment_extractor", "seed_research_bench",
                 "seed_synthesizer", "territe_grow_bed", "forgite_grow_bed", "orbite_grow_bed",
-                "colonite_grow_bed", "voidite_grow_bed", "oxygen_plant"}) {
+                "colonite_grow_bed", "voidite_grow_bed", "oxygen_plant",
+                "galley_stove", "pantry", "prep_counter", "serving_counter", "crew_feast"}) {
             String key = BlockGuidance.guideKey(name);
             assertNotNull(key, name);
             assertTrue(language.has(key), key);

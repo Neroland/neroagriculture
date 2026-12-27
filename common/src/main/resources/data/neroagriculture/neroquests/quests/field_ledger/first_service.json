@@ -1,0 +1,25 @@
+{
+  "title": "quest.neroagriculture.field_ledger.first_service.title",
+  "description": "quest.neroagriculture.field_ledger.first_service.desc",
+  "icon": "neroagriculture:field_stew",
+  "prerequisites": [
+    "neroagriculture:field_ledger/galley_fire"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neroagriculture:first_meal_served"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 40
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 30
+    }
+  ],
+  "scope": "player"
+}

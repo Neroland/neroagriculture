@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "neroagriculture:crew_feast",
+            "state": {
+              "servings": "8"
+            }
+          },
+          "name": "neroagriculture:crew_feast"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

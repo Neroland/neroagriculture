@@ -107,6 +107,36 @@
       "quest": "neroagriculture:field_ledger/feeding_the_beds",
       "x": 2,
       "y": 8
+    },
+    {
+      "quest": "neroagriculture:field_ledger/galley_fire",
+      "x": 0,
+      "y": 10
+    },
+    {
+      "quest": "neroagriculture:field_ledger/house_cookbook",
+      "x": 2,
+      "y": 10
+    },
+    {
+      "quest": "neroagriculture:field_ledger/first_service",
+      "x": 2,
+      "y": 12
+    },
+    {
+      "quest": "neroagriculture:field_ledger/head_chef",
+      "x": 4,
+      "y": 10
+    },
+    {
+      "quest": "neroagriculture:field_ledger/voyage_rations",
+      "x": 4,
+      "y": 12
+    },
+    {
+      "quest": "neroagriculture:field_ledger/open_for_business",
+      "x": 4,
+      "y": 14
     }
   ]
 }

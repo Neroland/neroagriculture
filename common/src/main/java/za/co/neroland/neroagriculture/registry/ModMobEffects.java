@@ -12,7 +12,7 @@ import za.co.neroland.neroagriculture.content.AgricultureMobEffect.Behavior;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
 
-/** The three Agriculture-owned signature effects that have no clean vanilla analogue. */
+/** The Agriculture-owned effects that have no clean vanilla analogue. */
 public final class ModMobEffects {
     public static final RegistrationProvider<MobEffect> EFFECTS =
             RegistrationProvider.get(Registries.MOB_EFFECT, NeroAgricultureCommon.MOD_ID);
@@ -23,6 +23,8 @@ public final class ModMobEffects {
             key -> new AgricultureMobEffect(MobEffectCategory.BENEFICIAL, 0x4FBF6E, Behavior.OXYGEN_EFFICIENCY));
     public static final RegistryEntry<MobEffect> FREEZE_IMMUNITY = EFFECTS.register("freeze_immunity",
             key -> new AgricultureMobEffect(MobEffectCategory.BENEFICIAL, 0x8FC8E8, Behavior.FREEZE_IMMUNITY));
+    public static final RegistryEntry<MobEffect> WELL_FED = EFFECTS.register("well_fed",
+            key -> new AgricultureMobEffect(MobEffectCategory.BENEFICIAL, 0xE0A04A, Behavior.WELL_FED));
 
     private ModMobEffects() { }
 

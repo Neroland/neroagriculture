@@ -41,6 +41,9 @@ public final class AgricultureNetwork {
                 za.co.neroland.neroagriculture.catalog.ClientMaterialCatalog::accept);
         clientbound(SpeciesCatalogSyncPayload.TYPE, SpeciesCatalogSyncPayload.STREAM_CODEC,
                 za.co.neroland.neroagriculture.catalog.ClientSpeciesCatalog::accept);
+        clientbound(za.co.neroland.neroagriculture.kitchen.MealCatalogSyncPayload.TYPE,
+                za.co.neroland.neroagriculture.kitchen.MealCatalogSyncPayload.STREAM_CODEC,
+                za.co.neroland.neroagriculture.kitchen.ClientMealCatalog::accept);
         clientbound(MachineMenuPositionPayload.TYPE, MachineMenuPositionPayload.STREAM_CODEC,
                 ClientMachineMenuPositions::accept);
         serverbound(MachineActionPayload.TYPE, MachineActionPayload.STREAM_CODEC, AgricultureNetwork::handleMachineAction);

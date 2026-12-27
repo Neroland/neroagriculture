@@ -121,7 +121,9 @@ public final class AreaMachineScreen extends AbstractContainerScreen<AreaMachine
 
         //? if >=26.4 {
         super.extractContents(g);
-        UpgradeSlotTooltip.show(g, font, upgradeHintSlot(), mouseX, mouseY);
+        if (!UpgradeSlotTooltip.show(g, font, upgradeHintSlot(), mouseX, mouseY)) {
+            hover.emit(g, font, mouseX, mouseY, upgradeHintSlot(), width);
+        }
         //?} else if >=26.1 {
         /*super.extractContents(g, mouseX, mouseY, partialTick);
         if (!UpgradeSlotTooltip.show(g, font, upgradeHintSlot(), mouseX, mouseY)) {

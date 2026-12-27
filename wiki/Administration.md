@@ -20,12 +20,14 @@ level, and blacklist entries that match no material id log one aggregate INFO li
 `/neroagriculture gallery` (creative, operator) builds the block/exhibit showcase around the player;
 `/neroagriculture gallery clear` removes **exactly the blocks and label stands the gallery itself placed**
 (recorded per dimension for the server session) — it never wipes pre-existing builds inside the same
-footprint. See [Art and Visuals](Art-and-Visuals.md) for what the gallery demonstrates.
+footprint. See [Art and Visuals](Art-and-Visuals.md) for what the gallery demonstrates. It includes a working
+[kitchen and restaurant](Kitchens-and-Cooking.md) in its north-west corner.
 
 ## Datapacks
 
 Data-driven content is hand-authored under `data/neroagriculture/neroagriculture/`:
-`materials/`, `foods/`, `environments/`, and `breeding/`. A dimension's cycle goes in the `neroagriculture/cycles/`
+`materials/`, `foods/`, `environments/`, `breeding/`, and `meals/` (see
+[Kitchens and cooking](Kitchens-and-Cooking.md#add-a-dish-with-a-data-pack)). A dimension's cycle goes in the `neroagriculture/cycles/`
 folder of that dimension's own namespace. See
 [Material Recipe Datapacks](Material-Recipe-Datapacks.md) and the per-system pages for formats. Reloads take
 effect on the next server access; catalogs are reload-safe and never reassign material ids.
@@ -34,6 +36,12 @@ effect on the next server access; catalogs are reload-safe and never reassign ma
 
 Automation and terraforming honour a claim/protection policy seam and fail closed when a position is denied.
 `automation.track_owner` records only a placer UUID; see [Privacy and Erasure](Privacy-and-Erasure.md).
+
+## Restaurants
+
+Players sell meals to each other and to villagers at [Serving Counters](Restaurant.md). `restaurant.max_price` limits what
+they can ask, `restaurant.guests_per_day` limits the emeralds one counter can earn, and
+`restaurant.villager_guests = false` keeps villagers away.
 
 ## Terraforming
 

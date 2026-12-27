@@ -89,6 +89,18 @@ public final class ModBlockEntities {
                     za.co.neroland.neroagriculture.lifesupport.BioreactorBlockEntity::new,
                     java.util.Set.of(ModBlocks.OXYGEN_PLANT.get())));
 
+    public static final RegistryEntry<BlockEntityType<za.co.neroland.neroagriculture.kitchen.GalleyStoveBlockEntity>> GALLEY_STOVE =
+            BLOCK_ENTITIES.register("galley_stove", key -> type(
+                    za.co.neroland.neroagriculture.kitchen.GalleyStoveBlockEntity::new, java.util.Set.of(ModBlocks.GALLEY_STOVE.get())));
+
+    public static final RegistryEntry<BlockEntityType<za.co.neroland.neroagriculture.kitchen.PantryBlockEntity>> PANTRY =
+            BLOCK_ENTITIES.register("pantry", key -> type(
+                    za.co.neroland.neroagriculture.kitchen.PantryBlockEntity::new, java.util.Set.of(ModBlocks.PANTRY.get())));
+
+    public static final RegistryEntry<BlockEntityType<za.co.neroland.neroagriculture.kitchen.ServingCounterBlockEntity>> SERVING_COUNTER =
+            BLOCK_ENTITIES.register("serving_counter", key -> type(
+                    za.co.neroland.neroagriculture.kitchen.ServingCounterBlockEntity::new, java.util.Set.of(ModBlocks.SERVING_COUNTER.get())));
+
     /**
      * The canonical list of machine block-entity types (every type whose BE extends Core's
      * {@link AbstractMachineBlockEntity}). The per-loader capability registrations iterate this, so a
@@ -107,7 +119,13 @@ public final class ModBlockEntities {
                 BIOFUEL_CONVERTER.get(),
                 FERTILISER_PROCESSOR.get(),
                 POLLINATION_BEACON.get(),
-                TERRAFORMING_CONTROLLER.get());
+                TERRAFORMING_CONTROLLER.get(),
+                GALLEY_STOVE.get());
+    }
+
+    /** Kitchen storage: an item surface on each side, no energy and no fluid. */
+    public static List<BlockEntityType<? extends za.co.neroland.neroagriculture.kitchen.KitchenStorageBlockEntity>> storageTypes() {
+        return List.of(PANTRY.get(), SERVING_COUNTER.get());
     }
 
     /**

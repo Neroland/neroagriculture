@@ -195,6 +195,8 @@ public final class CropTowerScreen extends AbstractContainerScreen<CropTowerMenu
 
         //? if >=26.4 {
         super.extractContents(g);
+        net.minecraft.client.gui.components.inventory.SlotWidget hoveredWidget = getHoveredSlot();
+        hover.emit(g, font, mouseX, mouseY, hoveredWidget == null ? null : hoveredWidget.slot(), width);
         //?} else if >=26.1 {
         /*super.extractContents(g, mouseX, mouseY, partialTick);
         hover.emit(g, font, mouseX, mouseY, hoveredSlot, width);

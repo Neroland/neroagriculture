@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"neroagriculture:block/prep_counter"},"facing=east":{"model":"neroagriculture:block/prep_counter","y":90},"facing=south":{"model":"neroagriculture:block/prep_counter","y":180},"facing=west":{"model":"neroagriculture:block/prep_counter","y":270}}}

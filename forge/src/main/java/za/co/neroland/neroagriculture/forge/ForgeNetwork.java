@@ -60,7 +60,7 @@ import za.co.neroland.nerolandcore.network.legacy.LegacyPayload;
 import za.co.neroland.neroagriculture.platform.NetworkPlatform;
 
 public final class ForgeNetwork implements NetworkPlatform {
-    private static final int PROTOCOL_VERSION = 1;
+    private static final int PROTOCOL_VERSION = 2;
     private static SimpleChannel channel;
 
     public static void register() {

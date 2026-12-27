@@ -3,12 +3,22 @@ package za.co.neroland.neroagriculture.content;
 import java.util.Map;
 
 public final class BlockGuidance {
-    private static final Map<String, String> GUIDES = Map.of(
-            "field_generator", "field_generator", "fragment_extractor", "fragment_extractor",
-            "seed_research_bench", "seed_research_bench", "seed_synthesizer", "seed_synthesizer",
-            "territe_grow_bed", "territe_grow_bed", "forgite_grow_bed", "powered_grow_bed",
-            "orbite_grow_bed", "powered_grow_bed", "colonite_grow_bed", "powered_grow_bed",
-            "voidite_grow_bed", "powered_grow_bed", "oxygen_plant", "bioreactor");
+    private static final Map<String, String> GUIDES = Map.ofEntries(
+            Map.entry("field_generator", "field_generator"),
+            Map.entry("fragment_extractor", "fragment_extractor"),
+            Map.entry("seed_research_bench", "seed_research_bench"),
+            Map.entry("seed_synthesizer", "seed_synthesizer"),
+            Map.entry("territe_grow_bed", "territe_grow_bed"),
+            Map.entry("forgite_grow_bed", "powered_grow_bed"),
+            Map.entry("orbite_grow_bed", "powered_grow_bed"),
+            Map.entry("colonite_grow_bed", "powered_grow_bed"),
+            Map.entry("voidite_grow_bed", "powered_grow_bed"),
+            Map.entry("oxygen_plant", "bioreactor"),
+            Map.entry("galley_stove", "galley_stove"),
+            Map.entry("pantry", "pantry"),
+            Map.entry("prep_counter", "prep_counter"),
+            Map.entry("serving_counter", "serving_counter"),
+            Map.entry("crew_feast", "crew_feast"));
 
     private BlockGuidance() { }
 

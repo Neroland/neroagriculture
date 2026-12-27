@@ -8,7 +8,9 @@ import java.util.Map;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
+import dev.emi.emi.api.recipe.EmiInfoRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
+import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 
 import net.minecraft.resources.Identifier;
@@ -18,6 +20,7 @@ import net.minecraft.world.level.block.Block;
 import za.co.neroland.neroagriculture.NeroAgricultureCommon;
 import za.co.neroland.neroagriculture.compat.viewer.FabricationDisplay;
 import za.co.neroland.neroagriculture.compat.viewer.FabricationPage;
+import za.co.neroland.neroagriculture.compat.viewer.MealNotes;
 import za.co.neroland.neroagriculture.compat.viewer.ViewerRecipes;
 import za.co.neroland.neroagriculture.recipe.FabricationRecipe;
 
@@ -62,6 +65,9 @@ public final class NeroAgricultureEmiPlugin implements EmiPlugin {
         for (FabricationDisplay display : FabricationDisplay.all(syncedRecipes(registry))) {
             registry.addRecipe(new FabricationEmiRecipe(CATEGORIES.get(display.page()), display));
         }
+        List<EmiIngredient> meals = MealNotes.meals().stream().<EmiIngredient>map(EmiStack::of).toList();
+        registry.addRecipe(new EmiInfoRecipe(meals, List.of(MealNotes.text()),
+                Identifier.fromNamespaceAndPath(NeroAgricultureCommon.MOD_ID, "/info/meals")));
     }
 
     /** EMI's copy of the synced fabrication recipes, else NeroAgriculture's own copy of the same packet. */

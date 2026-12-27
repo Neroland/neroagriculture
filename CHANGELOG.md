@@ -7,11 +7,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-27
+
+### Added
+
+- **Kitchens.** The Galley Stove cooks real meals with Nero Flux. Put a Pantry and Prep Counters beside it and they work as
+  one kitchen: the stove takes food from the Pantry, and each of the first four Prep Counters makes it a tenth faster.
+- **Fifteen meals and the Crew Feast.** Meals use your engineered food, alien produce and ordinary farm goods, feed you
+  better and give effects that last for minutes. A Crew Feast is set down as a block and feeds eight.
+- **Well Fed**, a new effect of hearty meals that slowly refills your saturation.
+- **Cookbooks and Recipe Cards.** Try ingredients to find new dishes. A Cookbook in the stove writes them down, lets you pick
+  a dish to cook again and gives a hint for each one you have not found. Two Cookbooks can share what they know.
+- **Ration Wraps.** Put them in the stove and the meals come out packed: they stack to 64, with effects three quarters as
+  long.
+- **Restaurants.** The Serving Counter sells meals to other players for credits, or gives them away on a server without
+  credits. Villagers come to eat once a day, pay in emeralds, pay more for a varied menu and sometimes leave a Recipe Card.
+- **Mess Hall for NeroColonies**, a dining room in three levels that opens the Cook trade, lifts the colony's morale and,
+  from level II, cooks Field Stew for it.
+- Six quests in the Field Ledger chapter for NeroQuests, and the milestones First Meal Served, Head Chef and First Guest.
+- With Nerospace, dishes and crops that give Oxygen Efficiency also refill a sealed space suit a little.
+- Data packs can add dishes (`data/<namespace>/neroagriculture/meals/`), food that guests eat (`neroagriculture:meals`) and
+  creatures that come as guests (`neroagriculture:diners`).
+- Settings `kitchen.energy_per_tick`, `restaurant.max_price`, `restaurant.villager_guests`, `restaurant.guests_per_day` and
+  `compat.nerospace_suits`.
+- With JEI or EMI, a meal's page says where it is cooked and how to find it.
+- A working kitchen and a small restaurant in `/neroagriculture gallery` and in the Nero Mods Demo world.
+
 ### Changed
 
+- Requires Neroland Core 1.39.1.
+- Builds against Nerospace 2.24.0.
+- Updated the Neroland build plugins to 0.6.3.
+- Updated NeoForge for Minecraft 26.4.1 to its latest build.
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
   starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
   Minecraft 26.4.1.
+
+### Fixed
+
+- Hovering over a gauge shows its numbers again on Minecraft 26.4. The tooltips never showed on seven screens: the status
+  screen, Crop Tower, Grow Bed, Genetics Station, fabrication machines, processors and area machines.
+- The Field Generator is mined at the proper speed with a pickaxe, and is highlighted as a machine.
+- Crash reports no longer include other mods' broken mixins as if they were ours.
 
 ## [0.18.0] - 2026-12-24
 

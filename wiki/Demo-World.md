@@ -24,6 +24,8 @@ make a new one whenever you want a fresh copy.
 | Fragments and seeds | A Fragment Extractor and a Fragment Infuser running, then a Seed Research Bench and a Seed Synthesizer waiting for you | Open the barrels under the machines, then research the coal and open the Synthesizer |
 | Crop Tower | A tower eight frames high, with a Bioreactor making its nutrient | Open the base, then the barrel below it |
 | Genetics | A Genetics Station splicing two seeds into one, and ripe Sunfruit and Glowcap breeding under a Pollination Beacon | Pick up a Hybrid Gloomvine seed the crops drop |
+| Kitchen | Two Galley Stoves cooking Field Stew and packed Harvest Pie from the Pantries beside them | Open a stove and look at its dishes |
+| Restaurant | Serving Counters under an awning, and tables laid with Crew Feasts. Everything is free here | Take a dish, or sit down to a feast |
 
 ![Ripe crops inside the greenhouse](https://raw.githubusercontent.com/Neroland/neroagriculture/main/art/demo/neroagriculture_demo_greenhouse_inside.png)
 
@@ -32,5 +34,11 @@ make a new one whenever you want a fresh copy.
 ![The fragment and seed line](https://raw.githubusercontent.com/Neroland/neroagriculture/main/art/demo/neroagriculture_demo_fragment_line.png)
 
 ![The genetics corner](https://raw.githubusercontent.com/Neroland/neroagriculture/main/art/demo/neroagriculture_demo_genetics.png)
+
+![The kitchen](https://raw.githubusercontent.com/Neroland/neroagriculture/main/art/demo/neroagriculture_demo_kitchen.png)
+
+![The restaurant](https://raw.githubusercontent.com/Neroland/neroagriculture/main/art/demo/neroagriculture_demo_restaurant.png)
+
+[Kitchens and cooking](Kitchens-and-Cooking.md) and [Restaurant](Restaurant.md) explain the last two stops.
 
 An operator in creative mode can also build the wider showcase scene with `/neroagriculture gallery`.

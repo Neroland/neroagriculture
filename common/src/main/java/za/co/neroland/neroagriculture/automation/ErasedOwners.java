@@ -138,6 +138,18 @@ public final class ErasedOwners extends SavedData {
         return get(server).isErased(owner) ? null : owner;
     }
 
+    /** The same for a block that knows when its owner took it over: only an erasure after that drops the owner. */
+    @Nullable
+    public static UUID filter(@Nullable UUID owner, long ownedSinceMillis, @Nullable MinecraftServer server) {
+        if (owner == null || server == null) return owner;
+        return get(server).erasedAfter(owner, ownedSinceMillis) ? null : owner;
+    }
+
+    boolean erasedAfter(UUID owner, long millis) {
+        Long at = erased.get(owner);
+        return at != null && at >= millis;
+    }
+
     /** Drop tombstones older than the retention window; true when something was actually removed. */
     public boolean prune() {
         long cutoff = System.currentTimeMillis()

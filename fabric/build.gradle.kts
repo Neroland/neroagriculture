@@ -94,6 +94,22 @@ if (nerolandNode.mc == "26.4.1") {
         }
     }
 
+    // Cooks, eats and sells in the real game and fails when something goes missing; same rules as captureGallery.
+    //   ./gradlew :fabric:26.4.1:checkKitchen
+    tasks.register("checkKitchen") {
+        group = "verification"
+        description = "Opens the game (Fabric 26.4.1) and plays a kitchen and a restaurant. Local only."
+        dependsOn(prepareGalleryRun, "runClientGameTest")
+    }
+    val checkKitchenPath = "${project.path}:checkKitchen"
+    gradle.taskGraph.whenReady {
+        if (hasTask(checkKitchenPath)) {
+            tasks.named<JavaExec>("runClientGameTest").configure {
+                systemProperty("neroland.kitchen.check", "true")
+            }
+        }
+    }
+
     // The Nero Mods Demo exhibit, through the real world list, picker and demo world; same rules as captureGallery.
     //   ./gradlew :fabric:26.4.1:captureDemo          (shots go to build/demo-capture/, listed in demo_shots.json)
     val demoOutDir = layout.buildDirectory.dir("demo-capture")

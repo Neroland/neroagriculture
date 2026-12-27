@@ -15,16 +15,17 @@ import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
 
 /**
- * The shipped breeding and cycle files sit where the catalogs look for them:
- * {@code data/<namespace>/neroagriculture/<breeding|cycles>/}. A file one folder up is never read, without an error.
+ * The shipped breeding, cycle and meal files sit where the catalogs look for them:
+ * {@code data/<namespace>/neroagriculture/<breeding|cycles|meals>/}. A file one folder up is never read, without an error.
  */
 class DatapackFoldersTest {
 
     @Test
-    void breedingAndCycleFilesAreInTheFoldersTheCatalogsRead() throws IOException {
+    void breedingCycleAndMealFilesAreInTheFoldersTheCatalogsRead() throws IOException {
         List<Path> files = shipped();
         assertTrue(files.stream().anyMatch(p -> kind(p).equals("breeding")), "no breeding files found");
         assertTrue(files.stream().anyMatch(p -> kind(p).equals("cycles")), "no cycle files found");
+        assertTrue(files.stream().anyMatch(p -> kind(p).equals("meals")), "no meal files found");
         for (Path file : files) {
             assertEquals(4, file.getNameCount(), file + " is not in data/<namespace>/neroagriculture/" + kind(file));
             assertEquals(NeroAgricultureCommon.MOD_ID, file.getName(1).toString(), file + " would never be read");
@@ -39,12 +40,13 @@ class DatapackFoldersTest {
         assertTrue(json.getAsJsonArray("phases").size() > 0);
     }
 
-    /** Every breeding and cycle file, relative to the data folder. */
+    /** Every breeding, cycle and meal file, relative to the data folder. */
     private static List<Path> shipped() throws IOException {
         Path data = data();
         try (Stream<Path> walk = Files.walk(data)) {
             return walk.filter(p -> p.toString().endsWith(".json")).map(data::relativize)
-                    .filter(p -> p.getNameCount() > 1 && (kind(p).equals("breeding") || kind(p).equals("cycles")))
+                    .filter(p -> p.getNameCount() > 1
+                            && List.of("breeding", "cycles", "meals").contains(kind(p)))
                     .toList();
         }
     }

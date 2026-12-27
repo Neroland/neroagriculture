@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:glowcap_noodles",
+  "serves": 3,
+  "time": 240,
+  "ingredients": [
+    {"species": "neroagriculture:food/glacira_glowcap", "count": 2},
+    {"item": "minecraft:wheat", "count": 2},
+    {"item": "minecraft:egg"}
+  ]
+}

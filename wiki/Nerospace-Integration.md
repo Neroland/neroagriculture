@@ -1,13 +1,14 @@
 # Nerospace Integration
 
-NeroAgriculture integrates with Nerospace in two independent places:
+NeroAgriculture integrates with Nerospace in three independent places:
 
 1. **Planet visits** — unlocking research for planet-bound materials. Live tracking uses no Nerospace
    code at all; the one-off backfill on join reads Nerospace's public visit-history API.
 2. **Environment and oxygen** — Nerospace decides what the open air is like on its planets, and your
    greenhouses feed their oxygen back into its atmosphere. Uses Nerospace's public API.
+3. **Oxygen from a meal**: food that eases breathing also puts a little air into a sealed space suit.
 
-Both are optional, both are individually switchable, and the mod runs unchanged with Nerospace absent.
+All are optional, all are individually switchable, and the mod runs unchanged with Nerospace absent.
 
 ## Resource seeds
 
@@ -108,16 +109,26 @@ it.
 
 ---
 
+## Oxygen from a meal
+
+While you have **Oxygen Efficiency**, from Lungmoss Broth, an Oxyvine Wrap or the crops themselves, a sealed Nerospace suit
+gets 6 air back every two seconds. That is a small top-up for a longer walk, not a replacement for a tank. Without a
+sealed suit, or without Nerospace, the effect keeps your normal air supply topped up as before. See
+[Kitchens and cooking](Kitchens-and-Cooking.md#all-meals).
+
+---
+
 ## Configuration
 
 | Key | Default | Effect |
 | --- | --- | --- |
 | `compat.nerospace_visits` | `true` | Record planet visits. When `false`, planet-bound materials cannot earn `material_discovered`. |
 | `compat.nerospace_environment` | `true` | Let Nerospace answer the open-air environment on its planets and receive greenhouse oxygen. When `false`, the local environment table and life-support model are used everywhere. |
+| `compat.nerospace_suits` | `true` | Let Oxygen Efficiency refill a sealed Nerospace suit a little. |
 
 ## Privacy (POPIA/GDPR)
 
-Nothing player-identifying crosses either integration, in either direction. The environment query is a
+Nothing player-identifying crosses any of these integrations, in either direction. The environment query is a
 pure read with no actor, and the oxygen contribution is keyed by the greenhouse controller's block
 position — never by its owner.
 

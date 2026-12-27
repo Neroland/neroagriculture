@@ -1,6 +1,8 @@
 package za.co.neroland.neroagriculture.progression;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 import net.minecraft.resources.Identifier;
@@ -19,6 +21,21 @@ class AgricultureGatesTest {
         assertEquals(AgricultureGates.SYNTHESIS, AgricultureGates.forTier(FragmentTier.ORBITE));
         assertEquals(AgricultureGates.TRANSMUTATION, AgricultureGates.forTier(FragmentTier.COLONITE));
         assertEquals(AgricultureGates.ASCENSION, AgricultureGates.forTier(FragmentTier.VOIDITE));
+    }
+
+    /** Core treats a gate without a file as a server gate, so a player's record needs its file. */
+    @Test
+    void everyKitchenRecordHasAPlayerGateWithoutRequirements() {
+        for (Identifier gate : new Identifier[] {AgricultureMilestones.FIRST_MEAL_SERVED, AgricultureMilestones.HEAD_CHEF,
+                AgricultureMilestones.FIRST_GUEST}) {
+            String path = "data/" + gate.getNamespace() + "/neroland_gates/" + gate.getPath() + ".json";
+            var stream = getClass().getClassLoader().getResourceAsStream(path);
+            assertNotNull(stream, path);
+            var json = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,
+                    java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            assertEquals("player", json.get("scope").getAsString(), path);
+            assertFalse(json.has("requires"), path);
+        }
     }
 
     @Test

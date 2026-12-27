@@ -57,7 +57,29 @@ public final class ForgeCapabilities {
             MachineCaps caps = new MachineCaps(machine);
             event.addCapability(ID, caps);
             event.addListener(caps::invalidate);
+        } else if (event.getObject() instanceof za.co.neroland.neroagriculture.kitchen.KitchenStorageBlockEntity storage) {
+            StorageCaps caps = new StorageCaps(storage);
+            event.addCapability(ID, caps);
+            event.addListener(caps::invalidate);
         }
+    }
+
+    /** Kitchen storage: items through a side, and nothing without one. */
+    private static final class StorageCaps implements ICapabilityProvider {
+        private final WorldlyContainer storage;
+        private final EnumMap<Direction, LazyOptional<IItemHandler>> sided = new EnumMap<>(Direction.class);
+
+        StorageCaps(WorldlyContainer storage) { this.storage = storage; }
+
+        @Override public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+            if (side == null || capability != net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER) {
+                return LazyOptional.empty();
+            }
+            return sided.computeIfAbsent(side,
+                    direction -> LazyOptional.of(() -> new SidedInvWrapper(storage, direction))).cast();
+        }
+
+        void invalidate() { sided.values().forEach(LazyOptional::invalidate); }
     }
 
     /** True when the machine declares the channel at all (any face, or the ungated null-side view). */

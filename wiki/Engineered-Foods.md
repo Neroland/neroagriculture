@@ -35,6 +35,12 @@ per-species caps recorded in the definition, and the effect is re-derived from t
 consumption — a forged component can never grant an out-of-cap effect. Vanilla handles renewal and
 removal.
 
+## Cooking
+
+Engineered food is also an ingredient. In a [kitchen](Kitchens-and-Cooking.md), Sunfruit, Emberroot, Magmagourd,
+Frostberry, Glowcap, Driftmelon, Lungmoss, Oxyvine and Earth Algae become meals that feed you better and whose effects
+last for minutes.
+
 ## Acquisition
 
 New food species are unlocked at the [Seed Research Bench](Seed-Research.md): researching a species from

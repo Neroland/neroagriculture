@@ -4,7 +4,8 @@ NeroAgriculture's engineered food and alien produce contribute to the common `c:
 NeroColonies includes that tag in its food supply, so either produce can supply a colony when both mods
 are installed. The colony counts each item as one ration; player-specific food effects do not apply to
 colony stock. The tag also works without NeroColonies and does not replace other mods' entries.
-A colony can also build a [Seed Nursery](Colony-Seed-Nursery.md), whose Farmers grow Prospora in their fields.
+A colony can also build a [Seed Nursery](Colony-Seed-Nursery.md), whose Farmers grow Prospora in their fields, and a
+[Mess Hall](Colony-Seed-Nursery.md#mess-hall), which lifts its morale and cooks Field Stew. Cooked meals are in `c:foods` too.
 
 NeroCreatures' Stalker Hide and Stalker Sinew have optional Colonite definitions. Their seeds require
 the corresponding physical drop and research, and convert 20 fragments per item. They are omitted
@@ -27,13 +28,16 @@ recipe-viewer plugins under `compat/jei` and `compat/emi`, which load only when 
 | Nerotech / NeroPower | `AgricultureApi.BIOFUEL` consumer seam + `c:` biofuel fluid/item tags | Contract-ready; live when a consumer registers |
 | Energized Power | Core Forge-Energy bridge + `c:` material/biofuel tags | Live (targets 26.1+/26.2) |
 | Create | Generic item/fluid I/O via Core side config + `c:` tags (no Create classes); the Greenhouse and Terraforming Controllers are tagged `create:non_movable` (see [Create compatibility](Create-Compatibility.md)) | Data loads with Create on 1.20.1 and 1.21.1; dormant on 26.1+ until Create ports |
+| Nerospace | Space suit air through its public suit API: Oxygen Efficiency refills a sealed suit a little (`compat.nerospace_suits`) | Live, see [Nerospace integration](Nerospace-Integration.md#oxygen-from-a-meal) |
+| Any credits provider (NeroEconomy) | [Serving Counter](Restaurant.md) sales through Core's currency API; without a provider meals are free for players | Live |
+| Any mod with food or settlers | Item tag `neroagriculture:meals` (what guests eat) and entity type tag `neroagriculture:diners` (who the guests are); NeroColonies' Nerans are in it | Live (data) |
 | AE2 | Component-backed seed/fragment variants via generic item handlers | Dormant until AE2 ports to 26.1+ |
 | Mekanism | Ore discovery via `c:ores/*`, material/biofuel tags | Dormant until Mekanism ports to 26.1+ |
 | Ad Astra | Dimension environment via `DimensionEnvironments` datapack + `EnvironmentApi` | Dormant until Ad Astra ports to 26.1+ |
 | NeroLogistics | Moves component-backed items via generic `WorldlyContainer`/side config | Contract-ready |
 | NeroColonies | `AgricultureApi.DietProvider` (varied-diet metadata) | Contract-ready |
 | NeroEconomy | Item tags `#neroagriculture:fragments`, `#neroagriculture:fertilisers`, `#neroagriculture:biofuels` (plus the `c:` tags) for tag-keyed commodity data; no code link. `AgricultureApi.PremiumGoodsProvider` is deprecated | Data-only |
-| Any Core listener (NeroQuests `custom_event`, NeroEvents) | Core `ThresholdEvents` channels `neroagriculture:tower_output` (see [Crop Towers](Crop-Towers.md#output-threshold-event)) and `neroagriculture:terraform_stage` (see [Terraforming](Terraforming.md#stage-threshold-event)); record gates `neroagriculture:first_research`, `first_harvest`, `greenhouse_keeper`, `tower_grower` | Live |
+| Any Core listener (NeroQuests `custom_event`, NeroEvents) | Core `ThresholdEvents` channels `neroagriculture:tower_output` (see [Crop Towers](Crop-Towers.md#output-threshold-event)) and `neroagriculture:terraform_stage` (see [Terraforming](Terraforming.md#stage-threshold-event)); record gates `neroagriculture:first_research`, `first_harvest`, `greenhouse_keeper`, `tower_grower`, `terraform_complete`, `first_meal_served`, `head_chef`, `first_guest` | Live |
 | NeroQuests | Bundled quest pack, chapter `neroagriculture:field_ledger` (data only, dormant without NeroQuests); see [NeroQuests integration](NeroQuests-Integration.md). `AgricultureApi.ObjectiveProvider` and the terraforming/pollination events remain available | Live (data) |
 | NeroCreatures | `AgricultureApi.DroneAssistanceProvider` | Contract-ready |
 | NeroEvents | `CycleApi.Provider`, terraforming events | Contract-ready |

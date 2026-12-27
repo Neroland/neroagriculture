@@ -26,5 +26,9 @@ public final class FabricCapabilities {
             ItemStorage.SIDED.registerForBlockEntity((be, side) ->
                     be instanceof WorldlyContainer container ? ContainerStorage.of(container, side) : null, type);
         }
+        for (var type : ModBlockEntities.storageTypes()) {
+            ItemStorage.SIDED.registerForBlockEntity((be, side) ->
+                    side == null ? net.fabricmc.fabric.api.transfer.v1.storage.Storage.empty() : ContainerStorage.of(be, side), type);
+        }
     }
 }

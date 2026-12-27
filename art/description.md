@@ -13,7 +13,8 @@ NeroAgriculture is a Minecraft resource crops farming mod with a sci-fi greenhou
 - 🤖 **Put your feet up.** An Auto Planter and a Harvester look after a whole field while you do something more fun.
 - 🧬 **Breed better seeds.** Combine crops for more yield, faster growth or a tougher plant that shrugs off harsh places.
 - 🏡 **Grow anywhere.** Seal a greenhouse in the Nether or the End and your crops feel right at home. Walk in through the airlock door without letting the air out.
-- 🍇 **Eat something odd.** Special foods can give you night vision, faster mining, fire resistance or protection from falls.
+- 🍲 **Cook a proper dinner.** Build a kitchen, find fifteen meals by trying things out and write them in your Cookbook. Good food keeps you going and can give you night vision, faster mining or fire resistance for minutes.
+- 🧑‍🍳 **Open a restaurant.** Put your dishes on a Serving Counter. Villagers walk over and pay in emeralds, and other players can buy too.
 - 🔬 **Never get stuck.** Sneak and use a crop, and it tells you exactly what it needs.
 
 ![A sealed greenhouse next to a tall crop tower](https://raw.githubusercontent.com/Neroland/neroagriculture/main/art/gallery/neroagriculture_gallery_04_greenhouse_and_crop_tower.png)
@@ -30,9 +31,10 @@ NeroAgriculture is a Minecraft resource crops farming mod with a sci-fi greenhou
 
 All of these are optional.
 
-- **[Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace)**: grow planet materials such as Cindrite and Glacite on their home worlds, and let your greenhouses add oxygen there.
+- **[Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace)**: grow planet materials such as Cindrite and Glacite on their home worlds, let your greenhouses add oxygen there, and refill your suit a little with the right meal.
 - **[NeroLogistics](https://www.curseforge.com/minecraft/mc-mods/nerologistics)**: move seeds, harvests and nutrients through ducts.
-- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)**: colonies can build a Seed Nursery, and their Farmers grow Prospora for you.
+- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)**: colonies can build a Seed Nursery, where Farmers grow Prospora for you, and a Mess Hall that keeps everyone happy.
+- **[NeroEconomy](https://www.curseforge.com/minecraft/mc-mods/neroeconomy)**: other players pay for your meals in credits. Without it, meals are free for them.
 - **[NeroCreatures](https://www.curseforge.com/minecraft/mc-mods/nerocreatures)**: turn creature hides and sinew into crops.
 - **[NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests)**: the Field Ledger chapter guides you from the first generator to a green world.
 
@@ -44,7 +46,7 @@ All of these are optional.
 - **You need to find it first.** A seed always starts with a real sample of the material.
 - **Multiplayer:** research is per player. Machines that need your research pause while you are offline.
 - **See everything:** operators in creative can run `/neroagriculture gallery`.
-- **Pack makers:** materials, foods and recipes can be changed with data packs.
+- **Pack makers:** materials, foods, dishes and recipes can be changed with data packs.
 - **Modpacks:** allowed and encouraged, no need to ask. Use the official files and credit *NeroAgriculture by Neroland* with links to this page and the [GitHub repository](https://github.com/Neroland/neroagriculture). Full terms: [LICENSE](https://github.com/Neroland/neroagriculture/blob/main/LICENSE).
 
 ## Links
@@ -58,7 +60,7 @@ All of these are optional.
 
 ## Privacy
 
-Crash reports are on by default and contain the error, version numbers, one mod setting, your list of other mods and anonymous crash counts, sent to Sentry in the EU. They never contain your name, IP address, player ID or world data. To turn them off, set `telemetryEnabled=false` in `config/neroagriculture.properties`. Your server stores your player ID on machines you place and your research progress. Set `automation.track_owner=false` to stop storing machine owners, or use `/neroland data eraseme` to remove your data. Full details: [PRIVACY.md](https://github.com/Neroland/neroagriculture/blob/main/PRIVACY.md).
+Crash reports are on by default and contain the error, version numbers, one mod setting, your list of other mods and anonymous crash counts, sent to Sentry in the EU. They never contain your name, IP address, player ID or world data. To turn them off, set `telemetryEnabled=false` in `config/neroagriculture.properties`. Your server stores your player ID on machines and Serving Counters you place, and your research progress. Set `automation.track_owner=false` to stop storing machine owners, or use `/neroland data eraseme` to remove your data. Full details: [PRIVACY.md](https://github.com/Neroland/neroagriculture/blob/main/PRIVACY.md).
 
 ---
 

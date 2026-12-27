@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.BucketItem;
 
 import za.co.neroland.neroagriculture.NeroAgricultureCommon;
+import za.co.neroland.neroagriculture.kitchen.Meal;
 import za.co.neroland.neroagriculture.content.FragmentTier;
 import za.co.neroland.neroagriculture.content.MaterialVariant;
 import za.co.neroland.neroagriculture.content.MaterialVariantItem;
@@ -53,6 +54,15 @@ public final class ModItems {
     public static final RegistryEntry<Item> BIOFUEL_CANISTER = item("biofuel_canister");
     public static final RegistryEntry<Item> TERRAFORMING_SEED = item("terraforming_seed");
 
+    public static final RegistryEntry<Item> COOKBOOK = kitchenItem("cookbook",
+            properties -> new za.co.neroland.neroagriculture.kitchen.CookbookItem(properties.stacksTo(1)));
+    public static final RegistryEntry<Item> RECIPE_CARD = kitchenItem("recipe_card",
+            za.co.neroland.neroagriculture.kitchen.RecipeCardItem::new);
+    public static final RegistryEntry<Item> RATION_WRAP = item("ration_wrap");
+    public static final java.util.Map<Meal, RegistryEntry<Item>> MEALS = meals(false);
+    /** The same dishes in a Ration Wrap: they stack like any item, and their effects are a little shorter. */
+    public static final java.util.Map<Meal, RegistryEntry<Item>> PACKED_MEALS = meals(true);
+
     static {
         for (RegistryEntry<? extends net.minecraft.world.level.block.Block> block : ModBlocks.ALL) {
             RegistryEntry<BlockItem> entry = ITEMS.register(block.id().getPath(), key ->
@@ -72,6 +82,32 @@ public final class ModItems {
                         new Item.Properties().setId(key).useBlockDescriptionPrefix()));
         TAB_ITEMS.add(entry);
         return entry;
+    }
+
+    private static RegistryEntry<Item> kitchenItem(String name, java.util.function.Function<Item.Properties, Item> make) {
+        RegistryEntry<Item> entry = ITEMS.register(name, key -> make.apply(new Item.Properties().setId(key)));
+        TAB_ITEMS.add(entry);
+        return entry;
+    }
+
+    private static java.util.Map<Meal, RegistryEntry<Item>> meals(boolean packed) {
+        java.util.Map<Meal, RegistryEntry<Item>> entries = new java.util.EnumMap<>(Meal.class);
+        for (Meal meal : Meal.values()) {
+            entries.put(meal, kitchenItem(packed ? meal.packedId() : meal.id(), properties ->
+                    new za.co.neroland.neroagriculture.kitchen.MealItem(meal, packed,
+                            packed ? properties : properties.stacksTo(16))));
+        }
+        return java.util.Collections.unmodifiableMap(entries);
+    }
+
+    /** The packed form of a dish's result, or null for a dish that has none. */
+    @org.jetbrains.annotations.Nullable
+    public static Item packed(Identifier result) {
+        if (!result.getNamespace().equals(NeroAgricultureCommon.MOD_ID)) return null;
+        for (var entry : PACKED_MEALS.entrySet()) {
+            if (entry.getKey().id().equals(result.getPath())) return entry.getValue().get();
+        }
+        return null;
     }
 
     private static RegistryEntry<Item> item(String name) {

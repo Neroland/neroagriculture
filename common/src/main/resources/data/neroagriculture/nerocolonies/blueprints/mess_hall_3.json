@@ -1,0 +1,96 @@
+{
+  "name": "blueprint.neroagriculture.mess_hall_3",
+  "category": "civic",
+  "stage": "thriving",
+  "priority": 43,
+  "max": 1,
+  "level": 3,
+  "unlocks": ["nerocolonies:cook"],
+  "roles": ["eat", "social"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 3},
+  "palette": {
+    "#": "neroagriculture:field_generator",
+    "A": "neroagriculture:galley_stove[facing=south,lit=false]",
+    "B": "neroagriculture:greenhouse_frame",
+    "C": "neroagriculture:greenhouse_glass",
+    "D": "neroagriculture:prep_counter[facing=east]",
+    "E": "neroagriculture:prep_counter[facing=south]",
+    "F": "neroagriculture:prep_counter[facing=west]",
+    "G": "nerolandcore:void_crystal_block",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "BBBBBBBBBBBBB",
+      "BGBBBBBBBBBBB",
+      "BBBBBGBBGBBBB",
+      "BBBBBBBBBBBBB",
+      "BBBBGBBBBBBBB",
+      "BBBBBBBBBBGBB",
+      "BGBBBBBBBBBBB",
+      "BBBBBBGBBBBBB",
+      "BBBBBBBBBBBBB",
+      "BBBGBBBBBGBBB",
+      "BBBBBBBBBBBBB"
+    ],
+    [
+      "BBBBBBBBBBBBB",
+      "B__EEEEEEE__B",
+      "B___________B",
+      "B___#AEEEE__B",
+      "B___________B",
+      "B____EEE____B",
+      "B_D_______F_B",
+      "B_D_D___F_F_B",
+      "B_D_D___F_F_B",
+      "B___________B",
+      "BBBBB___BBBBB"
+    ],
+    [
+      "BCCBCCBCCBCCB",
+      "B___________B",
+      "C___________C",
+      "C___________C",
+      "B___________B",
+      "C___________C",
+      "C___________C",
+      "B___________B",
+      "C___________C",
+      "C___________C",
+      "BCCBB___BBCCB"
+    ],
+    [
+      "BBBBBBBBBBBBB",
+      "B___________B",
+      "B___________B",
+      "B___________B",
+      "B___________B",
+      "B___________B",
+      "B___________B",
+      "B___________B",
+      "B___________B",
+      "B___________B",
+      "BBBBBBBBBBBBB"
+    ],
+    [
+      "BBBBBBBBBBBBB",
+      "BBBBBCCCBBBBB",
+      "BBBBBCCCBBBBB",
+      "BBBBBCCCBBBBB",
+      "BBBBBCCCBBBBB",
+      "BBBBBCCCBBBBB",
+      "BBBBBCCCBBBBB",
+      "BBBBBCCCBBBBB",
+      "BBBBBCCCBBBBB",
+      "BBBBBCCCBBBBB",
+      "BBBBBBBBBBBBB"
+    ]
+  ],
+  "materials": [
+    {"item": "neroagriculture:greenhouse_frame", "count": 159},
+    {"item": "neroagriculture:greenhouse_glass", "count": 23},
+    {"item": "nerolandcore:void_crystal_block", "count": 9},
+    {"item": "neroagriculture:prep_counter", "count": 7}
+  ],
+  "rotate": true
+}

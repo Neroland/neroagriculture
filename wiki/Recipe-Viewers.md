@@ -3,6 +3,9 @@
 NeroAgriculture's fabrication recipes show up in both **JEI** and **EMI**. Both are optional: the mod
 runs the same without either.
 
+Dishes of the [kitchen](Kitchens-and-Cooking.md) are not listed, so finding them stays a game: a meal's page only
+says where it is cooked and that the Cookbook hints at the ones you have not found.
+
 ## Pages
 
 One page per fabrication recipe type, with the machines that run it as the page's workstations:

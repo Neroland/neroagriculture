@@ -30,6 +30,11 @@
     "neroagriculture:biofuel_converter",
     "neroagriculture:crop_tower_controller",
     "neroagriculture:pollination_beacon",
-    "neroagriculture:terraforming_controller"
+    "neroagriculture:terraforming_controller",
+    "neroagriculture:galley_stove",
+    "neroagriculture:pantry",
+    "neroagriculture:prep_counter",
+    "neroagriculture:serving_counter",
+    "neroagriculture:field_generator"
   ]
 }

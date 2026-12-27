@@ -48,4 +48,4 @@ resolve an owner; use manual play for those operations. A player-data erasure re
 from any loaded machine (and from unloaded ones when their chunks load — see
 [Privacy](Privacy-and-Erasure.md)).
 
-See also: [Fertiliser](Fertiliser.md), [Side Configuration](Side-Configuration.md).
+See also: [Kitchens and cooking](Kitchens-and-Cooking.md#automate-it), [Fertiliser](Fertiliser.md), [Side Configuration](Side-Configuration.md).

@@ -41,6 +41,9 @@ public final class ServerStateReset {
         server = null;
         TerraformingRegions.clearAll();
         GreenhouseIndex.clearAll();
+        za.co.neroland.neroagriculture.kitchen.MealCatalog.clear();
+        za.co.neroland.neroagriculture.kitchen.Guests.reset();
+        za.co.neroland.neroagriculture.compat.nerospace.NerospaceSuitBridge.reset();
         Cycles.clearCache();
         MaterialCatalog.reset();
         za.co.neroland.neroagriculture.command.AgricultureGallery.clearRecords();

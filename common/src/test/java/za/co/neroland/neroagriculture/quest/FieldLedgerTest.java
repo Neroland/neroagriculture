@@ -63,6 +63,28 @@ class FieldLedgerTest {
         assertTrue(za.co.neroland.neroagriculture.content.BlockGuidance.hasMore(guide));
     }
 
+    /** Villager guests are a server setting, so a quest that waits for one must never stand in front of another. */
+    @Test void kitchenQuestsNeedOnlyWhatEveryServerAllows() {
+        JsonObject chapter = resource("data/neroagriculture/neroquests/chapters/field_ledger.json");
+        JsonObject translations = resource("assets/neroagriculture/lang/en_us.json");
+        Set<String> listed = new HashSet<>();
+        chapter.getAsJsonArray("quests").forEach(entry -> listed.add(entry.getAsJsonObject().get("quest").getAsString()));
+        for (String name : new String[] {"galley_fire", "house_cookbook", "first_service", "head_chef", "voyage_rations",
+                "open_for_business"}) {
+            assertTrue(listed.contains("neroagriculture:field_ledger/" + name), name);
+            JsonObject quest = resource("data/neroagriculture/neroquests/quests/field_ledger/" + name + ".json");
+            assertTrue(translations.has(quest.get("title").getAsString()), name);
+            assertTrue(translations.has(quest.get("description").getAsString()), name);
+        }
+        for (String id : listed) {
+            JsonObject quest = resource("data/neroagriculture/neroquests/quests/" + id.substring(id.indexOf(':') + 1) + ".json");
+            quest.getAsJsonArray("prerequisites").forEach(needed -> {
+                assertTrue(listed.contains(needed.getAsString()), id + " needs a quest that is not in the chapter");
+                assertFalse(needed.getAsString().endsWith("/open_for_business"), id);
+            });
+        }
+    }
+
     @Test void missingQuestDataFailsClearly() {
         assertThrows(IllegalStateException.class, () -> resource("missing/quest.json"));
     }

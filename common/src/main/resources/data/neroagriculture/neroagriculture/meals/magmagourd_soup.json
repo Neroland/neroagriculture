@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:magmagourd_soup",
+  "serves": 3,
+  "time": 240,
+  "ingredients": [
+    {"species": "neroagriculture:food/cindara_magmagourd"},
+    {"item": "minecraft:carrot", "count": 2},
+    {"item": "minecraft:red_mushroom"}
+  ]
+}

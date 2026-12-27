@@ -12,7 +12,19 @@
   through each loader entry point.
 - Mod id: **`neroagriculture`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroagriculture`. Author: **Neroland**.
-- Version: **0.18.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.37.3). 0.18.0 adds the exhibit in Core's Nero Mods Demo world (`demo/NeroAgricultureDemoModule`, Minecraft 26.3+ only; nothing in it is owned or stored; check it with `./gradlew :fabric:26.4.1:captureDemo`). 0.16.0 adds hover hints on empty upgrade slots (Core `HintedSlot`, `menu/ModuleSlot`). 0.15.0 drops
+- **Kitchens and restaurants (0.19.0).** `kitchen/`: a kitchen is the kitchen-tagged blocks that touch
+  (`KitchenNetwork`, at most 64, never loads a chunk). Dishes are data (`meals/*.json`: `MealDefinition`, loaded by
+  `MealCatalog`, synced to clients); `MealMatcher` and `KitchenRules` are pure and tested. With no dish picked a stove reads
+  only its own slots; Pantries are used only for a picked dish, which must be in the Cookbook in the stove. Known dishes live
+  on the item, never per player. A Serving Counter stores its owner through `AutomationOwner` (so erasure and export cover
+  it), its price and counts, never a buyer; a sale is `CurrencyApi.transfer` at the price the buyer saw, and nothing pipes
+  out of it. Guests are the entity type tag `neroagriculture:diners`; who ate today is memory only. A new meal needs its
+  `Meal` entry, dish file, hint and names in `en_us`, both item tags, art in `tools/gen_kitchen_art.py` (`--check`; edit
+  the Python, never its output) and a row in `wiki/Kitchens-and-Cooking.md`. `command/KitchenExhibit` is shared by the gallery
+  and the demo world; its counters are exhibits without an owner. After a change here run `:fabric:26.4.1:checkKitchen`, which cooks, eats and sells in a real client. The gates `first_meal_served`, `head_chef` and `first_guest`
+  are records, never read for access. The **Mess Hall** for NeroColonies comes from `tools/gen_colony_blueprints.py` with its
+  morale and tending files; never put a Serving Counter, Pantry or Crew Feast in it.
+- Version: **0.19.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.39.1). 0.18.0 adds the exhibit in Core's Nero Mods Demo world (`demo/NeroAgricultureDemoModule`, Minecraft 26.3+ only; nothing in it is owned or stored; check it with `./gradlew :fabric:26.4.1:captureDemo`). 0.16.0 adds hover hints on empty upgrade slots (Core `HintedSlot`, `menu/ModuleSlot`). 0.15.0 drops
   the mod's own Speed and Efficiency Modules for Neroland Core's (`nerolandcore:*_module`; machines classify modules
   through `UpgradeModules.CLASSIFIER`, and Core's `LegacyIds` loads the old `neroagriculture:*_module` ids as Core's)
   and names the `planter` block "Auto Planter". 0.12.0 added the

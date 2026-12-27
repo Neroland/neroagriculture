@@ -10,7 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
  * server-authoritative action; behaviour is standalone and never depends on Nerospace being present.
  */
 public final class AgricultureMobEffect extends MobEffect {
-    public enum Behavior { FREEZE_IMMUNITY, OXYGEN_EFFICIENCY, LOW_GRAVITY_ADAPTATION }
+    public enum Behavior { FREEZE_IMMUNITY, OXYGEN_EFFICIENCY, LOW_GRAVITY_ADAPTATION, WELL_FED }
 
     private final Behavior behavior;
 
@@ -59,8 +59,16 @@ public final class AgricultureMobEffect extends MobEffect {
             case FREEZE_IMMUNITY -> entity.setTicksFrozen(0);
             case OXYGEN_EFFICIENCY -> {
                 if (entity.getAirSupply() < entity.getMaxAirSupply()) entity.setAirSupply(entity.getMaxAirSupply());
+                if (entity instanceof net.minecraft.server.level.ServerPlayer player) {
+                    za.co.neroland.neroagriculture.compat.nerospace.NerospaceSuitBridge.easeBreathing(player);
+                }
             }
             case LOW_GRAVITY_ADAPTATION -> entity.resetFallDistance();
+            case WELL_FED -> {
+                if (entity instanceof net.minecraft.server.level.ServerPlayer player) {
+                    za.co.neroland.neroagriculture.kitchen.MealEffects.keepFed(player);
+                }
+            }
         }
     }
 }

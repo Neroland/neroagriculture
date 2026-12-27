@@ -1,0 +1,7 @@
+{
+  "buildings": [
+    {"building": "neroagriculture:mess_hall_1", "bonus": 2},
+    {"building": "neroagriculture:mess_hall_2", "bonus": 3},
+    {"building": "neroagriculture:mess_hall_3", "bonus": 4}
+  ]
+}

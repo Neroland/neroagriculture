@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:driftmelon_float",
+  "serves": 2,
+  "time": 120,
+  "ingredients": [
+    {"species": "neroagriculture:food/greenxertz_driftmelon"},
+    {"item": "minecraft:glow_berries", "count": 2},
+    {"item": "minecraft:sugar"}
+  ]
+}

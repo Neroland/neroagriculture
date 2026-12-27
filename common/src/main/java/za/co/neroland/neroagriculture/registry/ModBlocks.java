@@ -174,6 +174,23 @@ public final class ModBlocks {
                             /*.requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
                             *///?}
 
+    public static final RegistryEntry<za.co.neroland.neroagriculture.kitchen.GalleyStoveBlock> GALLEY_STOVE =
+            BLOCKS.register("galley_stove", key -> new za.co.neroland.neroagriculture.kitchen.GalleyStoveBlock(kitchen(key)));
+    public static final RegistryEntry<za.co.neroland.neroagriculture.kitchen.PantryBlock> PANTRY =
+            BLOCKS.register("pantry", key -> new za.co.neroland.neroagriculture.kitchen.PantryBlock(kitchen(key)));
+    public static final RegistryEntry<za.co.neroland.neroagriculture.kitchen.PrepCounterBlock> PREP_COUNTER =
+            BLOCKS.register("prep_counter", key -> new za.co.neroland.neroagriculture.kitchen.PrepCounterBlock(kitchen(key)));
+    public static final RegistryEntry<za.co.neroland.neroagriculture.kitchen.ServingCounterBlock> SERVING_COUNTER =
+            BLOCKS.register("serving_counter", key -> new za.co.neroland.neroagriculture.kitchen.ServingCounterBlock(kitchen(key)));
+    public static final RegistryEntry<za.co.neroland.neroagriculture.kitchen.CrewFeastBlock> CREW_FEAST =
+            BLOCKS.register("crew_feast", key -> new za.co.neroland.neroagriculture.kitchen.CrewFeastBlock(
+                    BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.COLOR_ORANGE).strength(0.5F).noOcclusion()
+                            //? if >=26.4 {
+                            .sound(BlockSoundSets.WOOD)));
+                            //?} else {
+                            /*.sound(SoundType.WOOD)));
+                            *///?}
+
     public static final List<RegistryEntry<? extends Block>> ALL = List.of(TERRITE_GROW_BED, FORGITE_GROW_BED,
             ORBITE_GROW_BED, COLONITE_GROW_BED, VOIDITE_GROW_BED, RESOURCE_CROP, ENGINEERED_FOOD_CROP,
             ALIEN_CROP, GREENHOUSE_FRAME, GREENHOUSE_GLASS, CROP_TOWER_FRAME, TERRITE_FRAGMENT_BLOCK,
@@ -181,7 +198,17 @@ public final class ModBlocks {
             FRAGMENT_DECOR, FRAGMENT_EXTRACTOR, FIELD_GENERATOR, FRAGMENT_INFUSER, SEED_SYNTHESIZER, PLANTER, HARVESTER,
             SEED_RESEARCH_BENCH, GREENHOUSE_CONTROLLER, FERTILISER_PROCESSOR, FERTILISER_APPLICATOR,
             GENETICS_STATION, OXYGEN_PLANT, BIOFUEL_CONVERTER, CROP_TOWER_CONTROLLER, POLLINATION_BEACON,
-            TERRAFORMING_CONTROLLER);
+            TERRAFORMING_CONTROLLER, GALLEY_STOVE, PANTRY, PREP_COUNTER, SERVING_COUNTER, CREW_FEAST);
+
+    /** What the four kitchen blocks are made of. */
+    private static BlockBehaviour.Properties kitchen(net.minecraft.resources.ResourceKey<Block> key) {
+        return BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL).strength(2.5F, 6.0F)
+                //? if >=26.4 {
+                .sound(BlockSoundSets.METAL).noOcclusion();
+                //?} else {
+                /*.sound(SoundType.METAL).noOcclusion();
+                *///?}
+    }
 
     private static RegistryEntry<Block> plain(String name, MapColor color) {
         return BLOCKS.register(name, key -> new Block(BlockBehaviour.Properties.of().setId(key).mapColor(color)

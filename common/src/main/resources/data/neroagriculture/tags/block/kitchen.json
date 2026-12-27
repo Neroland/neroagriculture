@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "neroagriculture:galley_stove",
+    "neroagriculture:pantry",
+    "neroagriculture:prep_counter",
+    "neroagriculture:serving_counter"
+  ]
+}

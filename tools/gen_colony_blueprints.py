@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate NeroAgriculture's colony building for NeroColonies: the Seed Nursery (a mod building).
+"""Generate NeroAgriculture's colony buildings for NeroColonies: the Seed Nursery and the Mess Hall (mod buildings).
 
 Run from the repository root:
 
@@ -7,27 +7,37 @@ Run from the repository root:
     python3 tools/gen_colony_blueprints.py --check   # check the shipped JSON only (fails on drift)
 
 NeroColonies (1.0.0+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``.
-NeroAgriculture ships one chain there, the Seed Nursery, levels I to III. It is data only: NeroAgriculture never
-depends on NeroColonies, and nothing here gates a NeroAgriculture block, recipe or item.
+NeroAgriculture ships two chains there, the Seed Nursery and the Mess Hall, levels I to III each. They are data
+only: NeroAgriculture never depends on NeroColonies, and nothing here gates a NeroAgriculture block, recipe or item.
 
-What it is: a small greenhouse of Greenhouse Frame and Greenhouse Glass where a colony's Farmers work. It opens the
-Farmer trade, and its work-site field (9, 11 and 13 square as it grows) is farmed like any colony farm's. The
+The Seed Nursery: a small greenhouse of Greenhouse Frame and Greenhouse Glass where a colony's Farmers work. It
+opens the Farmer trade, and its work-site field (9, 11 and 13 square as it grows) is farmed like any colony farm's. The
 crops file beside the blueprints (``data/neroagriculture/nerocolonies/crops/seed_nursery.json``, NeroColonies
 1.0.0+) teaches the colony's Farmers to sow Prospora in the outer ring of a level-3 field from the Prospora Seeds in
 colony storage. Inside stand a Farm Station from level I and a Hydroponics Station from level III (the stations a
 Farmer staffs), seed planters of fragment blocks and, from level II, seed racks of Crop Tower Frame. Every block
-is a plain block with no block entity except the two NeroColonies stations. There is no tending file: nothing here
-needs feeding.
+is a plain block with no block entity except the two NeroColonies stations. Nothing in it needs feeding.
+
+The Mess Hall: the colony's dining room, where Nerans eat and meet, with a kitchen along its north wall. It opens
+the Cook trade, and its morale file (``nerocolonies/morale/mess_hall.json``, bonus 2, 3 and 4) lifts the colony's
+morale. From level II it holds one Galley Stove with a Field Generator beside it, which passes its energy straight
+to the stove; the tending file (``nerocolonies/tending/mess_hall.json``) has an Engineer bring the stove potatoes,
+carrots and beetroots, bring the generator coal and carry the Field Stew to storage. The generator is no colony
+power source, so the hall also takes shared colony power, which lets the stove cook without pausing. Those two
+machines are the only NeroAgriculture blocks with a block entity here. Never a Serving Counter (it has an owner),
+a Pantry (nothing would fill it) or a Crew Feast (it gets eaten). Its two files are written by this script too.
 
 The rules checked (``check``): the mod-building purity rule NeroColonies applies (only ``neroagriculture:``,
 ``nerolandcore:`` and ``nerocolonies:`` blocks plus air, only those namespaces as materials, at least one
 material, never ``"stage": "founding"``, ``upgrade_to`` only inside ``neroagriculture``); every NeroAgriculture
-block a registered block with an item and none with a block entity; NeroColonies' default size limits; a full
-floor; a south entrance; a walkable way to every station; block light of at least 1 on every roofed cell a mob
-could stand on (reachable or not); no floating block; upgrades never shrink; the fitted cells of a level
-(stations, planters, racks) standing on the same plot cell, in the same state, in every higher level (an upgrade
-never replaces a block entity); a Farm Station on every level; more planters per level; a bill that rises per
-level; stage settled or growing; the Farmer unlock; display names in ``en_us``. ``--check`` also fails on drift.
+block a registered block with an item and none with a block entity but the Mess Hall's two machines;
+NeroColonies' default size limits; a full floor; a south entrance; a walkable way to every station and machine;
+block light of at least 1 on every roofed cell a mob could stand on (reachable or not); no floating block;
+upgrades never shrink; the fitted cells of a level (stations, planters, racks, counters, machines) standing on
+the same plot cell, in the same state, in every higher level (an upgrade never replaces a block entity); a bill
+that rises per level; each chain's own stages, category, roles and unlocks; display names in ``en_us``; for the
+Seed Nursery a Farm Station on every level and more planters per level; for the Mess Hall a generator touching
+the stove, more Prep Counters per level and a tending file that fits. ``--check`` also fails on drift.
 
 Coordinates: x runs west -> east, z runs north -> south, y up. The FRONT is the +Z (south) side, where the
 entrance is. Layer 0 is the floor. The plot of a chain is its top level's footprint; a lower level stands
@@ -43,6 +53,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "common", "src", "main", "resources")
 OUT_DIR = os.path.join(RES, "data", "neroagriculture", "nerocolonies", "blueprints")
 CROPS_FILE = os.path.join(RES, "data", "neroagriculture", "nerocolonies", "crops", "seed_nursery.json")
+TENDING_FILE = os.path.join(RES, "data", "neroagriculture", "nerocolonies", "tending", "mess_hall.json")
+MORALE_FILE = os.path.join(RES, "data", "neroagriculture", "nerocolonies", "morale", "mess_hall.json")
 LANG = os.path.join(RES, "assets", "neroagriculture", "lang", "en_us.json")
 BLOCKSTATES = os.path.join(RES, "assets", "neroagriculture", "blockstates")
 ITEMS = os.path.join(RES, "assets", "neroagriculture", "items")
@@ -91,18 +103,23 @@ RACK = na("crop_tower_frame")
 
 STATIONS = {FARM_STATION, HYDRO_STATION}
 PLANTERS = {TERRITE, COLONITE, ORBITE}
-FIXTURES = STATIONS | PLANTERS | {RACK}    # priced one for one, and never move between levels
-REACHABLE = STATIONS                       # a walker must be able to stand beside each
+COUNTER = na("prep_counter")
+STOVE = na("galley_stove")
+GENERATOR = na("field_generator")
+MACHINES = {STOVE, GENERATOR}              # the only NeroAgriculture block entities a building may place
+FIXTURES = STATIONS | PLANTERS | {RACK, COUNTER} | MACHINES    # priced one for one, and never move between levels
+REACHABLE = STATIONS | MACHINES            # a walker must be able to stand beside each
 
-# Blocks NeroAgriculture registers with a block entity: never in a colony building.
+# Blocks NeroAgriculture registers with a block entity: never in a colony building, but for MACHINES in the Mess Hall.
 OWN_BLOCK_ENTITIES = {"territe_grow_bed", "forgite_grow_bed", "orbite_grow_bed", "colonite_grow_bed",
                       "voidite_grow_bed", "resource_crop", "engineered_food_crop", "alien_crop",
                       "fragment_extractor", "field_generator", "fragment_infuser", "seed_synthesizer", "planter",
                       "harvester", "seed_research_bench", "greenhouse_controller", "fertiliser_processor",
                       "fertiliser_applicator", "genetics_station", "oxygen_plant", "biofuel_converter",
-                      "crop_tower_controller", "pollination_beacon", "terraforming_controller"}
+                      "crop_tower_controller", "pollination_beacon", "terraforming_controller",
+                      "galley_stove", "pantry", "serving_counter"}
 
-# --------------------------------------------------------------------------- the chain
+# --------------------------------------------------------------------------- the Seed Nursery
 
 H = 5                          # floor, three layers of room, roof
 PLOT = (13, 11)
@@ -127,14 +144,54 @@ FITTINGS = [
     (3, 1, 1, 1, RACK), (3, 1, 2, 1, RACK), (3, 11, 1, 1, RACK), (3, 11, 2, 1, RACK),
 ]
 
-NAMES = {1: "Seed Nursery I", 2: "Seed Nursery II", 3: "Seed Nursery III"}
-STAGE = {1: "settled", 2: "growing", 3: "growing"}
-JOBS = {1: 2, 2: 2, 3: 3}
-FARMER = nc("farmer")
+
+# --------------------------------------------------------------------------- the Mess Hall
+
+# Same plot, footprints and doorway as the Seed Nursery. The kitchen's back row stands on plot z 5 (level I) and
+# z 3 (from level II, with the machines); the tables run north to south on both sides of the way in.
+SOUTH = "[facing=south]"
+COOK = (5, 1, 3)               # the Galley Stove's plot cell
+POWER = (4, 1, 3)              # the Field Generator's: beside the stove, because it feeds what it touches
 
 
-def bid_of(level):
-    return "seed_nursery_%d" % level
+def table(level, px, z0, z1, facing):
+    return [(level, px, 1, pz, "%s[facing=%s]" % (COUNTER, facing)) for pz in rng(z0, z1)]
+
+
+HALL_FITTINGS = (
+    # level I: a serving line against the north wall and two tables
+    [(1, px, 1, ROW, COUNTER + SOUTH) for px in rng(5, 7)]
+    + table(1, 4, 7, 8, "east") + table(1, 8, 7, 8, "west")
+    # level II: the galley, one kitchen of a stove and four Prep Counters
+    + [(2,) + POWER + (GENERATOR,), (2,) + COOK + (STOVE + "[facing=south,lit=false]",)]
+    + [(2, px, 1, 3, COUNTER + SOUTH) for px in rng(6, 9)]
+    + table(2, 2, 6, 8, "east") + table(2, 10, 6, 8, "west")
+    # level III: a long table under the north wall
+    + [(3, px, 1, 1, COUNTER + SOUTH) for px in rng(3, 9)])
+
+
+class Chain:
+    """One building's upgrade chain: what its levels are called, what they do and how each is laid out."""
+
+    def __init__(self, prefix, title, category, stages, priority, unlocks, roles, jobs, room):
+        self.prefix = prefix
+        self.title = title
+        self.category = category
+        self.stages = stages
+        self.priority = priority
+        self.unlocks = unlocks
+        self.roles = roles
+        self.jobs = jobs
+        self.room = room
+
+    def bid(self, level):
+        return "%s_%d" % (self.prefix, level)
+
+    def name(self, level):
+        return "%s %s" % (self.title, "I" * level)
+
+    def bids(self):
+        return [self.bid(level) for level in LEVELS]
 
 
 class B:
@@ -163,6 +220,15 @@ class B:
                     self.set(x, y, z, s)
 
 
+def add_fittings(b, level, fittings):
+    x0, z0, x1, z1 = FOOTPRINTS[level]
+    for tier, px, y, pz, state in fittings:
+        if tier <= level:
+            if not (x0 < px < x1 and z0 < pz < z1):
+                raise SystemExit("level %d: fitting %s at plot %d,%d is not inside the room" % (level, state, px, pz))
+            b.set(px - x0, y, pz - z0, state)
+
+
 def nursery(level):
     """One level of the Seed Nursery, in its own coordinates: a frame floor, a frame kick plate with glass above,
     frame posts at the corners and beside the doorway, a glass roof inside a frame rim."""
@@ -186,18 +252,56 @@ def nursery(level):
     for x in door:
         for y in (1, 2):
             b.set(x, y, d - 1, AIR)
-    for tier, px, y, pz, state in FITTINGS:
-        if tier <= level:
-            if not (x0 < px < x1 and z0 < pz < z1):
-                raise SystemExit("level %d: fitting %s at plot %d,%d is not inside the room" % (level, state, px, pz))
-            b.set(px - x0, y, pz - z0, state)
+    add_fittings(b, level, FITTINGS)
     return b
+
+
+def mess_hall(level):
+    """One level of the Mess Hall, in its own coordinates: frame walls with a band of windows, a roof of frame with
+    a skylight down the middle."""
+    x0, z0, x1, z1 = FOOTPRINTS[level]
+    w, d = x1 - x0 + 1, z1 - z0 + 1
+    b = B(w, d)
+    b.fill(0, 0, 0, w - 1, 0, d - 1, FRAME)
+    b.fill(0, 1, 0, w - 1, 3, d - 1, AIR)
+    door = [px - x0 for px in rng(*DOOR)]
+    middle = w // 2
+    for x in range(w):
+        for z in range(d):
+            if x in (0, w - 1) or z in (0, d - 1):
+                corner = x in (0, w - 1) and z in (0, d - 1)
+                jamb = z == d - 1 and (x == door[0] - 1 or x == door[-1] + 1)
+                pillar = (abs(x - middle) if z in (0, d - 1) else d - 1 - z) % 3 == 0
+                b.set(x, 1, z, FRAME)
+                b.set(x, 2, z, FRAME if corner or jamb or pillar else GLASS)
+                b.set(x, 3, z, FRAME)
+                b.set(x, 4, z, FRAME)
+            else:
+                b.set(x, 4, z, GLASS if abs(x - middle) <= 1 else FRAME)
+    for x in door:
+        for y in (1, 2):
+            b.set(x, y, d - 1, AIR)
+    add_fittings(b, level, HALL_FITTINGS)
+    return b
+
+
+SEED_NURSERY = Chain("seed_nursery", "Seed Nursery", "farm", {1: "settled", 2: "growing", 3: "growing"}, 30,
+                     [nc("farmer")], None, {1: 2, 2: 2, 3: 3}, nursery)
+MESS_HALL = Chain("mess_hall", "Mess Hall", "civic", {1: "settled", 2: "growing", 3: "thriving"}, 40,
+                  [nc("cook")], ["eat", "social"], {1: 2, 2: 2, 3: 3}, mess_hall)
+CHAINS = (SEED_NURSERY, MESS_HALL)
+
+MORALE = {1: 2, 2: 3, 3: 4}    # whole morale points per level; only the best finished building counts
+
+
+def chain_of(bid):
+    return next(chain for chain in CHAINS if bid in chain.bids())
 
 
 # --------------------------------------------------------------------------- materials
 
-def materials_for(level, states, lower_states):
-    """The bill. Fittings (stations, planters, racks) are priced for what this level adds over the level below,
+def materials_for(states, lower_states):
+    """The bill. Fittings (everything in FIXTURES) are priced for what this level adds over the level below,
     one for one: the standing ones are kept, never re-laid. Lights one for one; bulk building blocks (frame and
     glass) at 45 % (rounded up), as NeroColonies prices its own. Largest first."""
     counts = {}
@@ -238,7 +342,7 @@ def cells(b):
     return grid
 
 
-def to_doc(level, b, lower_states):
+def to_doc(chain, level, b, lower_states):
     W, D = b.w, b.d
     grid = cells(b)
     states = sorted(set(grid.values()), key=lambda s: (s != AIR, s))
@@ -252,15 +356,17 @@ def to_doc(level, b, lower_states):
         for z in range(D):
             rows.append("".join(palette[grid[(x, y, z)]] if (x, y, z) in grid else "." for x in range(W)))
         layers.append(rows)
-    doc = {"name": "blueprint.neroagriculture.%s" % bid_of(level), "category": "farm", "stage": STAGE[level],
-           "priority": 30 + level, "max": 1, "level": level}
+    doc = {"name": "blueprint.neroagriculture.%s" % chain.bid(level), "category": chain.category,
+           "stage": chain.stages[level], "priority": chain.priority + level, "max": 1, "level": level}
     if level < 3:
-        doc["upgrade_to"] = "neroagriculture:%s" % bid_of(level + 1)
-    doc["unlocks"] = [FARMER]
-    doc["capacity"] = {"housing": 0, "storage": 0, "jobs": JOBS[level]}
+        doc["upgrade_to"] = "neroagriculture:%s" % chain.bid(level + 1)
+    doc["unlocks"] = list(chain.unlocks)
+    if chain.roles:
+        doc["roles"] = list(chain.roles)
+    doc["capacity"] = {"housing": 0, "storage": 0, "jobs": chain.jobs[level]}
     doc["palette"] = {ch: s for s, ch in sorted(palette.items(), key=lambda kv: kv[1])}
     doc["layers"] = layers
-    doc["materials"] = materials_for(level, grid.values(), lower_states)
+    doc["materials"] = materials_for(grid.values(), lower_states)
     doc["rotate"] = True
     return doc
 
@@ -303,7 +409,6 @@ MOD_AIR = {"minecraft:air", "minecraft:cave_air", "minecraft:void_air"}
 CORE_BLOCKS = {"void_crystal_block"}
 COLONY_BLOCKS = {"farm_station", "hydroponics_station"}
 LIGHTS = {core("void_crystal_block"): 6}
-STAGES = ("settled", "growing")
 
 
 def grid_of(doc):
@@ -392,11 +497,11 @@ def dark_cells(doc, g):
     return out
 
 
-def light_up(level, b, lower_states):
+def light_up(chain, level, b, lower_states):
     """Sets lights into the floor until no roofed standing cell is dark, each time under the open cell nearest the
     darkest one."""
     for _ in range(200):
-        doc = to_doc(level, b, lower_states)
+        doc = to_doc(chain, level, b, lower_states)
         g = grid_of(doc)
         dark = dark_cells(doc, g)
         if not dark:
@@ -410,19 +515,20 @@ def light_up(level, b, lower_states):
             break
         _, fx, fz = min(spots)
         b.set(fx, 0, fz, LIGHT)
-    raise SystemExit("%s: could not light every roofed cell" % bid_of(level))
+    raise SystemExit("%s: could not light every roofed cell" % chain.bid(level))
 
 
 def check(bid, doc, lang, all_docs):
     problems = []
     pal = doc["palette"]
     W, D, Hh = dims(doc)
-    if doc.get("stage") not in STAGES:
-        problems.append("stage %r (settled or growing; never founding)" % doc.get("stage"))
-    if doc.get("category") != "farm":
-        problems.append("category %r (farm)" % doc.get("category"))
-    if doc.get("unlocks") != [FARMER]:
-        problems.append("unlocks %r (the Farmer)" % doc.get("unlocks"))
+    chain = chain_of(bid)
+    for key, want in (("stage", chain.stages[doc["level"]]), ("category", chain.category),
+                      ("unlocks", chain.unlocks), ("roles", chain.roles)):
+        if doc.get(key) != want:
+            problems.append("%s %r, not %r" % (key, doc.get(key), want))
+    if doc.get("stage") == "founding":
+        problems.append("a mod building is never a Starter Works")
     if not doc.get("materials"):
         problems.append("no materials")
     if W > MAX_W or D > MAX_W or Hh > MAX_H:
@@ -439,7 +545,7 @@ def check(bid, doc, lang, all_docs):
         elif nsp == OWN and not (os.path.exists(os.path.join(BLOCKSTATES, name + ".json"))
                                  and os.path.exists(os.path.join(ITEMS, name + ".json"))):
             problems.append("unknown NeroAgriculture block or block without an item: %s" % b)
-        elif nsp == OWN and name in OWN_BLOCK_ENTITIES:
+        elif nsp == OWN and name in OWN_BLOCK_ENTITIES and not (chain is MESS_HALL and b in MACHINES):
             problems.append("NeroAgriculture block with a block entity: %s" % b)
         elif nsp == "nerolandcore" and name not in CORE_BLOCKS:
             problems.append("unchecked Neroland Core block %s" % b)
@@ -505,42 +611,74 @@ def count(doc, blocks):
     return sum(1 for s in grid_of(doc).values() if block_id(s) in blocks)
 
 
-def check_chain(docs):
-    """A lower level's fitted cells stand, in the same state, in every higher level; each level has a Farm Station
-    and more planters than the level below; the bill rises."""
+def check_chain(chain, docs):
+    """A lower level's fitted cells stand, in the same state, in every higher level; the bill rises."""
     problems = []
-    top = docs[bid_of(3)]
-    pw, pd, _ = dims(top)
+    pw, pd, _ = dims(docs[chain.bid(3)])
     if (pw, pd) != PLOT:
-        problems.append("the plot is %dx%d, not %dx%d" % (pw, pd, PLOT[0], PLOT[1]))
+        problems.append("%s: the plot is %dx%d, not %dx%d" % (chain.prefix, pw, pd, PLOT[0], PLOT[1]))
     for lower in LEVELS:
         for upper in LEVELS:
             if upper <= lower:
                 continue
-            a = fitted_cells(docs[bid_of(lower)], pw, pd)
-            b = fitted_cells(docs[bid_of(upper)], pw, pd)
+            a = fitted_cells(docs[chain.bid(lower)], pw, pd)
+            b = fitted_cells(docs[chain.bid(upper)], pw, pd)
             if not a <= b:
-                problems.append("%s: fittings move in %s: %s" % (bid_of(lower), bid_of(upper), sorted(a - b)))
+                problems.append("%s: fittings move in %s: %s" % (chain.bid(lower), chain.bid(upper), sorted(a - b)))
     for level in LEVELS[1:]:
-        doc, below = docs[bid_of(level)], docs[bid_of(level - 1)]
-        if count(doc, PLANTERS) <= count(below, PLANTERS):
-            problems.append("%s: no more planters than the level below" % bid_of(level))
+        doc, below = docs[chain.bid(level)], docs[chain.bid(level - 1)]
         if sum(m["count"] for m in doc["materials"]) <= sum(m["count"] for m in below["materials"]):
-            problems.append("%s: the bill does not rise" % bid_of(level))
+            problems.append("%s: the bill does not rise" % chain.bid(level))
+    return problems
+
+
+def check_nursery(docs):
+    """Each level has a Farm Station and more planters than the level below."""
+    problems = []
     for level in LEVELS:
-        if count(docs[bid_of(level)], {FARM_STATION}) != 1:
-            problems.append("%s: not exactly one Farm Station" % bid_of(level))
+        bid = SEED_NURSERY.bid(level)
+        if count(docs[bid], {FARM_STATION}) != 1:
+            problems.append("%s: not exactly one Farm Station" % bid)
+        if level > 1 and count(docs[bid], PLANTERS) <= count(docs[SEED_NURSERY.bid(level - 1)], PLANTERS):
+            problems.append("%s: no more planters than the level below" % bid)
+    return problems
+
+
+def check_mess_hall(docs):
+    """One Galley Stove from level II with a Field Generator touching it, more Prep Counters per level, and a
+    tending file that names exactly the levels with a stove and only machines each of them places."""
+    problems = []
+    with_stove = []
+    for level in LEVELS:
+        bid = MESS_HALL.bid(level)
+        g = grid_of(docs[bid])
+        stoves = [p for p, state in g.items() if block_id(state) == STOVE]
+        generators = [p for p, state in g.items() if block_id(state) == GENERATOR]
+        wanted = 1 if level >= 2 else 0
+        if len(stoves) != wanted or len(generators) != wanted:
+            problems.append("%s: %d stoves and %d generators, not %d" % (bid, len(stoves), len(generators), wanted))
+        elif wanted:
+            with_stove.append("%s:%s" % (OWN, bid))
+            if sum(abs(a - b) for a, b in zip(stoves[0], generators[0])) != 1:
+                problems.append("%s: the generator does not touch the stove" % bid)
+        if level > 1 and count(docs[bid], {COUNTER}) <= count(docs[MESS_HALL.bid(level - 1)], {COUNTER}):
+            problems.append("%s: no more Prep Counters than the level below" % bid)
+    tending = tending_doc()
+    if tending["buildings"] != with_stove:
+        problems.append("tending buildings %r, not %r" % (tending["buildings"], with_stove))
+    if {machine["block"] for machine in tending["machines"]} != MACHINES:
+        problems.append("the tending file does not cover exactly the hall's machines")
     return problems
 
 
 def check_crops(docs):
-    """The crops file names exactly this chain and only NeroAgriculture's plain Prospora."""
+    """The crops file names exactly the Seed Nursery chain and only NeroAgriculture's plain Prospora."""
     problems = []
     if not os.path.exists(CROPS_FILE):
         return ["the crops file %s is missing" % os.path.relpath(CROPS_FILE, ROOT)]
     with open(CROPS_FILE, encoding="utf-8") as f:
         crops = json.load(f)
-    want = ["%s:%s" % (OWN, bid) for bid in sorted(docs)]
+    want = ["%s:%s" % (OWN, bid) for bid in SEED_NURSERY.bids()]
     if crops.get("buildings") != want:
         problems.append("crops file buildings %r, not %r" % (crops.get("buildings"), want))
     for crop in crops.get("crops", []):
@@ -572,19 +710,69 @@ def summary(docs):
         W, D, Hh = dims(d)
         parts = []
         for label, blocks in (("stations", STATIONS), ("planters", PLANTERS), ("racks", {RACK}),
-                              ("lights", {LIGHT})):
-            parts.append("%d %s" % (count(d, blocks), label))
+                              ("counters", {COUNTER}), ("machines", MACHINES), ("lights", {LIGHT})):
+            if count(d, blocks):
+                parts.append("%d %s" % (count(d, blocks), label))
         print("%-15s %-8s %-8s %-7s %5d %s" % (bid, d["category"], d["stage"], "%dx%dx%d" % (W, D, Hh),
                                                sum(x["count"] for x in d["materials"]), ", ".join(parts)))
 
 
+# --------------------------------------------------------------------------- the Mess Hall's other files
+
+def stock(item, keep, reserve, **more):
+    return dict({"item": "minecraft:" + item, "keep": keep, "reserve": reserve}, **more)
+
+
+def tending_doc():
+    """What an Engineer brings and takes. Levels without a stove are left out: a tended machine must stand in every
+    building the file names. Field Stew takes two potatoes, a carrot and a beetroot."""
+    return {
+        "buildings": ["%s:%s" % (OWN, MESS_HALL.bid(level)) for level in LEVELS if level >= 2],
+        "machines": [
+            {"block": STOVE,
+             "inputs": [stock("potato", 16, 32), stock("carrot", 8, 32), stock("beetroot", 8, 16)],
+             "outputs": [{"item": na("field_stew")}], "budget": 32},
+            {"block": GENERATOR, "fuel": [stock("coal", 8, 16)], "budget": 8},
+        ],
+    }
+
+
+def tending_text():
+    doc = tending_doc()
+    lines = ["{", '  "buildings": %s,' % json.dumps(doc["buildings"]), '  "machines": [']
+    for i, machine in enumerate(doc["machines"]):
+        lines.append("    {")
+        keys = list(machine)
+        for j, key in enumerate(keys):
+            comma = "," if j < len(keys) - 1 else ""
+            value = machine[key]
+            if isinstance(value, list):
+                lines.append("      %s: [" % json.dumps(key))
+                lines.extend("        %s%s" % (json.dumps(v), "," if n < len(value) - 1 else "")
+                             for n, v in enumerate(value))
+                lines.append("      ]" + comma)
+            else:
+                lines.append("      %s: %s%s" % (json.dumps(key), json.dumps(value), comma))
+        lines.append("    }" + ("," if i < len(doc["machines"]) - 1 else ""))
+    return "\n".join(lines + ["  ]", "}"]) + "\n"
+
+
+def morale_text():
+    lines = ["{", '  "buildings": [']
+    for level in LEVELS:
+        entry = {"building": "%s:%s" % (OWN, MESS_HALL.bid(level)), "bonus": MORALE[level]}
+        lines.append("    %s%s" % (json.dumps(entry), "," if level < LEVELS[-1] else ""))
+    return "\n".join(lines + ["  ]", "}"]) + "\n"
+
+
 def build():
     docs = {}
-    lower_states = []
-    for level in LEVELS:
-        doc = light_up(level, nursery(level), lower_states)
-        docs[bid_of(level)] = doc
-        lower_states = list(grid_of(doc).values())
+    for chain in CHAINS:
+        lower_states = []
+        for level in LEVELS:
+            doc = light_up(chain, level, chain.room(level), lower_states)
+            docs[chain.bid(level)] = doc
+            lower_states = list(grid_of(doc).values())
     return docs
 
 
@@ -592,6 +780,8 @@ def main(argv):
     check_only = "--check" in argv
     docs = build()
     texts = {os.path.join(OUT_DIR, bid + ".json"): dumps(doc) for bid, doc in docs.items()}
+    texts[TENDING_FILE] = tending_text()
+    texts[MORALE_FILE] = morale_text()
     drift = 0
     if check_only:
         for path, text in sorted(texts.items()):
@@ -609,15 +799,17 @@ def main(argv):
             if f.endswith(".json") and os.path.join(OUT_DIR, f) not in texts:
                 os.remove(os.path.join(OUT_DIR, f))
         for path, text in texts.items():
+            os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(text)
-        print("wrote %d blueprints" % len(docs))
+        print("wrote %d blueprints, a tending file and a morale file" % len(docs))
     for path in texts:
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 json.load(f)
     lang = load_lang()
-    names = {"blueprint.neroagriculture.%s" % bid_of(level): NAMES[level] for level in LEVELS}
+    names = {"blueprint.neroagriculture.%s" % chain.bid(level): chain.name(level) for chain in CHAINS
+             for level in LEVELS}
     missing = 0
     for k, v in sorted(names.items()):
         if lang.get(k) != v:
@@ -629,7 +821,8 @@ def main(argv):
         for p in check(bid, docs[bid], lang, docs):
             print("ERROR %s: %s" % (bid, p))
             failed += 1
-    for p in check_chain(docs) + check_crops(docs):
+    chain_problems = [p for chain in CHAINS for p in check_chain(chain, docs)]
+    for p in chain_problems + check_nursery(docs) + check_crops(docs) + check_mess_hall(docs):
         print("ERROR %s" % p)
         failed += 1
     print("%d blueprints, %d problems" % (len(docs), failed))

@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:lungmoss_broth",
+  "serves": 3,
+  "time": 240,
+  "ingredients": [
+    {"species": "neroagriculture:food/greenxertz_lungmoss", "count": 2},
+    {"item": "minecraft:kelp"},
+    {"item": "minecraft:brown_mushroom"}
+  ]
+}
