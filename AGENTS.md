@@ -89,7 +89,7 @@
   Validate JSON after edits.
 - **Block textures go through `tools/neroland_style.py`** (generators write them with `save_block`; `--check` fails on an
   unfinished one). It keeps every pixel's colour and only changes shading. Crop stages are skipped by name, greenhouse glass and
-  doors because they are see-through. Never run a hue change over a block.
+  doors because they are see-through. The one colour it changes is a machine light: a cyan light takes the mod's colour (green here), by the rules and name lists in the file. Never run any other hue change over a block.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports.
