@@ -67,7 +67,7 @@ import za.co.neroland.neroagriculture.platform.Services;
  * entity, so a player erased through Core's {@code PlayerDataErasure} hook immediately owns nothing and
  * every section answers empty for them. See {@code PRIVACY.md} and {@code wiki/Link-Module.md}.
  *
- * <p><b>Schema version 1.</b> Bump {@link #SCHEMA_VERSION} whenever the shape of a snapshot section
+ * <p><b>Schema version 2</b> (2 added {@code restaurants})<b>.</b> Bump {@link #SCHEMA_VERSION} whenever the shape of a snapshot section
  * changes, so a companion client can tell what it is parsing.
  */
 public final class AgricultureLinkModule {
@@ -76,7 +76,7 @@ public final class AgricultureLinkModule {
     public static final String MODULE_ID = NeroAgricultureCommon.MOD_ID;
 
     /** The snapshot schema revision. Bump on any change to a section's shape. */
-    public static final int SCHEMA_VERSION = 1;
+    public static final int SCHEMA_VERSION = 2;
 
     /** Section: the player's own grow beds — tier, resources, and the growth of the crop above each. */
     public static final String SECTION_CROPS = "crops";
@@ -89,6 +89,9 @@ public final class AgricultureLinkModule {
 
     /** Section: the player's progress up the Cosmic-ascent fragment ladder. */
     public static final String SECTION_FRAGMENTS = "fragments";
+
+    /** Section: the player's own Serving Counters: dishes, price, sales and the till. Never a customer. */
+    public static final String SECTION_RESTAURANTS = "restaurants";
 
     /** Action: acknowledge one of your own NeroAgriculture alerts in Core's alert store. */
     public static final String ACTION_ACKNOWLEDGE_ALERT = "acknowledge_alert";
@@ -121,7 +124,8 @@ public final class AgricultureLinkModule {
                 return;
             }
             LinkModuleInfo info = new LinkModuleInfo(MODULE_ID, modVersion(), SCHEMA_VERSION,
-                    List.of(SECTION_CROPS, SECTION_MACHINES, SECTION_GREENHOUSE, SECTION_FRAGMENTS),
+                    List.of(SECTION_CROPS, SECTION_MACHINES, SECTION_GREENHOUSE, SECTION_FRAGMENTS,
+                            SECTION_RESTAURANTS),
                     List.of(ACTION_ACKNOWLEDGE_ALERT));
             // One provider and one handler cover the whole module; Core keys both on the module id.
             NeroLinkRegistry.registerSnapshotProvider(new AgricultureLinkSnapshots(), info);

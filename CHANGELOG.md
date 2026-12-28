@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-28
+
+### Added
+
+- **Your restaurant in the companion app.** With NeroLink, the app can show your Serving Counters: the dishes left, the price,
+  what you sold, today's guests and the emeralds in the till. It never says who bought a meal.
+
+### Changed
+
+- Requires Neroland Core 1.39.2.
+
 ## [0.19.0] - 2026-12-27
 
 ### Added

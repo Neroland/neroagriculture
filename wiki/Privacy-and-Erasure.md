@@ -47,9 +47,10 @@ own farm. This is a data-processing surface, so it is worth stating exactly what
   milestone store. It adds no table, no log and no per-player record of its own.
 - **Own machines only.** Every section is scoped to the requesting player's UUID before anything leaves
   the mod — the machines that UUID owns, and nothing else. It does not widen for operators, and it never
-  falls back to "the nearest player". Crop towers and Serving Counters are not included in the link schema.
+  falls back to "the nearest player". Crop towers are not included in the link schema.
 - **What leaves the mod:** your grow beds and machines with their positions and state, the greenhouses
-  enclosing your beds, and your per-tier fragment-ladder progress. A shared greenhouse reports how many
+  enclosing your beds, your Serving Counters with their dishes, price, sales count and till (never a buyer), and your
+  per-tier fragment-ladder progress. A shared greenhouse reports how many
   crops are inside, never whose.
 - **What a client may change:** one thing — marking your own alert read. No link action can plant,
   harvest, fertilise or alter crops, yours or anyone's.

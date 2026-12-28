@@ -128,7 +128,8 @@ The module **stores no new data**. It is a read view over live block-entity stat
 milestone store, and every section is scoped to the requesting player's own UUID before anything
 leaves the mod — the machines that UUID owns, and nothing else. It reports your grow beds and
 machines with their positions and state, the greenhouses enclosing your beds (crop counts only, never
-whose crops), and your per-tier fragment-ladder progress. It exposes exactly one write action:
+whose crops), your Serving Counters (dishes, price, how many were sold and the till, never a buyer),
+and your per-tier fragment-ladder progress. It exposes exactly one write action:
 marking your own alert read. No link action can plant, harvest, fertilise or alter crops.
 
 Because every read starts from the owner UUID recorded on a block entity, an erased player owns

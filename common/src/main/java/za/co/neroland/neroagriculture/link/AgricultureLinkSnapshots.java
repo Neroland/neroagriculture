@@ -1,5 +1,6 @@
 package za.co.neroland.neroagriculture.link;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -11,14 +12,18 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.economy.CurrencyApi;
 import za.co.neroland.nerolandcore.link.LinkSnapshotProvider;
 import za.co.neroland.nerolandcore.progression.MaterialMilestoneDefinitions;
 import za.co.neroland.nerolandcore.progression.MaterialMilestones;
@@ -38,6 +43,7 @@ import za.co.neroland.neroagriculture.crop.SpeciesCropBlock;
 import za.co.neroland.neroagriculture.crop.SpeciesCropBlockEntity;
 import za.co.neroland.neroagriculture.greenhouse.GreenhouseControllerBlockEntity;
 import za.co.neroland.neroagriculture.greenhouse.GreenhouseIndex;
+import za.co.neroland.neroagriculture.kitchen.ServingCounterBlockEntity;
 import za.co.neroland.neroagriculture.machine.FoundationMachineBlockEntity;
 import za.co.neroland.neroagriculture.progression.AgricultureGates;
 import za.co.neroland.neroagriculture.terraforming.TerraformingControllerBlockEntity;
@@ -55,15 +61,17 @@ import za.co.neroland.neroagriculture.terraforming.TerraformingControllerBlockEn
  *   <li>{@code greenhouse} — the greenhouses that enclose the player's own grow beds: seal state,
  *       volume, crop count, oxygen and where the leak is;</li>
  *   <li>{@code fragments} — progress up the Cosmic-ascent ladder: per tier, how many catalog materials
- *       the player has discovered out of how many exist, and whether that tier's gate is open.</li>
+ *       the player has discovered out of how many exist, and whether that tier's gate is open;</li>
+ *   <li>{@code restaurants} — the player's own Serving Counters: dishes, price, what was sold and the till.
+ *       The counter does not know who bought anything, so neither does this.</li>
  * </ul>
  *
  * <p>Any other section name yields an empty object, as Core's contract prescribes.
  *
  * <h2>Privacy (POPIA/GDPR)</h2>
  *
- * <p>{@link AgricultureLinkAccess#ownedMachines} is the whole visibility rule for the first three
- * sections and it runs first in each: a request sees the machines its own UUID owns and nothing else.
+ * <p>{@link AgricultureLinkAccess#ownedMachines} is the whole visibility rule for every section but
+ * {@code fragments} and it runs first in each: a request sees the machines its own UUID owns and nothing else.
  * The {@code fragments} section is keyed by the same UUID through Core's own per-player milestone store.
  *
  * <p><b>The greenhouse section is scoped indirectly, on purpose.</b> A greenhouse controller carries no
@@ -87,7 +95,8 @@ public final class AgricultureLinkSnapshots implements LinkSnapshotProvider {
             AgricultureLinkModule.SECTION_CROPS,
             AgricultureLinkModule.SECTION_MACHINES,
             AgricultureLinkModule.SECTION_GREENHOUSE,
-            AgricultureLinkModule.SECTION_FRAGMENTS);
+            AgricultureLinkModule.SECTION_FRAGMENTS,
+            AgricultureLinkModule.SECTION_RESTAURANTS);
 
     @Override
     public String moduleId() {
@@ -119,6 +128,7 @@ public final class AgricultureLinkSnapshots implements LinkSnapshotProvider {
                 case AgricultureLinkModule.SECTION_MACHINES -> machines(playerId);
                 case AgricultureLinkModule.SECTION_GREENHOUSE -> greenhouses(playerId);
                 case AgricultureLinkModule.SECTION_FRAGMENTS -> fragments(server, playerId);
+                case AgricultureLinkModule.SECTION_RESTAURANTS -> restaurants(playerId);
                 default -> new JsonObject();
             };
         } catch (RuntimeException e) {
@@ -247,13 +257,43 @@ public final class AgricultureLinkSnapshots implements LinkSnapshotProvider {
         return out;
     }
 
+    // --- restaurants -----------------------------------------------------------
+
+    private JsonObject restaurants(UUID playerId) {
+        JsonObject out = AgricultureLinkAccess.envelope();
+        JsonArray counters = new JsonArray();
+        for (ServingCounterBlockEntity counter
+                : AgricultureLinkAccess.ownedMachines(playerId, ServingCounterBlockEntity.class)) {
+            List<RestaurantFormat.Dish> dishes = new ArrayList<>();
+            int emeralds = 0;
+            for (int slot = 0; slot < ServingCounterBlockEntity.SIZE; slot++) {
+                ItemStack stack = counter.getItem(slot);
+                if (slot >= ServingCounterBlockEntity.DISHES) {
+                    emeralds += stack.is(Items.EMERALD) ? stack.getCount() : 0;
+                } else if (!stack.isEmpty()) {
+                    // The item's own name, never one somebody gave the stack on an anvil.
+                    Identifier item = BuiltInRegistries.ITEM.getKey(stack.getItem());
+                    dishes.add(new RestaurantFormat.Dish(item.toString(),
+                            AgricultureLinkAccess.readablePath(item.getPath()), stack.getCount()));
+                }
+            }
+            counters.add(RestaurantFormat.fill(machineRow(counter), new RestaurantFormat.Counter(counter.price(),
+                    CurrencyApi.hasRealProvider(), counter.sold(), AgricultureConfig.RESTAURANT_VILLAGER_GUESTS.get(),
+                    counter.guestsToday(), AgricultureConfig.RESTAURANT_GUESTS_PER_DAY.get(), counter.differentDishes(),
+                    emeralds, dishes)));
+        }
+        out.add("counters", counters);
+        out.addProperty("counter_count", counters.size());
+        return out;
+    }
+
     /** Identity, place and display name — the fields every machine row starts with. */
     private JsonObject machineRow(net.minecraft.world.level.block.entity.BlockEntity machine) {
         JsonObject row = new JsonObject();
         row.addProperty("id", AgricultureLinkAccess.machineKey(machine));
         row.addProperty("dimension", AgricultureLinkAccess.dimensionOf(machine));
         row.add("position", AgricultureLinkAccess.position(machine.getBlockPos()));
-        Identifier block = net.minecraft.core.registries.BuiltInRegistries.BLOCK
+        Identifier block = BuiltInRegistries.BLOCK
                 .getKey(machine.getBlockState().getBlock());
         row.addProperty("block", block == null ? "" : block.toString());
         row.addProperty("name", block == null ? "" : AgricultureLinkAccess.readablePath(block.getPath()));
