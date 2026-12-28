@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["SSS","ITI","IBI"],"key":{"S":"minecraft:smooth_stone","I":"minecraft:iron_ingot","T":"neroagriculture:territe_fragment","B":"minecraft:barrel"},"result":{"id":"neroagriculture:serving_counter","count":1}}

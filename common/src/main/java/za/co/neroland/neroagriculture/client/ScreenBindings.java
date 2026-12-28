@@ -39,5 +39,9 @@ public final class ScreenBindings {
         registrar.register(ModMenuTypes.CONVERTER.get(), ProcessorScreen::new);
         registrar.register(ModMenuTypes.PROCESSOR.get(), ProcessorScreen::new);
         registrar.register(ModMenuTypes.GROW_BED.get(), GrowBedScreen::new);
+        registrar.register(ModMenuTypes.GALLEY_STOVE.get(), GalleyStoveScreen::new);
+        registrar.register(ModMenuTypes.PANTRY.get(), PantryScreen::new);
+        registrar.register(ModMenuTypes.SERVING_COUNTER.get(), ServingCounterScreen::new);
+        za.co.neroland.neroagriculture.kitchen.CookbookItem.setOpener(CookbookScreen::open);
     }
 }

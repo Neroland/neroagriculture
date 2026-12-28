@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "neroagriculture:packed_field_stew",
+    "neroagriculture:packed_harvest_pie",
+    "neroagriculture:packed_mushroom_risotto",
+    "neroagriculture:packed_sunfruit_salad",
+    "neroagriculture:packed_emberroot_curry",
+    "neroagriculture:packed_magmagourd_soup",
+    "neroagriculture:packed_frostberry_sorbet",
+    "neroagriculture:packed_glowcap_noodles",
+    "neroagriculture:packed_driftmelon_float",
+    "neroagriculture:packed_lungmoss_broth",
+    "neroagriculture:packed_oxyvine_wrap",
+    "neroagriculture:packed_algae_crackers",
+    "neroagriculture:packed_sporepod_skewers",
+    "neroagriculture:packed_gloomvine_gumbo",
+    "neroagriculture:packed_void_chorus_tart"
+  ]
+}

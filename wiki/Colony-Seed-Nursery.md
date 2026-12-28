@@ -1,4 +1,9 @@
-# Colony Seed Nursery
+# Colony Buildings: Seed Nursery and Mess Hall
+
+NeroAgriculture brings two buildings to **NeroColonies** 1.0.0 or later: the Seed Nursery, where a colony grows Prospora,
+and the [Mess Hall](#mess-hall), where it eats together.
+
+## Seed Nursery
 
 With **NeroColonies** installed, a colony can build a **Seed Nursery**: a small greenhouse where the colony's
 Farmers work. Once a colony has one, its Farmers also grow
@@ -10,7 +15,7 @@ The building is data only. NeroAgriculture does not need NeroColonies, and witho
 recipe or item of NeroAgriculture is locked behind the building, and Prospora grows on your own farmland exactly
 as before.
 
-## How the colony builds it
+### How the colony builds it
 
 The Seed Nursery is a mod building, so the colony builds it only from supplied materials and only once its whole
 bill is in colony storage at the same time. It never holds up the colony's own buildings. Like any other building
@@ -27,7 +32,7 @@ Greenhouse Frame and Greenhouse Glass on a Greenhouse Frame floor, with Void Cry
 no mob spawns inside. The Farm Station and the Hydroponics Station are NeroColonies blocks; everything else is a
 plain block with no block entity.
 
-### What each level costs
+#### What each level costs
 
 | Level | Bill |
 | --- | --- |
@@ -37,7 +42,7 @@ plain block with no block entity.
 
 An upgrade pays only for the stations, planters and racks it adds; the ones already standing are kept.
 
-## Prospora in the colony's fields
+### Prospora in the colony's fields
 
 The Seed Nursery ships a NeroColonies crops file that teaches a colony's Farmers one crop:
 
@@ -58,15 +63,48 @@ The Seed Nursery ships a NeroColonies crops file that teaches a colony's Farmers
 Only Prospora is taught. The resource crops grown on grow beds, and the food and alien crops, keep their material
 or species in a block entity, so a colony never plants or harvests them.
 
-## Things to know
+### Things to know
 
 - **Seeds are the colony's.** The Farmers plant Prospora only from colony storage; they never take seeds from you.
 - **No tending file.** Nothing in the Seed Nursery needs feeding, and nothing in it is a power source.
 - **Nothing about players is stored.** The building is ordinary blocks, and which crops a colony grows is worked
   out from its buildings each time.
 
+## Mess Hall
+
+The **Mess Hall** is the colony's dining room: long tables, a kitchen along the north wall and a skylight down the
+middle. Nerans eat and meet there, it opens the **Cook** trade, and a finished hall lifts the morale of the whole
+colony. It is built like the Seed Nursery: only from supplied materials, once the whole bill is in colony storage, and
+upgraded in place.
+
+| Level | Stage | Footprint | What it holds | Cooks | Morale |
+| --- | --- | --- | --- | --- | --- |
+| Mess Hall I | Settled | 9 x 7 | A serving line and two tables of Prep Counters | 2 | +2 |
+| Mess Hall II | Growing | 11 x 9 | Adds a Galley Stove with a Field Generator beside it, and two more tables | 2 | +3 |
+| Mess Hall III | Thriving | 13 x 11 | Adds a long table under the north wall | 3 | +4 |
+
+Morale does not add up: only the best finished morale building of the colony counts.
+
+### What each Mess Hall costs
+
+| Level | Bill |
+| --- | --- |
+| I | 78 Greenhouse Frames, 13 Greenhouse Glass, 4 Void Crystal Blocks and 7 Prep Counters |
+| II | 114 Greenhouse Frames, 18 Greenhouse Glass, 8 Void Crystal Blocks, 10 Prep Counters, a Field Generator and a Galley Stove |
+| III | 159 Greenhouse Frames, 23 Greenhouse Glass, 9 Void Crystal Blocks and 7 Prep Counters |
+
+An upgrade pays only for the counters and machines it adds; the ones already standing are kept.
+
+### Field Stew for the colony
+
+From level II an **Engineer** runs the galley. They bring the stove potatoes, carrots and beetroots and the generator
+coal, all from colony storage, and carry the finished [Field Stew](Kitchens-and-Cooking.md#all-meals) back to it.
+
+- The Engineer leaves some stock alone: 32 potatoes, 32 carrots, 16 beetroots and 16 coal stay in storage for others.
+- The Field Generator feeds the stove beside it and nothing else. The stove also takes shared colony power, which lets
+  it cook without a break.
+
 ## In the gallery
 
-The Seed Nursery adds no block or item, so NeroAgriculture's own `/neroagriculture gallery` is unchanged.
-NeroColonies' gallery shows the Seed Nursery in its mod-building district, with a `Colony crops` line on its
-label.
+The two buildings add no block or item, so they are not in NeroAgriculture's own `/neroagriculture gallery`.
+NeroColonies' gallery shows them in its mod-building district.

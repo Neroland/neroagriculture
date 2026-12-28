@@ -77,6 +77,8 @@ public final class AgricultureConfig {
             true, "Grant material_discovered for planet-bound materials from Nerospace planet visits — "
             + "live dimension entry plus, with Nerospace 1.0.3+, historical visit backfill on join; "
             + "off leaves planet-bound research locked to visits that are never recorded");
+    public static final ConfigValue<Boolean> NEROSPACE_SUITS = SCHEMA.bool("compat.nerospace_suits", true, true,
+            "Dishes that ease breathing also refill a sealed Nerospace suit a little");
     public static final ConfigValue<Boolean> NEROSPACE_ENVIRONMENT = SCHEMA.bool("compat.nerospace_environment",
             true, true, "Let Nerospace answer the open-air growing environment on its own planets, and "
             + "publish greenhouse oxygen back into its atmosphere model; off (or with Nerospace absent) "
@@ -112,6 +114,11 @@ public final class AgricultureConfig {
     public static final ConfigValue<Integer> POLLINATION_MUTATION_PERCENT = integer("genetics.mutation_chance_percent", 20, 0, 100);
     public static final ConfigValue<Integer> POLLINATION_COOLDOWN_TICKS = integer("genetics.pollination_cooldown_ticks", 200, 20, 72_000);
     public static final ConfigValue<Integer> POLLINATION_BEACON_RANGE = integer("genetics.beacon_range", 4, 1, 16);
+    public static final ConfigValue<Integer> KITCHEN_ENERGY_PER_TICK = integer("kitchen.energy_per_tick", 12, 0, 100_000);
+    public static final ConfigValue<Integer> RESTAURANT_MAX_PRICE = integer("restaurant.max_price", 10_000, 0, 30_000);
+    public static final ConfigValue<Boolean> RESTAURANT_VILLAGER_GUESTS = SCHEMA.bool("restaurant.villager_guests", true,
+            true, "Villagers near a stocked Serving Counter buy one meal a day each");
+    public static final ConfigValue<Integer> RESTAURANT_GUESTS_PER_DAY = integer("restaurant.guests_per_day", 24, 0, 1_000);
     public static final ConfigValue<String> DIMENSION_ALLOWLIST = text("dimensions.allowlist", "");
     public static final ConfigValue<String> DIMENSION_DENYLIST = text("dimensions.denylist", "");
 

@@ -65,19 +65,27 @@ keyed by **UUID only** (never a username or display name):
   placing player's UUID so a claims/protection mod can authorise their edits and so progression is
   credited to the machine's owner. This is opt-out via `automation.track_owner = false`, in which
   case no owner is stored at all. The UUID is server-only and never sent to clients.
+- **Serving Counter ownership**: a Serving Counter keeps its owner's UUID in the block, like the other owned machines and
+  under the same `automation.track_owner` setting, so that the owner can be paid and only they can empty the till. It also
+  keeps when the owner took it over (so that an earlier erasure request does not take a new counter away), its price, the total number of dishes sold and the number of villager guests served today. It never records who
+  bought a meal, and a sale is not logged. When a player pays in credits, the payment goes through Neroland Core to the
+  installed currency mod, which keeps its own records.
 - **Material milestones / research** — which materials and seeds a player has discovered or
   researched is tracked through Neroland Core's shared progression store, not by this mod directly.
-- **Milestone gates** — the mod opens five player-scope Neroland Core progression gates
+- **Milestone gates** — the mod opens eight player-scope Neroland Core progression gates
   (`neroagriculture:first_research`, `first_harvest`, `greenhouse_keeper`, `tower_grower`,
-  `terraform_complete`) the first time a player reaches that milestone. `terraform_complete` is
+  `terraform_complete`, `first_meal_served`, `head_chef`, `first_guest`) the first time a player reaches that milestone. `terraform_complete` is
   opened for a Terraforming Controller's stored owner when its project completes, and only when an
-  owner is stored (see above). Only the gate id is recorded, in Core's progression store
+  owner is stored (see above). `first_guest`, and `first_meal_served` for a sale, are opened for a Serving Counter's
+  stored owner in the same way. Only the gate id is recorded, in Core's progression store
   (UUID-keyed, covered by Core's privacy disclosure and erased by Core's erasure hook); nothing is
   logged or broadcast, and the gates grant no access.
 - **Crops-harvested statistic** — harvesting a mature crop adds one to the vanilla custom statistic
   `neroagriculture:crops_harvested`. It is a plain counter kept in the player's vanilla statistics
   file alongside every other vanilla stat (the mod keeps no copy, and it is deleted with that file);
   it holds no positions or crop types.
+
+A Cookbook or Recipe Card holds a list of dishes and nothing about the player who found them.
 
 Everything else — the material catalog, greenhouse and tower state, terraformed regions, cycle
 phases, and the per-dimension crop-tower output count behind the `neroagriculture:tower_output`
@@ -92,7 +100,8 @@ Ownership data is registered with Neroland Core's shared data-erasure hook
 (`data.PlayerDataErasure`), so a single erase request purges a player's NeroAgriculture data
 alongside every other Neroland mod. Erasure also writes a UUID tombstone so machines in chunks that
 were unloaded at the time drop their owner when those chunks next load; tombstones are pruned after
-`privacy.erasure_retention_days` (default 90 days).
+`privacy.erasure_retention_days` (default 90 days). A Serving Counter is covered in the same way: it loses its owner and keeps
+its dishes and till.
 
 That tombstone file is read on every owned-machine load, so it is loaded through a crash-recovery
 guard: an unreadable copy falls back to a last-known-good backup and then to a fresh, empty store,
@@ -104,7 +113,7 @@ operational detail.
 
 **Access and portability.** NeroAgriculture also registers with Neroland Core's player data export
 (`/neroland data exportme`; operators: `/neroland data export <uuid>`). Its section lists the
-requesting player's own automation machines that are loaded at that moment (block, dimension and
+requesting player's own automation machines and Serving Counters that are loaded at that moment (block, dimension and
 position), the same set the eraser and the companion link can reach; machines in unloaded areas are
 not listed. The export holds no UUID, is built on request and handed over in chat, and is never
 logged or written to disk.

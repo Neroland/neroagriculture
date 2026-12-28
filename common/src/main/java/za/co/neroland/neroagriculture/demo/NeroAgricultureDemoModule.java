@@ -30,6 +30,7 @@ import za.co.neroland.nerolandcore.storage.CreativeItemStoreBlockEntity;
 import za.co.neroland.neroagriculture.NeroAgricultureCommon;
 import za.co.neroland.neroagriculture.automation.AreaMachineBlockEntity;
 import za.co.neroland.neroagriculture.command.AgricultureGallery;
+import za.co.neroland.neroagriculture.command.KitchenExhibit;
 import za.co.neroland.neroagriculture.content.FragmentTier;
 import za.co.neroland.neroagriculture.crop.CropVariantState;
 import za.co.neroland.neroagriculture.crop.CropVisuals;
@@ -44,12 +45,13 @@ import za.co.neroland.neroagriculture.registry.ModBlocks;
 import za.co.neroland.neroagriculture.registry.ModDataComponents;
 import za.co.neroland.neroagriculture.registry.ModItems;
 
-// NeroAgriculture's exhibit in a Neroland Core Nero Mods Demo world: five stops facing the path through the middle
+// NeroAgriculture's exhibit in a Neroland Core Nero Mods Demo world: seven stops facing the path through the middle
 // of the plot. North: a walk-in greenhouse, a Crop Tower and a genetics corner. South: a farm of ore crops and the
-// fragment machines. Fixed offsets only; every block is unowned and nothing about the player is read or stored.
+// fragment machines. East: a kitchen and,
+// across the path, a restaurant. Fixed offsets only; every block is unowned and nothing about the player is read or stored.
 public final class NeroAgricultureDemoModule implements DemoModule {
 
-    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(31, 25);
+    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(45, 25);
 
     // Ores that grow under the open sky, one column each in the farm.
     private static final List<String> FARM_ORES = List.of("c:coal", "c:copper", "c:iron", "c:gold", "c:redstone",
@@ -102,7 +104,8 @@ public final class NeroAgricultureDemoModule implements DemoModule {
     public List<Component> guide() {
         return List.of(Component.translatable("demo.neroagriculture.guide.1"),
                 Component.translatable("demo.neroagriculture.guide.2"),
-                Component.translatable("demo.neroagriculture.guide.3"));
+                Component.translatable("demo.neroagriculture.guide.3"),
+                Component.translatable("demo.neroagriculture.guide.4"));
     }
 
     @Override
@@ -112,6 +115,10 @@ public final class NeroAgricultureDemoModule implements DemoModule {
         genetics(ctx);
         oreFarm(ctx);
         fragments(ctx);
+        KitchenExhibit.kitchen(ctx.level(), ctx.at(31, 0, 2), (pos, state) -> ctx.set(pos, state));
+        sign(ctx, "kitchen", 37, 6, 6);
+        KitchenExhibit.restaurant(ctx.level(), ctx.at(31, 0, 15), (pos, state) -> ctx.set(pos, state));
+        sign(ctx, "restaurant", 37, 6, 15);
     }
 
     // A gabled glass house, sealed and powered, full of ripe food and alien crops. The door counts as shell, open or

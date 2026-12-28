@@ -32,6 +32,12 @@ public final class ModMenuTypes {
             "processor", key -> new MenuType<>(za.co.neroland.neroagriculture.menu.ProcessorMenu::processor, FeatureFlags.VANILLA_SET));
     public static final RegistryEntry<MenuType<za.co.neroland.neroagriculture.menu.GrowBedMenu>> GROW_BED = MENUS.register(
             "grow_bed", key -> new MenuType<>(za.co.neroland.neroagriculture.menu.GrowBedMenu::new, FeatureFlags.VANILLA_SET));
+    public static final RegistryEntry<MenuType<za.co.neroland.neroagriculture.kitchen.GalleyStoveMenu>> GALLEY_STOVE = MENUS.register(
+            "galley_stove", key -> new MenuType<>(za.co.neroland.neroagriculture.kitchen.GalleyStoveMenu::new, FeatureFlags.VANILLA_SET));
+    public static final RegistryEntry<MenuType<za.co.neroland.neroagriculture.kitchen.PantryMenu>> PANTRY = MENUS.register(
+            "pantry", key -> new MenuType<>(za.co.neroland.neroagriculture.kitchen.PantryMenu::new, FeatureFlags.VANILLA_SET));
+    public static final RegistryEntry<MenuType<za.co.neroland.neroagriculture.kitchen.ServingCounterMenu>> SERVING_COUNTER = MENUS.register(
+            "serving_counter", key -> new MenuType<>(za.co.neroland.neroagriculture.kitchen.ServingCounterMenu::new, FeatureFlags.VANILLA_SET));
     private ModMenuTypes() { }
     public static void init() { }
 }

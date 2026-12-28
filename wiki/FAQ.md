@@ -43,8 +43,20 @@ it never edits blocks or a planetary atmosphere. See [Terraforming](Terraforming
 No. It hard-depends only on Neroland Core. Every other integration is optional and dormant when absent. See
 [Compatibility](Compatibility.md).
 
+**My Galley Stove says "No dish uses exactly this". What is wrong?**
+With no dish picked, the six slots must hold everything a dish needs and nothing else. Take out what does not belong, or
+put a [Cookbook](Kitchens-and-Cooking.md#the-cookbook) in the stove and pick a dish it knows.
+
+**My stove does not use the Pantry. Why?**
+It only takes food from Pantries when a dish is picked. Also check that every block between them is a kitchen block and
+that they touch face to face. See [Kitchens and cooking](Kitchens-and-Cooking.md#how-they-connect).
+
+**No villagers come to my Serving Counter.**
+They want meals, not raw food, and the till needs room for their emeralds. Each villager eats once a day, and a server can
+turn guests off. See [Restaurant](Restaurant.md#villager-guests).
+
 **What player data does it store?**
-Only opt-out machine-owner UUIDs and Core-tracked milestones — no names. Anonymous crash reporting is
+Only opt-out owner UUIDs of machines and Serving Counters, and Core-tracked milestones — no names. Anonymous crash reporting is
 separate, carries no player data, and is on by default and opt-out (`telemetryEnabled = false` in
 `config/neroagriculture.properties`). See [Privacy and Erasure](Privacy-and-Erasure.md).
 

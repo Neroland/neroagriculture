@@ -1,0 +1,11 @@
+{
+  "result": "neroagriculture:void_chorus_tart",
+  "serves": 3,
+  "time": 300,
+  "ingredients": [
+    {"species": "neroagriculture:alien/voidchorus", "count": 2},
+    {"item": "minecraft:popped_chorus_fruit"},
+    {"item": "minecraft:sugar"},
+    {"item": "minecraft:egg"}
+  ]
+}

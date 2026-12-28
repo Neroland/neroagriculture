@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:harvest_pie",
+  "serves": 4,
+  "time": 300,
+  "ingredients": [
+    {"item": "minecraft:wheat", "count": 3},
+    {"item": "minecraft:pumpkin"},
+    {"item": "minecraft:egg"}
+  ]
+}

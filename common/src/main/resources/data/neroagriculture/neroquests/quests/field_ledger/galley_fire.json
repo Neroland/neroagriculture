@@ -1,0 +1,26 @@
+{
+  "title": "quest.neroagriculture.field_ledger.galley_fire.title",
+  "description": "quest.neroagriculture.field_ledger.galley_fire.desc",
+  "icon": "neroagriculture:galley_stove",
+  "prerequisites": [
+    "neroagriculture:field_ledger/starter_power"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:craft_item",
+      "item": "neroagriculture:galley_stove",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 40
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 30
+    }
+  ],
+  "scope": "player"
+}

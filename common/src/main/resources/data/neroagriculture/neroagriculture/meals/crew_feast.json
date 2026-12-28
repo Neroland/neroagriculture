@@ -1,0 +1,13 @@
+{
+  "result": "neroagriculture:crew_feast",
+  "serves": 1,
+  "time": 600,
+  "ingredients": [
+    {"item": "minecraft:cooked_beef", "count": 2},
+    {"item": "minecraft:baked_potato", "count": 4},
+    {"item": "minecraft:bread", "count": 3},
+    {"item": "minecraft:apple", "count": 3},
+    {"item": "minecraft:pumpkin"},
+    {"item": "minecraft:sweet_berries", "count": 4}
+  ]
+}

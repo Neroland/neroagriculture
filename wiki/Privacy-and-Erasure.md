@@ -13,6 +13,10 @@ Only two kinds, both keyed by **UUID only** (never a username or display name):
   (gate unlocks, research checks) is credited to the machine's owner rather than whoever stands nearby.
   This is opt-out via `automation.track_owner = false`, in which case no owner is stored and
   player-gated automation cannot resolve a player. The UUID is server-only — it is never sent to clients.
+- **Serving Counter ownership**: a [Serving Counter](Restaurant.md) keeps its owner's UUID the same way, so that the price
+  can be paid to them and only they can empty the till. It follows the same `automation.track_owner` setting. The counter
+  also keeps its price, how many dishes it has sold in total and how many guests it has served today. It **never** records
+  who bought a meal.
 - **Material milestones / research** — which materials and seeds a player has discovered or researched is
   tracked through Core's shared progression store, not by this mod directly.
 
@@ -22,6 +26,9 @@ logged, dropped when the player disconnects and when the server stops, and clear
 erasure request. When Nerospace is installed, the same adapter also reads the joining player's own
 Nerospace planet-visit list once per join to credit planet-bound research; nothing from it is kept
 beyond the resulting Core milestone.
+
+A Cookbook holds a list of dishes and nothing about who found them. Which villagers have eaten at a counter today is kept in
+memory until the server stops; it is about villagers, not players.
 
 Everything else — the material catalog, greenhouse state, tower crops and contents, terraformed regions, cycle phases — is
 **world data with no player attribution**.
@@ -40,7 +47,7 @@ own farm. This is a data-processing surface, so it is worth stating exactly what
   milestone store. It adds no table, no log and no per-player record of its own.
 - **Own machines only.** Every section is scoped to the requesting player's UUID before anything leaves
   the mod — the machines that UUID owns, and nothing else. It does not widen for operators, and it never
-  falls back to "the nearest player". Crop towers are not yet included in the link schema.
+  falls back to "the nearest player". Crop towers and Serving Counters are not included in the link schema.
 - **What leaves the mod:** your grow beds and machines with their positions and state, the greenhouses
   enclosing your beds, and your per-tier fragment-ladder progress. A shared greenhouse reports how many
   crops are inside, never whose.
@@ -77,18 +84,19 @@ Erasure is requested through Neroland Core: `/neroland data eraseme` for your ow
 `/neroland data erase <uuid>` for an operator-initiated request. Core's inactivity retention sweep
 triggers the same path.
 
-> **No export command.** Neither NeroAgriculture nor Core ships an in-game data-export command, and
-> Core's `data.PlayerDataErasure` hook covers erasure only. Core does expose a programmatic
-> `MaterialMilestones.exportPlayer(server, uuid)` for milestone rows, but nothing calls it at runtime,
-> and machine ownership has no export path at all. To exercise a right of access, contact
-> **[info@neroland.co.za](mailto:info@neroland.co.za)** — the only player-linked values are the owner
-> UUID on machines and Core's progression store, both readable from the world save by an operator.
+To see your data, use `/neroland data exportme`; an operator can export a player's data with
+`/neroland data export <uuid>`. NeroAgriculture's part lists your own machines and Serving Counters that are loaded at that
+moment, with their block, dimension and position. Machines in unloaded areas are not listed. The export is built on
+request and never logged or written to disk. For anything else, contact
+**[info@neroland.co.za](mailto:info@neroland.co.za)**.
 
 - **Milestones/research** erase through Core's shared `data.PlayerDataErasure` hook — a single
   erasure request purges a player across every Nero mod that registers with it.
 - **Machine ownership** registers its own eraser with the same hook: an erasure request clears the owner
   UUID from every loaded owned machine (the machine simply becomes unowned). Breaking a machine also drops
   its owner.
+- **Serving Counters** are cleared in the same way. The counter then has no owner and sells nothing to players until
+  someone who may use that ground opens it and takes it over. Its dishes and till stay in place.
 - **Unloaded chunks:** an erasure request additionally stores a UUID **tombstone** in world saved data so
   machines whose chunks were unloaded at erasure time drop the owner the moment they load. Tombstones are
   pruned after a retention window (`privacy.erasure_retention_days`, default 90 days) and the UUIDs in

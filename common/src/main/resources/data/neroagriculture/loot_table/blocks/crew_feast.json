@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"neroagriculture:crew_feast","conditions":[{"condition":"minecraft:block_state_property","block":"neroagriculture:crew_feast","properties":{"servings":"8"}}]}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]}

@@ -28,7 +28,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
- * The Seed Nursery NeroAgriculture ships for NeroColonies (0.12.0) under {@code data/neroagriculture/nerocolonies/}:
+ * The buildings NeroAgriculture ships for NeroColonies. The Seed Nursery (0.12.0) lies under {@code data/neroagriculture/nerocolonies/}:
  * three blueprint levels of a small greenhouse where a colony's Farmers work, and the crops file that teaches them
  * to sow Prospora in the outer ring of a level-3 field. They are data only (NeroAgriculture never depends on
  * NeroColonies), so this test checks the contract NeroColonies applies when it loads them: only
@@ -36,7 +36,8 @@ import org.junit.jupiter.api.Test;
  * as materials, at least one material, never a Starter Works, {@code upgrade_to} only inside
  * {@code neroagriculture}; plus what the generator promises: a Farm Station on every level, more planters per
  * level, and a lower level's fittings on the same plot cells in the levels above. For the crops file: it names
- * exactly this chain, and its one crop is Prospora, a plain crop block without a block entity.
+ * exactly this chain, and its one crop is Prospora, a plain crop block without a block entity. The Mess Hall (0.19.0)
+ * keeps the same mod-building rules and adds a morale file and, for the levels with a Galley Stove, a tending file.
  * {@code tools/gen_colony_blueprints.py --check} is the fuller structural check.
  */
 class ColonyBlueprintsTest {
@@ -44,6 +45,10 @@ class ColonyBlueprintsTest {
     private static final Set<String> ALLOWED = Set.of("neroagriculture", "nerolandcore", "nerocolonies");
     private static final Set<String> AIR = Set.of("minecraft:air", "minecraft:cave_air", "minecraft:void_air");
     private static final List<String> LEVELS = List.of("seed_nursery_1", "seed_nursery_2", "seed_nursery_3");
+    private static final List<String> MESS_HALL = List.of("mess_hall_1", "mess_hall_2", "mess_hall_3");
+    private static final String STOVE = "neroagriculture:galley_stove";
+    private static final String GENERATOR = "neroagriculture:field_generator";
+    private static final String COUNTER = "neroagriculture:prep_counter";
     private static final String FARM_STATION = "nerocolonies:farm_station";
     private static final String HYDRO_STATION = "nerocolonies:hydroponics_station";
     private static final String RACK = "neroagriculture:crop_tower_frame";
@@ -51,7 +56,7 @@ class ColonyBlueprintsTest {
             "neroagriculture:colonite_fragment_block", "neroagriculture:orbite_fragment_block");
     private static final Set<String> FIXTURES = Set.of(FARM_STATION, HYDRO_STATION, RACK,
             "neroagriculture:territe_fragment_block", "neroagriculture:colonite_fragment_block",
-            "neroagriculture:orbite_fragment_block");
+            "neroagriculture:orbite_fragment_block", STOVE, GENERATOR, COUNTER);
     /** The only blocks from another namespace a Seed Nursery places (besides air). */
     private static final Set<String> FOREIGN = Set.of(FARM_STATION, HYDRO_STATION, "nerolandcore:void_crystal_block");
 
@@ -158,10 +163,11 @@ class ColonyBlueprintsTest {
     @DisplayName("three Seed Nursery levels, each keeping NeroColonies' mod-building rules and opening the Farmer")
     void pure() throws IOException {
         Map<String, JsonObject> all = blueprints();
-        assertEquals(new TreeSet<>(LEVELS), all.keySet());
-        for (Map.Entry<String, JsonObject> entry : all.entrySet()) {
-            String id = entry.getKey();
-            JsonObject json = entry.getValue();
+        Set<String> shipped = new TreeSet<>(LEVELS);
+        shipped.addAll(MESS_HALL);
+        assertEquals(shipped, all.keySet());
+        for (String id : LEVELS) {
+            JsonObject json = all.get(id);
             String stage = json.get("stage").getAsString();
             assertTrue("settled".equals(stage) || "growing".equals(stage), id + " stage " + stage);
             assertEquals("farm", json.get("category").getAsString(), id + " category");
@@ -192,8 +198,91 @@ class ColonyBlueprintsTest {
                 assertFalse(json.has("upgrade_to"), id + " is the top level");
             }
         }
-        assertFalse(Files.exists(resources().resolve("data/neroagriculture/nerocolonies/tending")),
-                "the Seed Nursery needs no tending file: nothing in it is fed or shares power");
+    }
+
+    @Test
+    @DisplayName("three Mess Hall levels: only allowed blocks, the Cook, a place to eat and meet, fittings that stay")
+    void messHall() throws IOException {
+        Map<String, JsonObject> all = blueprints();
+        List<String> stages = List.of("settled", "growing", "thriving");
+        Set<String> placeable = Set.of("neroagriculture:greenhouse_frame", "neroagriculture:greenhouse_glass",
+                "nerolandcore:void_crystal_block", COUNTER, STOVE, GENERATOR);
+        JsonObject top = all.get(MESS_HALL.get(2));
+        for (int i = 0; i < MESS_HALL.size(); i++) {
+            String id = MESS_HALL.get(i);
+            JsonObject json = all.get(id);
+            assertEquals(stages.get(i), json.get("stage").getAsString(), id);
+            assertEquals(i + 1, json.get("level").getAsInt(), id);
+            assertEquals("civic", json.get("category").getAsString(), id);
+            assertEquals("[\"nerocolonies:cook\"]", json.getAsJsonArray("unlocks").toString(), id);
+            assertEquals("[\"eat\",\"social\"]", json.getAsJsonArray("roles").toString(), id);
+            assertFalse(json.has("colony_types"), id + " is for every colony type");
+            Map<String, String> grid = grid(json);
+            for (String state : grid.values()) {
+                assertTrue(AIR.contains(blockId(state)) || placeable.contains(blockId(state)), id + " places " + state);
+            }
+            for (JsonElement material : json.getAsJsonArray("materials")) {
+                assertTrue(placeable.contains(material.getAsJsonObject().get("item").getAsString()), id + " " + material);
+            }
+            int machines = i == 0 ? 0 : 1;
+            assertEquals(machines, count(json, Set.of(STOVE)), id + " stoves");
+            assertEquals(machines, count(json, Set.of(GENERATOR)), id + " generators");
+            assertTrue(machines == 0 || touch(grid), id + ": the generator feeds only what it touches");
+            if (i < 2) {
+                assertEquals("neroagriculture:" + MESS_HALL.get(i + 1), json.get("upgrade_to").getAsString(), id);
+                JsonObject next = all.get(MESS_HALL.get(i + 1));
+                assertTrue(count(next, Set.of(COUNTER)) > count(json, Set.of(COUNTER)), id + " counters");
+                assertTrue(fittedCells(next, width(top), depth(top)).containsAll(
+                        fittedCells(json, width(top), depth(top))), id + "'s fittings move on an upgrade");
+            } else {
+                assertFalse(json.has("upgrade_to"), id + " is the top level");
+            }
+        }
+    }
+
+    /** Whether the hall's one stove and one generator are neighbours. */
+    private static boolean touch(Map<String, String> grid) {
+        String[] stove = {};
+        String[] generator = {};
+        for (Map.Entry<String, String> cell : grid.entrySet()) {
+            if (blockId(cell.getValue()).equals(STOVE)) stove = cell.getKey().split(",");
+            if (blockId(cell.getValue()).equals(GENERATOR)) generator = cell.getKey().split(",");
+        }
+        int distance = 0;
+        for (int axis = 0; axis < 3; axis++) {
+            distance += Math.abs(Integer.parseInt(stove[axis]) - Integer.parseInt(generator[axis]));
+        }
+        return distance == 1;
+    }
+
+    @Test
+    @DisplayName("the Mess Hall's stove is tended with a dish it can cook, and each level lifts morale more")
+    void messHallTendingAndMorale() throws IOException {
+        Path folder = resources().resolve("data/neroagriculture/nerocolonies");
+        JsonObject tending = read(folder.resolve("tending/mess_hall.json"));
+        assertEquals("[\"neroagriculture:mess_hall_2\",\"neroagriculture:mess_hall_3\"]",
+                tending.getAsJsonArray("buildings").toString(), "only levels with a stove can be tended");
+        JsonObject stove = tending.getAsJsonArray("machines").get(0).getAsJsonObject();
+        assertEquals(STOVE, stove.get("block").getAsString());
+        JsonObject generator = tending.getAsJsonArray("machines").get(1).getAsJsonObject();
+        assertEquals(GENERATOR, generator.get("block").getAsString());
+        assertFalse(generator.has("power"), "a hall that shares its power would be given none by the colony");
+        Set<String> brought = new TreeSet<>();
+        stove.getAsJsonArray("inputs").forEach(line -> brought.add(line.getAsJsonObject().get("item").getAsString()));
+        Set<String> needed = new TreeSet<>();
+        JsonObject stew = read(resources().resolve("data/neroagriculture/neroagriculture/meals/field_stew.json"));
+        stew.getAsJsonArray("ingredients").forEach(line -> needed.add(line.getAsJsonObject().get("item").getAsString()));
+        assertEquals(needed, brought, "an extra or a missing ingredient would stop the stove");
+        assertEquals(stew.get("result").getAsString(),
+                stove.getAsJsonArray("outputs").get(0).getAsJsonObject().get("item").getAsString());
+
+        JsonArray morale = read(folder.resolve("morale/mess_hall.json")).getAsJsonArray("buildings");
+        assertEquals(MESS_HALL.size(), morale.size());
+        for (int i = 0; i < MESS_HALL.size(); i++) {
+            JsonObject line = morale.get(i).getAsJsonObject();
+            assertEquals("neroagriculture:" + MESS_HALL.get(i), line.get("building").getAsString());
+            assertEquals(i + 2, line.get("bonus").getAsInt());
+        }
     }
 
     @Test
@@ -201,10 +290,15 @@ class ColonyBlueprintsTest {
     void shapeAndNames() throws IOException {
         JsonObject lang = read(resources().resolve("assets/neroagriculture/lang/en_us.json"));
         Map<String, JsonObject> all = blueprints();
+        assertShapeAndNames(LEVELS, all, lang);
+        assertShapeAndNames(MESS_HALL, all, lang);
+    }
+
+    private static void assertShapeAndNames(List<String> chain, Map<String, JsonObject> all, JsonObject lang) {
         int width = 0;
         int depth = 0;
         int bill = 0;
-        for (String id : LEVELS) {
+        for (String id : chain) {
             JsonObject json = all.get(id);
             assertNotNull(json, id);
             String name = json.get("name").getAsString();

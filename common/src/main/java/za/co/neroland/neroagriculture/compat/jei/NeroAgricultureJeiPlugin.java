@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import za.co.neroland.neroagriculture.NeroAgricultureCommon;
 import za.co.neroland.neroagriculture.compat.viewer.FabricationDisplay;
 import za.co.neroland.neroagriculture.compat.viewer.FabricationPage;
+import za.co.neroland.neroagriculture.compat.viewer.MealNotes;
 import za.co.neroland.neroagriculture.compat.viewer.ViewerRecipes;
 
 /**
@@ -51,6 +52,7 @@ public final class NeroAgricultureJeiPlugin implements IModPlugin {
             registration.addRecipes(FabricationCategory.type(page),
                     displays.stream().filter(display -> display.page() == page).toList());
         }
+        registration.addItemStackInfo(MealNotes.meals(), MealNotes.text());
     }
 
     @Override

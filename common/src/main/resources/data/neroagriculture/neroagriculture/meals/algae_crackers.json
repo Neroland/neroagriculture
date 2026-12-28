@@ -1,0 +1,9 @@
+{
+  "result": "neroagriculture:algae_crackers",
+  "serves": 4,
+  "time": 160,
+  "ingredients": [
+    {"species": "neroagriculture:food/earth_algae", "count": 2},
+    {"item": "minecraft:wheat", "count": 2}
+  ]
+}

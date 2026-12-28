@@ -49,6 +49,7 @@ neroland {
     rename("1.20.5", """\bsaveCustomOnly\(registries\)""", "saveWithoutMetadata()")
     rename("1.20.5", """\bgetMaxStackSize\(stack\)""", "Math.min(getMaxStackSize(), stack.getMaxStackSize())")
     rename("1.20.5", """\.saturationModifier\(""", ".saturationMod(")
+    rename("1.20.5", """\.alwaysEdible\(""", ".alwaysEat(")
     rename("1.20.5", """ContainerHelper\.(saveAllItems|loadAllItems)\((input|output)\.tag\(\), (\w+), \2\.registries\(\)\)""", "ContainerHelper.\$1(\$2.tag(), \$3)")
     rename("1.20.5", """\bprotected (boolean (?:isRandomlyTicking|canSurvive|skipRendering|propagatesSkylightDown)\()""", "public \$1")
     rename("1.20.5", """RAW_CODEC\.validate\((MaterialVariant|SpeciesVariant)::validate\)""", "RAW_CODEC.comapFlatMap(\$1::validate, java.util.function.Function.identity())")

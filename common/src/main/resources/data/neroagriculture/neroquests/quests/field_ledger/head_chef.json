@@ -1,0 +1,26 @@
+{
+  "title": "quest.neroagriculture.field_ledger.head_chef.title",
+  "description": "quest.neroagriculture.field_ledger.head_chef.desc",
+  "icon": "neroagriculture:cookbook",
+  "prerequisites": [
+    "neroagriculture:field_ledger/house_cookbook",
+    "neroagriculture:field_ledger/first_service"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neroagriculture:head_chef"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 150
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 120
+    }
+  ],
+  "scope": "player"
+}

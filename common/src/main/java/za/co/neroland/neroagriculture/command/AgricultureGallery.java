@@ -30,6 +30,8 @@ import za.co.neroland.neroagriculture.crop.GrowBedBlockEntity;
 import za.co.neroland.neroagriculture.crop.ResourceCropBlock;
 import za.co.neroland.neroagriculture.crop.ResourceCropBlockEntity;
 import za.co.neroland.neroagriculture.fluid.ModFluids;
+import za.co.neroland.neroagriculture.kitchen.GalleyStoveBlockEntity;
+import za.co.neroland.neroagriculture.kitchen.KitchenStorageBlockEntity;
 import za.co.neroland.neroagriculture.registry.ModBlocks;
 import za.co.neroland.neroagriculture.registry.ModDataComponents;
 import za.co.neroland.neroagriculture.registry.ModItems;
@@ -213,6 +215,14 @@ public final class AgricultureGallery {
         // fully grown ore crop ready to right-click harvest (the crop stays planted).
         buildFarm(level, floor, origin.getX() + 12, origin.getZ() + 8, fy);
 
+        // KITCHEN + RESTAURANT (NW): stoves cooking from their pantries, and across from them the counters and tables.
+        BlockPos kitchen = new BlockPos(origin.getX() - 28, fy, origin.getZ() - 28);
+        KitchenExhibit.kitchen(level, kitchen, (pos, state) -> place(level, pos, state));
+        label(level, kitchen.offset(6, 6, 1), "Kitchen — Galley Stoves cook what the Cookbook knows from the Pantries");
+        BlockPos restaurant = kitchen.offset(0, 0, KitchenExhibit.DEPTH + 4);
+        KitchenExhibit.restaurant(level, restaurant, (pos, state) -> place(level, pos, state));
+        label(level, restaurant.offset(6, 6, 5), "Restaurant — Serving Counters sell your meals, a Crew Feast feeds eight");
+
         int count = blocks.size();
         source.sendSuccess(() -> Component.literal("[NeroAgriculture] Gallery built (" + count
                 + " blocks on display). Run /neroagriculture gallery clear here to remove it."), false);
@@ -261,6 +271,9 @@ public final class AgricultureGallery {
             maxY = Math.max(maxY, pos.getY());
             maxZ = Math.max(maxZ, pos.getZ());
             if (!level.getBlockState(pos).isAir()) {
+                // The kitchens are full of food, which must not spill over the ground.
+                if (level.getBlockEntity(pos) instanceof KitchenStorageBlockEntity stocked) stocked.clearContent();
+                else if (level.getBlockEntity(pos) instanceof GalleyStoveBlockEntity stove) stove.clearContent();
                 level.setBlock(pos, air, 3);
                 cleared++;
             }

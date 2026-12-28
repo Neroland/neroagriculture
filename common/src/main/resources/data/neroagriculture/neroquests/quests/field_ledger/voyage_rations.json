@@ -1,0 +1,26 @@
+{
+  "title": "quest.neroagriculture.field_ledger.voyage_rations.title",
+  "description": "quest.neroagriculture.field_ledger.voyage_rations.desc",
+  "icon": "neroagriculture:packed_field_stew",
+  "prerequisites": [
+    "neroagriculture:field_ledger/first_service"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:collect_item",
+      "tag": "neroagriculture:packed_meals",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 60
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 45
+    }
+  ],
+  "scope": "player"
+}

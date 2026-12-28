@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:field_stew",
+  "serves": 4,
+  "time": 240,
+  "ingredients": [
+    {"item": "minecraft:potato", "count": 2},
+    {"item": "minecraft:carrot"},
+    {"item": "minecraft:beetroot"}
+  ]
+}

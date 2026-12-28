@@ -29,4 +29,6 @@ changing the rule that natural strains are found rather than synthesized.
 Alien produce is edible and may carry a bounded [signature effect](Food-Effects.md) just like engineered
 food, subject to the same server-authoritative potency and duration caps.
 
+Sporepod, Hybrid Gloomvine and Voidchorus are also ingredients of [cooked meals](Kitchens-and-Cooking.md#all-meals).
+
 See also: [Engineered Foods](Engineered-Foods.md), [Planet Varieties](Planet-Varieties.md).

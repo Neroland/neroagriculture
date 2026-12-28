@@ -137,7 +137,17 @@ behaviour. Note: a freshly placed crop block with no material variant (e.g. from
 showcase) is not harvestable; plant a seed or use the farm. `/neroagriculture gallery clear` removes
 exactly what the gallery placed this session — never surrounding builds.
 
+## Gallery kitchen and restaurant
+
+The north-west corner of the gallery has a working [kitchen](Kitchens-and-Cooking.md): two Galley Stoves cook Field Stew
+and packed Harvest Pie from the Pantries beside them. Across from it stands a small [restaurant](Restaurant.md) with
+Serving Counters and tables laid with Crew Feasts. The counters are for show: they give their dishes away, have no
+owner, count nothing and draw no guests. The [Demo World](Demo-World.md) has the same two scenes.
+
 ## Regenerating art
+
+The kitchen blocks, the meals and the Well Fed icon come from `tools/gen_kitchen_art.py`. Run it to write their textures
+and models, or with `--check` to see whether the files still match. Edit the Python, not the output.
 
 The generator is safe to re-run at any time. To add art for a new block or item, add a painter and a
 catalogue entry in `tools/gen_textures.py`, then run it; the coverage summary at the end reports the

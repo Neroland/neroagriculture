@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:frostberry_sorbet",
+  "serves": 3,
+  "time": 160,
+  "ingredients": [
+    {"species": "neroagriculture:food/glacira_frostberry", "count": 2},
+    {"item": "minecraft:snowball", "count": 2},
+    {"item": "minecraft:sugar"}
+  ]
+}

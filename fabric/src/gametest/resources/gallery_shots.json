@@ -128,6 +128,112 @@
         201,
         24
       ]
+    },
+    {
+      "slug": "kitchen",
+      "camera": [
+        -21.5,
+        203.2,
+        -18.2
+      ],
+      "yaw": 180.0,
+      "pitch": 14.0,
+      "settleTicks": 60
+    },
+    {
+      "slug": "restaurant",
+      "camera": [
+        -21.5,
+        203.4,
+        -19.6
+      ],
+      "yaw": 0.0,
+      "pitch": 18.0,
+      "settleTicks": 60
+    },
+    {
+      "slug": "galley_stove_screen",
+      "camera": [
+        -24.5,
+        202.0,
+        -24.6
+      ],
+      "yaw": 180.0,
+      "pitch": 30.0,
+      "open": [
+        -25,
+        201,
+        -27
+      ]
+    },
+    {
+      "slug": "pantry_screen",
+      "camera": [
+        -26.5,
+        202.0,
+        -24.6
+      ],
+      "yaw": 180.0,
+      "pitch": 30.0,
+      "open": [
+        -27,
+        201,
+        -27
+      ]
+    },
+    {
+      "slug": "cookbook_screen",
+      "camera": [
+        -21.5,
+        203.2,
+        -18.2
+      ],
+      "yaw": 180.0,
+      "pitch": 14.0,
+      "commands": [
+        "item replace entity @s weapon.mainhand from block -25 201 -27 container.7",
+        "wait 5"
+      ],
+      "useItem": true
+    },
+    {
+      "slug": "serving_counter_screen",
+      "camera": [
+        -21.5,
+        202.0,
+        -13.4
+      ],
+      "yaw": 0.0,
+      "pitch": 30.0,
+      "commands": [
+        "item replace entity @s weapon.mainhand with minecraft:air"
+      ],
+      "open": [
+        -22,
+        201,
+        -11
+      ]
+    },
+    {
+      "slug": "serving_counter_owner_screen",
+      "camera": [
+        -10.5,
+        202.0,
+        -13.4
+      ],
+      "yaw": 0.0,
+      "pitch": 30.0,
+      "commands": [
+        "setblock -11 201 -11 neroagriculture:serving_counter[facing=north]",
+        "item replace block -11 201 -11 container.0 with neroagriculture:field_stew 12",
+        "item replace block -11 201 -11 container.1 with neroagriculture:harvest_pie 12",
+        "item replace block -11 201 -11 container.9 with minecraft:emerald 7"
+      ],
+      "open": [
+        -11,
+        201,
+        -11
+      ]
     }
   ]
 }

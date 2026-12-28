@@ -1,0 +1,26 @@
+{
+  "title": "quest.neroagriculture.field_ledger.house_cookbook.title",
+  "description": "quest.neroagriculture.field_ledger.house_cookbook.desc",
+  "icon": "neroagriculture:cookbook",
+  "prerequisites": [
+    "neroagriculture:field_ledger/galley_fire"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:craft_item",
+      "item": "neroagriculture:cookbook",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 20
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 15
+    }
+  ],
+  "scope": "player"
+}

@@ -24,5 +24,9 @@ class ColonyFoodTagTest {
         assertTrue(values.contains("neroagriculture:engineered_food"));
         assertTrue(values.contains("neroagriculture:alien_produce"));
         assertFalse(values.contains("neroagriculture:food_seed"));
+        for (var meal : za.co.neroland.neroagriculture.kitchen.Meal.values()) {
+            assertTrue(values.contains("\"neroagriculture:" + meal.id() + "\""), meal.id());
+            assertTrue(values.contains("\"neroagriculture:" + meal.packedId() + "\""), meal.packedId());
+        }
     }
 }

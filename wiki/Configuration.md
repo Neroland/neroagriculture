@@ -45,6 +45,8 @@ Values are grouped by system; the most useful keys are listed below. Lists use c
   planets, and publish greenhouse oxygen back into its atmosphere (default on; see
   [Nerospace integration](Nerospace-Integration.md)). `false`, or Nerospace absent, uses this mod's own
   dimension environment table and local life support everywhere.
+- `compat.nerospace_suits`: dishes that ease breathing also refill a sealed Nerospace suit a little (default on; see
+  [Nerospace integration](Nerospace-Integration.md#oxygen-from-a-meal)).
 - `fertiliser.max_dose`, `fertiliser.duration_ticks` — fertiliser cap and lifetime.
 - `telemetryEnabled` — anonymous crash reporting, **on by default** and **opt-out**. Client-local (never
   synced from the server); set `telemetryEnabled = false` in `config/neroagriculture.properties` to switch
@@ -55,6 +57,16 @@ Values are grouped by system; the most useful keys are listed below. Lists use c
 - `greenhouse.volume_cap`, `greenhouse.revalidate_ticks`, `greenhouse.upkeep_ticks`.
 - `greenhouse.nf_per_32_volume`, `greenhouse.nutrient_mb_per_crop`, `greenhouse.oxygen_cap_per_32_volume`.
 - `bioreactor.*` — biomass → nutrient rates and loss.
+
+## Kitchens and restaurants
+
+- `kitchen.energy_per_tick`: Nero Flux a Galley Stove uses each tick while it cooks (default 12, 0 to 100000).
+- `restaurant.max_price`: the highest price an owner can set on a Serving Counter, in credits (default 10000, 0 to
+  30000). A counter that already asks more keeps its price until its owner changes it.
+- `restaurant.villager_guests`: villagers near a stocked Serving Counter buy one meal a day each (default on).
+- `restaurant.guests_per_day`: how many villager guests one Serving Counter serves in a day (default 24, 0 to 1000).
+
+See [Kitchens and cooking](Kitchens-and-Cooking.md) and [Restaurant](Restaurant.md).
 
 ## Genetics, cycles, biofuel, towers, terraforming
 

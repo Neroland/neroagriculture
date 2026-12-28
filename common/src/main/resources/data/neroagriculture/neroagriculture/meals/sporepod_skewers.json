@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:sporepod_skewers",
+  "serves": 3,
+  "time": 240,
+  "ingredients": [
+    {"species": "neroagriculture:alien/greenxertz_sporepod", "count": 2},
+    {"item": "minecraft:beef"},
+    {"item": "minecraft:stick"}
+  ]
+}

@@ -41,6 +41,23 @@ NeroFlux source. Place a Field Generator next to it and fuel it with coal or cha
 | Prospora Seed | shapeless | Wheat Seeds + 2 Territe Fragment |
 | Blank Seed | shapeless | Wheat Seeds + Paper + Territe Fragment |
 
+## Kitchen
+
+The first rung of the ladder is enough for a whole kitchen.
+
+| Result | Pattern | Key |
+| --- | --- | --- |
+| Galley Stove | `TCT` / `ISI` / `IRI` | `C` Copper Ingot, `S` Smoker |
+| Pantry | `ITI` / `IBI` / `III` | `B` Barrel |
+| Prep Counter (x2) | `SSS` / `ITI` / `I I` | `S` Smooth Stone |
+| Serving Counter | `SSS` / `ITI` / `IBI` | `S` Smooth Stone, `B` Barrel |
+| Cookbook | shapeless | Book + Wheat + Territe Fragment |
+| Ration Wrap (x6) | shapeless | 2 Paper + Dried Kelp |
+
+Meals and the Crew Feast are cooked in a Galley Stove, not crafted; see
+[Kitchens and cooking](Kitchens-and-Cooking.md#all-meals). Recipe Cards come from villager guests at a
+[Serving Counter](Restaurant.md#villager-guests).
+
 ## Forgite tier
 
 | Result | Pattern | Key |

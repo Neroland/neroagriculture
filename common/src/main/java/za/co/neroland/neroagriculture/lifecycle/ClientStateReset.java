@@ -20,6 +20,7 @@ public final class ClientStateReset {
         ClientMaterialCatalog.clear();
         ClientSpeciesCatalog.clear();
         ClientMachineMenuPositions.clear();
+        za.co.neroland.neroagriculture.kitchen.ClientMealCatalog.clear();
         ViewerRecipes.clear();
     }
 }

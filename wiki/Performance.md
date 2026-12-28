@@ -14,6 +14,8 @@ whole world, a whole structure, or a whole work area every tick.**
   result, and publish it to an O(1) lookup index that crops query.
 - **Crop towers** farm virtual slots (not thousands of blocks), a bounded number per pass, and cache their
   formed structure.
+- **Kitchens** are at most 64 blocks. A Galley Stove looks for its neighbours every two seconds and at its ingredients twice
+  a second. A Serving Counter looks for a guest every five seconds. None of them loads a chunk.
 - **Seasonal cycles** cache the active modifier on coarse time buckets and compute the phase with a couple
   of arithmetic operations.
 - **Terraforming** advances by a config-capped amount per tick and mutates no blocks at all.

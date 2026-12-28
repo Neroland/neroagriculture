@@ -1,0 +1,11 @@
+{
+  "result": "neroagriculture:gloomvine_gumbo",
+  "serves": 4,
+  "time": 360,
+  "ingredients": [
+    {"species": "neroagriculture:alien/hybrid_gloomvine", "count": 2},
+    {"item": "minecraft:cod"},
+    {"item": "minecraft:potato"},
+    {"item": "minecraft:beetroot"}
+  ]
+}

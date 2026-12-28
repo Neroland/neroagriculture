@@ -27,6 +27,12 @@
     "neroagriculture:orbite_grow_bed",
     "neroagriculture:territe_grow_bed",
     "neroagriculture:voidite_grow_bed",
-    "neroagriculture:oxygen_plant"
+    "neroagriculture:oxygen_plant",
+    "neroagriculture:galley_stove",
+    "neroagriculture:pantry",
+    "neroagriculture:prep_counter",
+    "neroagriculture:serving_counter",
+    "neroagriculture:crew_feast",
+    "neroagriculture:field_generator"
   ]
 }

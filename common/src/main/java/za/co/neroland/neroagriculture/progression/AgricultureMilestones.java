@@ -36,6 +36,12 @@ public final class AgricultureMilestones {
     public static final Identifier TOWER_GROWER = id("tower_grower");
     /** The owner's Terraforming Controller finished its project (stage COMPLETE). */
     public static final Identifier TERRAFORM_COMPLETE = id("terraform_complete");
+    /** Ate a cooked meal, sold one over their counter or laid out a Crew Feast. */
+    public static final Identifier FIRST_MEAL_SERVED = id("first_meal_served");
+    /** Holds a Cookbook with {@code KitchenRules.HEAD_CHEF_DISHES} dishes in it. */
+    public static final Identifier HEAD_CHEF = id("head_chef");
+    /** A villager paid for a meal at their counter. */
+    public static final Identifier FIRST_GUEST = id("first_guest");
 
     private AgricultureMilestones() { }
 

@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:mushroom_risotto",
+  "serves": 3,
+  "time": 240,
+  "ingredients": [
+    {"item": "minecraft:wheat", "count": 2},
+    {"item": "minecraft:brown_mushroom"},
+    {"item": "minecraft:red_mushroom"}
+  ]
+}

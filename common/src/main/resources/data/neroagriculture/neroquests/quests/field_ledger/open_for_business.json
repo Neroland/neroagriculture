@@ -1,0 +1,25 @@
+{
+  "title": "quest.neroagriculture.field_ledger.open_for_business.title",
+  "description": "quest.neroagriculture.field_ledger.open_for_business.desc",
+  "icon": "neroagriculture:serving_counter",
+  "prerequisites": [
+    "neroagriculture:field_ledger/first_service"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neroagriculture:first_guest"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 80
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 60
+    }
+  ],
+  "scope": "player"
+}

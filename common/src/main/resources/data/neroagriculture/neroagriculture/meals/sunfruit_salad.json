@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:sunfruit_salad",
+  "serves": 3,
+  "time": 120,
+  "ingredients": [
+    {"species": "neroagriculture:food/earth_sunfruit", "count": 2},
+    {"item": "minecraft:apple"},
+    {"item": "minecraft:sweet_berries", "count": 2}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "result": "neroagriculture:oxyvine_wrap",
+  "serves": 3,
+  "time": 160,
+  "ingredients": [
+    {"species": "neroagriculture:food/greenxertz_oxyvine", "count": 2},
+    {"item": "minecraft:bread"},
+    {"item": "minecraft:carrot"}
+  ]
+}
