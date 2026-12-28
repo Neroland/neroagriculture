@@ -159,7 +159,16 @@ public final class ServingCounterBlockEntity extends KitchenStorageBlockEntity i
         }
     }
 
-    int differentDishes() {
+    /** Dishes sold since the counter was placed. */
+    public long sold() { return sold; }
+
+    /** Guests who ate here today. */
+    public int guestsToday() {
+        return level != null && KitchenRules.day(level.getGameTime()) == guestDay ? guestsToday : 0;
+    }
+
+    /** How many different meals stand on the counter. */
+    public int differentDishes() {
         Set<Item> dishes = new HashSet<>();
         for (int slot = 0; slot < DISHES; slot++) {
             if (KitchenItems.isMeal(items.get(slot))) dishes.add(items.get(slot).getItem());

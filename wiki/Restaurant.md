@@ -29,6 +29,9 @@ else can only buy. A counter without an owner belongs to the next player who ope
 On a server that turned owner tracking off (`automation.track_owner`), counters have no owner. Then everybody can manage
 every counter and take what is in it, so shops do not work there.
 
+With the [NeroLink app](Link-Module.md) you can see your counters on your phone: the dishes left, what you sold and the
+emeralds in the till. Prices and dishes are changed at the counter.
+
 ## Player customers
 
 Other players open the counter and click a meal to buy one.

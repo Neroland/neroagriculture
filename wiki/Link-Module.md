@@ -9,7 +9,7 @@ show and what it can do into Core's registry; the separate **NeroLink** bridge m
 to a client. With no bridge installed, this whole feature costs one registry entry and nothing else.
 
 - **Module id:** `neroagriculture`
-- **Schema version:** `1`
+- **Schema version:** `2` (2 added `restaurants`)
 - **Config:** `link.module_enabled` (default `true`)
 
 ## What a client can see
@@ -20,6 +20,7 @@ to a client. With no bridge installed, this whole feature costs one registry ent
 | `machines` | Your Fragment Extractor / Infuser / Seed Synthesizer / Seed Research Bench (kind, state, progress), your Auto Planter / Harvester / Fertiliser Applicator (mode, power), and your Terraforming Controllers (stage, progress, radius). |
 | `greenhouse` | The greenhouses that **enclose your grow beds**: seal state, volume, crop count, oxygen, power and nutrient, and where the leak is when one is breached. |
 | `fragments` | Your progress up the Cosmic-ascent ladder — Territe → Forgite → Orbite → Colonite → Voidite. Per tier: how many catalog materials you have discovered out of how many exist, and whether that tier's gate is open. |
+| `restaurants` | Your [Serving Counters](Restaurant.md): the dishes on each (item, name, count), the price and whether this server has credits, dishes sold in total, guests today and the most a day, how many different meals there are and what a guest pays for that, and the emeralds in the till. Never who bought anything: the counter does not know. |
 
 ## What a client can do
 
@@ -28,7 +29,7 @@ to a client. With no bridge installed, this whole feature costs one registry ent
 | `acknowledge_alert` | Marks one of your own NeroAgriculture alerts read in Core's alert store. | Yes |
 
 **That is the entire write surface, and deliberately so.** Everything else a phone might want to do to a
-farm — plant, harvest, fertilise, start or cancel a terraforming project, move items between slots —
+farm — plant, harvest, fertilise, start or cancel a terraforming project, move items between slots, set a price —
 either creates items, consumes items, or changes the world. A farm is an item factory: every write worth
 having is a write that produces or spends something, which is exactly the kind of action that should
 require being in the world. No action in this module can plant, harvest, or alter anybody's crops,
