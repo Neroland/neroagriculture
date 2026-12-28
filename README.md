@@ -2,7 +2,7 @@
 
 > Part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
 
-**Status:** in development — version `0.20.0`, built around the **resource-seed economy**.
+**Status:** in development — version `0.21.0`, built around the **resource-seed economy**.
 Progression runs on the standalone Cosmic-ascent fragment ladder — Territe → Forgite →
 Orbite → Colonite → Voidite — with the Fragment Extractor, Fragment Infuser, Seed Synthesizer and
 Seed Research Bench driving the datapack-driven resource-fragment conversion chain, plus grow beds,

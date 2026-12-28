@@ -14,6 +14,7 @@ z-fight, leave the block's shape or have a uv outside 0..16.
 Outputs (under common/src/main/resources/assets/neroagriculture):
   textures/block/*.png, textures/item/*.png, textures/mob_effect/well_fed.png
   models/block/*.json, models/item/*.json, blockstates/*.json, items/*.json
+Block textures are finished and marked by tools/neroland_style.py as they are written.
 
 Usage:  python3 tools/gen_kitchen_art.py [--check]
         --check writes nothing and fails when a file is missing or differs from what would be written.
@@ -29,6 +30,8 @@ import random
 import sys
 
 from PIL import Image
+
+import neroland_style
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "neroagriculture")
@@ -1855,17 +1858,25 @@ def main():
         path = os.path.join(RES, *rel.split("/"))
         content = files[rel]
         if isinstance(content, Tex):
+            # Block textures get the shared Neroland block finish; compare against the finished picture.
+            block = rel.startswith("textures/block/")
+            name = os.path.splitext(os.path.basename(rel))[0]
+            want = neroland_style.finish(content.im, name, NS) if block else content.im
             same = False
             if os.path.exists(path):
                 with Image.open(path) as old:
+                    marked = neroland_style.is_finished(old) or not block
                     old = old.convert("RGBA")
-                    same = old.size == content.im.size and old.tobytes() == content.im.tobytes()
+                    same = marked and old.size == want.size and old.tobytes() == want.tobytes()
             if same:
                 continue
             if check:
                 drift.append(rel)
                 continue
             os.makedirs(os.path.dirname(path), exist_ok=True)
+            if block:
+                neroland_style.save_block(content.im, path)
+                continue
             buf = io.BytesIO()
             content.im.save(buf, "PNG", optimize=False)
             with open(path, "wb") as fh:
