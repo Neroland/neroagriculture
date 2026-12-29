@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-28
+
+### Changed
+
+- Block textures have new, slightly brighter shading. Every block keeps its own colours.
+- The small lights on machines now glow green, NeroAgriculture's own colour, instead of cyan. Nothing else about a block changes.
+- Crops, greenhouse glass and greenhouse doors are unchanged.
+- For contributors: block textures are finished by `tools/neroland_style.py` (`--check`).
+
+### Fixed
+
+- For contributors: a full run of `tools/gen_textures.py` works again. It paints the resource fragment, no longer adds two
+  unused Field Generator textures, and leaves the finished seed and fragment icons alone when it only fills gaps.
+
 ## [0.20.0] - 2026-12-28
 
 ### Added

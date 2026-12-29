@@ -53,6 +53,8 @@ faces have distinct functional glyphs and instrument panels.
   (cf. `../nerotech/tools/gen_textures.py`): a lab-white composite base with a 2px bevel and corner
   rivets, recessed screens, green status LEDs, and a per-name deterministic seed so a re-run is
   byte-stable.
+- `tools/neroland_style.py` finishes every block texture as a generator writes it: slightly brighter shading in the block's own colours. Crops, greenhouse glass and greenhouse doors are left as drawn.
+  `--check` lists any block texture that is not finished; run it without arguments to finish hand-made ones.
 - Run `python3 tools/gen_textures.py --refresh-panels` to repaint only machine side and grow-bed side
   and top textures, without changing models or blockstates. The general generator also writes model
   and blockstate JSON, including hand-maintained files; review its effects before running it.

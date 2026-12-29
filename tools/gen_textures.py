@@ -16,6 +16,8 @@ Outputs (under common/src/main/resources/assets/neroagriculture):
   textures/block/*.png, textures/item/*.png, textures/gui/*.png
   models/block/*.json, models/item/*.json, blockstates/*.json
 
+Block textures are finished and marked by tools/neroland_style.py as they are written.
+
 Usage:  python3 tools/gen_textures.py [--force | --refresh-panels]
 Deps:   Pillow
 """
@@ -28,6 +30,8 @@ import random
 import sys
 
 from PIL import Image
+
+from neroland_style import save_block
 
 # ---------------- paths ----------------
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -216,6 +220,10 @@ def vglow(px, x, y0, y1, ramp):
         px[x, y] = ramp[idx]
 
 
+# Items the game tints by material: written as neutral greys.
+TINTED_ITEMS = {"resource_seed", "resource_fragment"}
+
+
 def save_tex(img, folder, name):
     if PANELS_ONLY and (folder != "block" or not (
             name.endswith("_side") or ("_grow_bed_" in name and name.endswith("_top")))):
@@ -226,16 +234,18 @@ def save_tex(img, folder, name):
     if os.path.exists(path) and not (FORCE or (PANELS_ONLY and folder == "block")):
         print("skip", os.path.relpath(path, ROOT))
         return
-    img.save(path)
+    if folder == "block":
+        save_block(img, path)  # the shared Neroland block finish
+    else:
+        if folder == "item" and name in TINTED_ITEMS:
+            img = greyscale_tint_base(img)
+        img.save(path)
 
 
-
-def greyscale_tint_base(name):
-    """Convert an item texture to neutral luminance (keeping alpha) so the item's custom_model_data
+def greyscale_tint_base(img):
+    """Neutral luminance copy of an item texture (keeping alpha) so the item's custom_model_data
     tint multiplies to the resource's ingot colour cleanly. Used for the component-tinted seed/fragment."""
-    from PIL import Image
-    path = os.path.join(ITEM_TEX, name + ".png")
-    img = Image.open(path).convert("RGBA")
+    img = img.copy()
     px = img.load()
     for y in range(img.height):
         for x in range(img.width):
@@ -246,7 +256,8 @@ def greyscale_tint_base(name):
             lum = int(0.299 * r + 0.587 * g + 0.114 * b)
             lum = min(255, int(lum * 0.6 + 150 * 0.4))
             px[x, y] = (lum, lum, lum, a)
-    img.save(path)
+    return img
+
 
 def write_json(folder, name, obj):
     if PANELS_ONLY:
@@ -467,6 +478,13 @@ def gen_machine(name, kind, accent=G2, top_kind="grid"):
     vglow(px, 4, 9, 27, GREEN_RAMP)
     vglow(px, 27, 9, 27, GREEN_RAMP)
     save_tex(img, "block", name + "_side")
+    if name in SIDE_ONLY:
+        write_json("block_model", name, {
+            "parent": f"{NS}:block/{SIDE_ONLY[name]}",
+            "textures": {"side": f"{NS}:block/{name}_side", "particle": f"{NS}:block/{name}_side"}})
+        block_state_simple(name)
+        item_from_block(name)
+        return
 
     # top — control deck
     img = panel_base(name + "_top")
@@ -1015,6 +1033,27 @@ def gen_lump(name, ramp):
     item_generated(name)
 
 
+def gen_variant_fragment():
+    # resource_fragment — a component-tinted generic fragment mote (neutral green)
+    name = "resource_fragment"
+    img = new_img()
+    px = img.load()
+    for y in range(S):
+        for x in range(S):
+            d = math.hypot(x - 16, y - 16)
+            if d < 8:
+                px[x, y] = mix(G1, G2, 1 - d / 8)
+            elif d < 10:
+                px[x, y] = mix(G0, G1, (10 - d) / 2)
+    for a in range(0, 360, 45):
+        x = 16 + int(9 * math.cos(math.radians(a)))
+        y = 16 + int(9 * math.sin(math.radians(a)))
+        px[x, y] = G4
+    px[16, 16] = G4
+    save_tex(img, "item", name)
+    item_generated(name)
+
+
 # The Speed and Efficiency Modules are Neroland Core's (nerolandcore:*_module) and are painted there.
 
 
@@ -1090,6 +1129,8 @@ MACHINES = [
     ("crop_tower_controller", "tower", G2, "grid"),
     ("terraforming_controller", "globe", TIER["colonite"], "grid"),
 ]
+# Machines that borrow another machine's model, top and bottom and only have a side of their own.
+SIDE_ONLY = {"field_generator": "biofuel_converter"}
 BEDS = [("territe_grow_bed", "territe"), ("forgite_grow_bed", "forgite"),
         ("orbite_grow_bed", "orbite"), ("colonite_grow_bed", "colonite"),
         ("voidite_grow_bed", "voidite")]
@@ -1147,8 +1188,6 @@ def main():
     gen_lump("biomass", [G0, G1, mix(G1, SOIL[0], 0.5)])
     gen_lump("crop_waste", [SOIL[1], SOIL[0], (96, 92, 60, 255)])
 
-    greyscale_tint_base("resource_seed")
-    greyscale_tint_base("resource_fragment")
     gen_gui()
 
     # ---- coverage ----
