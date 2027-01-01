@@ -13,8 +13,9 @@ atmosphere — so it is safe, reversible, and can never corrupt a save.
 The project advances through staged transitions (Seeded → Growing → Stabilising → Complete) at a
 rate-limited pace, spending NF and Nutrient as it goes. Right-click the controller with an empty hand to
 read its stage and progress. Once **Complete**, the bounded region around the controller becomes habitable
-in Agriculture's environment model: crops that previously needed a sealed [greenhouse](Greenhouse-Construction.md)
-can now grow open-air there. Optional [drone assistance](Automation.md), if a provider is installed, can
+in Agriculture's environment model: crops below Orbite tier that needed a sealed [greenhouse](Greenhouse-Construction.md)
+there can now grow in the open air. By default, crops of Orbite tier and higher need a sealed greenhouse
+everywhere, also in the Overworld and on terraformed land. Optional [drone assistance](Automation.md), if a provider is installed, can
 speed the work within bounded limits.
 
 ## Rolling back
