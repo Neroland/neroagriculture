@@ -1,13 +1,17 @@
 package za.co.neroland.neroagriculture.fabric;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
+import za.co.neroland.neroagriculture.fluid.StandardFluidView;
 import za.co.neroland.neroagriculture.registry.ModBlockEntities;
+import za.co.neroland.nerolandcore.fluid.GatedFluidView;
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
 import za.co.neroland.nerolandcore.platform.FabricEnergyLookup;
+import za.co.neroland.nerolandcore.platform.FabricFluidHandlers;
 import za.co.neroland.nerolandcore.platform.FabricFluidLookup;
 
 /**
@@ -23,6 +27,11 @@ public final class FabricCapabilities {
         for (BlockEntityType<? extends AbstractMachineBlockEntity> type : ModBlockEntities.machineTypes()) {
             FabricEnergyLookup.ENERGY.registerForBlockEntity((be, side) -> be.sideConfig().energyView(side), type);
             FabricFluidLookup.FLUID.registerForBlockEntity((be, side) -> be.sideConfig().fluidView(side), type);
+            // The same tank on Fabric's own fluid storage, for the pipes of other mods.
+            FluidStorage.SIDED.registerForBlockEntity((be, side) -> {
+                GatedFluidView view = StandardFluidView.of(be.sideConfig(), side);
+                return view == null ? null : FabricFluidHandlers.asFluidStorage(view);
+            }, type);
             ItemStorage.SIDED.registerForBlockEntity((be, side) ->
                     be instanceof WorldlyContainer container ? ContainerStorage.of(container, side) : null, type);
         }

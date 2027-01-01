@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fluid pipes from other mods can now fill Grow Beds and the controllers with Nutrient, and empty the Bioreactor and the
+  Biofuel Converter.
 - Crashes that another mod caused while the game starts are no longer reported as NeroAgriculture's.
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
 
