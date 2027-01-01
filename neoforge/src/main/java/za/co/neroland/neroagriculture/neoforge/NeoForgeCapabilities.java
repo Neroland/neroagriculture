@@ -11,9 +11,12 @@ import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 //?}
 
+import za.co.neroland.neroagriculture.fluid.StandardFluidView;
 import za.co.neroland.neroagriculture.registry.ModBlockEntities;
+import za.co.neroland.nerolandcore.fluid.GatedFluidView;
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
 import za.co.neroland.nerolandcore.platform.NeoForgeEnergyLookup;
+import za.co.neroland.nerolandcore.platform.NeoForgeFluidHandlers;
 import za.co.neroland.nerolandcore.platform.NeoForgeFluidLookup;
 
 /**
@@ -34,13 +37,22 @@ public final class NeoForgeCapabilities {
             event.registerBlockEntity(NeoForgeFluidLookup.FLUID, type,
                     (be, side) -> be.sideConfig().fluidView(side));
             //? if >=1.21.9 {
+            // The same tank on NeoForge's own fluid storage, for the pipes of other mods.
+            event.registerBlockEntity(Capabilities.Fluid.BLOCK, type, (be, side) -> {
+                GatedFluidView view = StandardFluidView.of(be.sideConfig(), side);
+                return view == null ? null : NeoForgeFluidHandlers.asResourceHandler(view);
+            });
             event.registerBlockEntity(Capabilities.Item.BLOCK, type, (be, side) -> {
                 if (!(be instanceof WorldlyContainer container)) return null;
                 return side == null ? VanillaContainerWrapper.of(container)
                         : new WorldlyContainerWrapper(container, side);
             });
             //?} else {
-            /*// Before 1.21.9 NeoForge has no transfer API: the item surface is IItemHandler.
+            /*// Before 1.21.9 NeoForge has no transfer API: the surfaces are IFluidHandler and IItemHandler.
+            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> {
+                GatedFluidView view = StandardFluidView.of(be.sideConfig(), side);
+                return view == null ? null : NeoForgeFluidHandlers.asResourceHandler(view);
+            });
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> {
                 if (!(be instanceof WorldlyContainer container)) return null;
                 return side == null ? new net.neoforged.neoforge.items.wrapper.InvWrapper(container)
@@ -71,6 +83,7 @@ import net.neoforged.neoforge.common.capabilities.Capability;
 import net.neoforged.neoforge.common.capabilities.ICapabilityProvider;
 import net.neoforged.neoforge.common.util.LazyOptional;
 import net.neoforged.neoforge.event.AttachCapabilitiesEvent;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
@@ -78,10 +91,13 @@ import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.neroagriculture.NeroAgricultureCommon;
+import za.co.neroland.neroagriculture.fluid.StandardFluidView;
 import za.co.neroland.nerolandcore.energy.NeroEnergyStorage;
+import za.co.neroland.nerolandcore.fluid.GatedFluidView;
 import za.co.neroland.nerolandcore.fluid.NeroFluidStorage;
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
 import za.co.neroland.nerolandcore.platform.NeoForgeEnergyLookup;
+import za.co.neroland.nerolandcore.platform.NeoForgeFluidHandlers;
 import za.co.neroland.nerolandcore.platform.NeoForgeFluidLookup;
 
 // NeoForge 20.2 capability exposure (Forge-style attach, before the 20.3 capability rework) for EVERY NeroAgriculture machine (energy/fluid when the machine has that
@@ -196,9 +212,12 @@ public final class NeoForgeCapabilities {
         private final AbstractMachineBlockEntity machine;
         private final LazyOptional<NeroEnergyStorage> unsidedEnergy;
         private final LazyOptional<NeroFluidStorage> unsidedFluid;
+        // Made when first asked for: the machine has no side configuration yet while capabilities are attached.
+        @Nullable private LazyOptional<IFluidHandler> unsidedStandardFluid;
         private final LazyOptional<IItemHandler> unsided;
         private final EnumMap<Direction, LazyOptional<NeroEnergyStorage>> sidedEnergy = new EnumMap<>(Direction.class);
         private final EnumMap<Direction, LazyOptional<NeroFluidStorage>> sidedFluid = new EnumMap<>(Direction.class);
+        private final EnumMap<Direction, LazyOptional<IFluidHandler>> sidedStandardFluid = new EnumMap<>(Direction.class);
         private final EnumMap<Direction, LazyOptional<IItemHandler>> sided = new EnumMap<>(Direction.class);
 
         MachineCaps(AbstractMachineBlockEntity machine) {
@@ -207,6 +226,12 @@ public final class NeoForgeCapabilities {
             this.unsidedFluid = LazyOptional.of(() -> new SideFluidView(machine, null));
             this.unsided = machine instanceof WorldlyContainer container
                     ? LazyOptional.of(() -> new InvWrapper(container)) : LazyOptional.empty();
+        }
+
+        // The tank on NeoForge's own fluid storage, for the pipes of other mods. Its faces are asked on every transfer.
+        private LazyOptional<IFluidHandler> standardFluid(@Nullable Direction side) {
+            GatedFluidView view = StandardFluidView.of(machine.sideConfig(), side);
+            return view == null ? LazyOptional.empty() : LazyOptional.of(() -> NeoForgeFluidHandlers.asResourceHandler(view));
         }
 
         @Override public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
@@ -220,6 +245,12 @@ public final class NeoForgeCapabilities {
                 return (side == null ? unsidedFluid : sidedFluid.computeIfAbsent(side,
                         direction -> LazyOptional.of(() -> new SideFluidView(machine, direction)))).cast();
             }
+            if (capability == net.neoforged.neoforge.common.capabilities.Capabilities.FLUID_HANDLER) {
+                if (!hasFluidChannel(machine)) return LazyOptional.empty();
+                if (side == null && unsidedStandardFluid == null) unsidedStandardFluid = standardFluid(null);
+                return (side == null ? unsidedStandardFluid
+                        : sidedStandardFluid.computeIfAbsent(side, this::standardFluid)).cast();
+            }
             if (capability == net.neoforged.neoforge.common.capabilities.Capabilities.ITEM_HANDLER
                     && machine instanceof WorldlyContainer container) {
                 return (side == null ? unsided : sided.computeIfAbsent(side,
@@ -231,9 +262,11 @@ public final class NeoForgeCapabilities {
         void invalidate() {
             unsidedEnergy.invalidate();
             unsidedFluid.invalidate();
+            if (unsidedStandardFluid != null) unsidedStandardFluid.invalidate();
             unsided.invalidate();
             sidedEnergy.values().forEach(LazyOptional::invalidate);
             sidedFluid.values().forEach(LazyOptional::invalidate);
+            sidedStandardFluid.values().forEach(LazyOptional::invalidate);
             sided.values().forEach(LazyOptional::invalidate);
         }
     }

@@ -22,6 +22,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.economy.Business;
+import za.co.neroland.nerolandcore.economy.Businesses;
 import za.co.neroland.nerolandcore.economy.CoreCurrencies;
 import za.co.neroland.nerolandcore.economy.CurrencyApi;
 import za.co.neroland.nerolandcore.protection.ClaimChecks;
@@ -30,6 +32,7 @@ import za.co.neroland.neroagriculture.automation.AutomationOwner;
 import za.co.neroland.neroagriculture.automation.ErasedOwners;
 import za.co.neroland.neroagriculture.config.AgricultureConfig;
 import za.co.neroland.neroagriculture.menu.GaugeData;
+import za.co.neroland.neroagriculture.network.AgricultureNetwork;
 import za.co.neroland.neroagriculture.progression.AgricultureMilestones;
 import za.co.neroland.neroagriculture.registry.ModBlockEntities;
 
@@ -56,6 +59,8 @@ public final class ServingCounterBlockEntity extends KitchenStorageBlockEntity i
     @Nullable private UUID owner;
     /** When the owner took the counter over, so that an earlier erasure does not take it away again. */
     private long ownedSince;
+    /** The company the owner lets their customers pay, or null when they keep the money themselves. */
+    @Nullable private UUID company;
     /** For show: gives its dishes away, belongs to nobody and counts nothing. */
     private boolean exhibit;
     private int price = DEFAULT_PRICE;
@@ -82,6 +87,7 @@ public final class ServingCounterBlockEntity extends KitchenStorageBlockEntity i
     public void setOwner(@Nullable UUID owner) {
         this.owner = AutomationOwner.trackingEnabled() ? owner : null;
         ownedSince = this.owner == null ? 0L : System.currentTimeMillis();
+        company = null;
         setChanged();
     }
 
@@ -104,8 +110,36 @@ public final class ServingCounterBlockEntity extends KitchenStorageBlockEntity i
         return player.getUUID().equals(owner);
     }
 
+    /** Whether this player may say who gets the money: only the owner, and only where there are companies. */
+    private boolean choosesPayee(Player player) {
+        return owner != null && owner.equals(player.getUUID()) && Businesses.available();
+    }
+
+    /** The owner's own account, then each of their companies in turn. */
+    boolean nextPayee(ServerPlayer player) {
+        if (!choosesPayee(player)) return false;
+        setCompany(Businesses.next(owner, company));
+        return true;
+    }
+
+    /** Whom a customer pays: the company the owner chose while they belong to it, and the owner otherwise. */
+    @Nullable UUID payee() { return owner == null ? null : Businesses.payee(owner, company); }
+
+    void setCompany(@Nullable UUID account) {
+        company = account;
+        setChanged();
+    }
+
+    /** What the owner's screen says about the money; empty for everybody else, who is never told. */
+    @Nullable CounterPayeePayload payeeFor(int menuId, Player player) {
+        return choosesPayee(player)
+                ? new CounterPayeePayload(menuId, Businesses.chosen(owner, company).map(Business::name).orElse("")) : null;
+    }
+
     @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         boolean manage = manages(player);
+        CounterPayeePayload payee = manage ? payeeFor(id, player) : null;
+        if (payee != null && player instanceof ServerPlayer viewer) AgricultureNetwork.sendToPlayer(viewer, payee);
         ContainerData data = GaugeData.withRaw(new ContainerData() {
             @Override public int get(int index) {
                 return index == 0 ? (manage ? FLAG_MANAGE : 0) | (CurrencyApi.hasRealProvider() ? FLAG_CREDITS : 0)
@@ -133,8 +167,8 @@ public final class ServingCounterBlockEntity extends KitchenStorageBlockEntity i
         if (seenPrice != asked || owner == null && !exhibit) return Sale.CLOSED;
         if (slot < 0 || slot >= DISHES || items.get(slot).isEmpty()) return Sale.GONE;
         if (asked > 0 && CurrencyApi.hasRealProvider() && !buyer.getUUID().equals(owner)
-                && !CurrencyApi.transfer(buyer.getUUID(), owner, CoreCurrencies.CREDITS, asked,
-                        NeroAgricultureCommon.MOD_ID, "restaurant_meal")) {
+                && !CurrencyApi.transfer(buyer.getUUID(), payee(),
+                        CoreCurrencies.CREDITS, asked, NeroAgricultureCommon.MOD_ID, "restaurant_meal")) {
             return Sale.TOO_POOR;
         }
         ItemStack dish = items.get(slot).split(1);
@@ -230,7 +264,10 @@ public final class ServingCounterBlockEntity extends KitchenStorageBlockEntity i
 
     @Override protected void saveMore(ValueOutput output) {
         AutomationOwner.save(output, owner);
-        if (owner != null) output.putLong("OwnedSince", ownedSince);
+        if (owner != null) {
+            output.putLong("OwnedSince", ownedSince);
+            if (company != null) output.putString("Company", company.toString());
+        }
         if (exhibit) output.putBoolean("Exhibit", true);
         output.putInt("Price", price);
         output.putLong("Sold", sold);
@@ -241,11 +278,20 @@ public final class ServingCounterBlockEntity extends KitchenStorageBlockEntity i
     @Override protected void loadMore(ValueInput input) {
         owner = AutomationOwner.load(input);
         ownedSince = input.getLongOr("OwnedSince", 0L);
+        company = owner == null ? null : account(input.getStringOr("Company", ""));
         exhibit = input.getBooleanOr("Exhibit", false);
         price = Math.max(0, input.getIntOr("Price", DEFAULT_PRICE));
         sold = Math.max(0L, input.getLongOr("Sold", 0L));
         guestDay = input.getLongOr("GuestDay", 0L);
         guestsToday = Math.max(0, input.getIntOr("GuestsToday", 0));
+    }
+
+    private static @Nullable UUID account(String text) {
+        try {
+            return text.isEmpty() ? null : UUID.fromString(text);
+        } catch (IllegalArgumentException broken) {
+            return null;
+        }
     }
 
     @Override public void setRemoved() { AutomationOwner.untrack(this); super.setRemoved(); }
@@ -254,6 +300,7 @@ public final class ServingCounterBlockEntity extends KitchenStorageBlockEntity i
         AutomationOwner.track(this);
         if (owner != null && level instanceof ServerLevel server) {
             owner = ErasedOwners.filter(owner, ownedSince, server.getServer());
+            if (owner == null) company = null;
         }
     }
 }

@@ -66,7 +66,8 @@ There are three ways. The first needs no pipes at all.
 
 A Universal Duct carries items and fluid on the same line. Nothing carries power except an Energy Cable,
 so a powered bed needs a cable (or a battery or generator touching it) as well as its Nutrient line.
-Other mods' fluid pipes work too if they connect to standard fluid storage on your loader.
+Other mods' fluid pipes work too if they connect to standard fluid storage on your loader. They follow the
+machine's own side settings, and a bed or controller accepts only Nutrient from them.
 
 Each duct face has a mode you set with a **Configurator**: right-click a face to cycle it through
 Disabled, Input (pull from the block), Output (push to the block) and IO (both, the default). The

@@ -12,6 +12,9 @@ When holding a seed, use the top to plant by hand or use a side to open the scre
 | Colonite | Colonite and below | NF plus nutrient solution |
 | Voidite | Voidite and below | NF plus nutrient solution |
 
+A bed never needs a greenhouse by itself. The crop in it does, by default from Orbite tier up: see
+[Growth Conditions](Growth-Conditions.md).
+
 Nutrient solution comes from the **Bioreactor**. Place a bed against it, pipe it in through any face
 (the bottom included), or use a Nutrient Bucket on the bed to tip in 1,000 mB. See
 [Nutrient Fluid](Nutrient-Fluid.md), which also says which pipe carries what.

@@ -11,6 +11,7 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
@@ -18,10 +19,13 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.neroagriculture.NeroAgricultureCommon;
+import za.co.neroland.neroagriculture.fluid.StandardFluidView;
 import za.co.neroland.nerolandcore.energy.NeroEnergyStorage;
+import za.co.neroland.nerolandcore.fluid.GatedFluidView;
 import za.co.neroland.nerolandcore.fluid.NeroFluidStorage;
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
 import za.co.neroland.nerolandcore.platform.ForgeEnergyLookup;
+import za.co.neroland.nerolandcore.platform.ForgeFluidHandlers;
 import za.co.neroland.nerolandcore.platform.ForgeFluidLookup;
 
 /**
@@ -146,9 +150,12 @@ public final class ForgeCapabilities {
         private final AbstractMachineBlockEntity machine;
         private final LazyOptional<NeroEnergyStorage> unsidedEnergy;
         private final LazyOptional<NeroFluidStorage> unsidedFluid;
+        // Made when first asked for: the machine has no side configuration yet while capabilities are attached.
+        @Nullable private LazyOptional<IFluidHandler> unsidedStandardFluid;
         private final LazyOptional<IItemHandler> unsided;
         private final EnumMap<Direction, LazyOptional<NeroEnergyStorage>> sidedEnergy = new EnumMap<>(Direction.class);
         private final EnumMap<Direction, LazyOptional<NeroFluidStorage>> sidedFluid = new EnumMap<>(Direction.class);
+        private final EnumMap<Direction, LazyOptional<IFluidHandler>> sidedStandardFluid = new EnumMap<>(Direction.class);
         private final EnumMap<Direction, LazyOptional<IItemHandler>> sided = new EnumMap<>(Direction.class);
 
         MachineCaps(AbstractMachineBlockEntity machine) {
@@ -157,6 +164,12 @@ public final class ForgeCapabilities {
             this.unsidedFluid = LazyOptional.of(() -> new SideFluidView(machine, null));
             this.unsided = machine instanceof WorldlyContainer container
                     ? LazyOptional.of(() -> new InvWrapper(container)) : LazyOptional.empty();
+        }
+
+        // The tank on Forge's own fluid storage, for the pipes of other mods. Its faces are asked on every transfer.
+        private LazyOptional<IFluidHandler> standardFluid(@Nullable Direction side) {
+            GatedFluidView view = StandardFluidView.of(machine.sideConfig(), side);
+            return view == null ? LazyOptional.empty() : LazyOptional.of(() -> ForgeFluidHandlers.asFluidHandler(view));
         }
 
         @Override public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
@@ -170,6 +183,12 @@ public final class ForgeCapabilities {
                 return (side == null ? unsidedFluid : sidedFluid.computeIfAbsent(side,
                         direction -> LazyOptional.of(() -> new SideFluidView(machine, direction)))).cast();
             }
+            if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER) {
+                if (!hasFluidChannel(machine)) return LazyOptional.empty();
+                if (side == null && unsidedStandardFluid == null) unsidedStandardFluid = standardFluid(null);
+                return (side == null ? unsidedStandardFluid
+                        : sidedStandardFluid.computeIfAbsent(side, this::standardFluid)).cast();
+            }
             if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER
                     && machine instanceof WorldlyContainer container) {
                 return (side == null ? unsided : sided.computeIfAbsent(side,
@@ -181,9 +200,11 @@ public final class ForgeCapabilities {
         void invalidate() {
             unsidedEnergy.invalidate();
             unsidedFluid.invalidate();
+            if (unsidedStandardFluid != null) unsidedStandardFluid.invalidate();
             unsided.invalidate();
             sidedEnergy.values().forEach(LazyOptional::invalidate);
             sidedFluid.values().forEach(LazyOptional::invalidate);
+            sidedStandardFluid.values().forEach(LazyOptional::invalidate);
             sided.values().forEach(LazyOptional::invalidate);
         }
     }

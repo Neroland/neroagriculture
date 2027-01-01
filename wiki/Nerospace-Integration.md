@@ -76,7 +76,9 @@ environment like this:
 | Terraforming stage 1 or higher | Temperate — the biome has been rewritten and the chunk is breathable |
 
 The practical effect: a dead planet needs a sealed greenhouse, and a **terraformed** one does not. That
-is the whole payoff of the late arc — open-sky farming on a world that used to kill you.
+is the whole payoff of the late arc — open-sky farming on a world that used to kill you. This is true for
+crops below Orbite tier. By default, crops of Orbite tier and higher need a sealed greenhouse everywhere,
+also in the Overworld and on terraformed land.
 
 **What we tell Nerospace.** A formed, powered greenhouse publishes its oxygen production into
 Nerospace's atmosphere model as a bounded contribution around the controller (16 blocks, refreshed

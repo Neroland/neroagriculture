@@ -25,7 +25,9 @@ to the stove; the tending file (``nerocolonies/tending/mess_hall.json``) has an 
 carrots and beetroots, bring the generator coal and carry the Field Stew to storage. The generator is no colony
 power source, so the hall also takes shared colony power, which lets the stove cook without pausing. Those two
 machines are the only NeroAgriculture blocks with a block entity here. Never a Serving Counter (it has an owner),
-a Pantry (nothing would fill it) or a Crew Feast (it gets eaten). Its two files are written by this script too.
+a Pantry (nothing would fill it) or a Crew Feast (it gets eaten). Two making files (``nerocolonies/making/``,
+NeroColonies 2.0.0+) say what players can order from its Cooks: ``mess_hall.json`` by hand on every level, and
+``mess_hall_stove.json`` the dishes of the Galley Stove from level II. All its files are written by this script too.
 
 The rules checked (``check``): the mod-building purity rule NeroColonies applies (only ``neroagriculture:``,
 ``nerolandcore:`` and ``nerocolonies:`` blocks plus air, only those namespaces as materials, at least one
@@ -37,7 +39,8 @@ upgrades never shrink; the fitted cells of a level (stations, planters, racks, c
 the same plot cell, in the same state, in every higher level (an upgrade never replaces a block entity); a bill
 that rises per level; each chain's own stages, category, roles and unlocks; display names in ``en_us``; for the
 Seed Nursery a Farm Station on every level and more planters per level; for the Mess Hall a generator touching
-the stove, more Prep Counters per level and a tending file that fits. ``--check`` also fails on drift.
+the stove, more Prep Counters per level, a tending file that fits and orders whose recipes are the real ones.
+``--check`` also fails on drift.
 
 Coordinates: x runs west -> east, z runs north -> south, y up. The FRONT is the +Z (south) side, where the
 entrance is. Layer 0 is the floor. The plot of a chain is its top level's footprint; a lower level stands
@@ -55,6 +58,11 @@ OUT_DIR = os.path.join(RES, "data", "neroagriculture", "nerocolonies", "blueprin
 CROPS_FILE = os.path.join(RES, "data", "neroagriculture", "nerocolonies", "crops", "seed_nursery.json")
 TENDING_FILE = os.path.join(RES, "data", "neroagriculture", "nerocolonies", "tending", "mess_hall.json")
 MORALE_FILE = os.path.join(RES, "data", "neroagriculture", "nerocolonies", "morale", "mess_hall.json")
+MAKING_DIR = os.path.join(RES, "data", "neroagriculture", "nerocolonies", "making")
+HAND_FILE = os.path.join(MAKING_DIR, "mess_hall.json")
+STOVE_FILE = os.path.join(MAKING_DIR, "mess_hall_stove.json")
+MEALS = os.path.join(RES, "data", "neroagriculture", "neroagriculture", "meals")
+RECIPES = os.path.join(RES, "data", "neroagriculture", "recipe")
 LANG = os.path.join(RES, "assets", "neroagriculture", "lang", "en_us.json")
 BLOCKSTATES = os.path.join(RES, "assets", "neroagriculture", "blockstates")
 ITEMS = os.path.join(RES, "assets", "neroagriculture", "items")
@@ -765,6 +773,58 @@ def morale_text():
     return "\n".join(lines + ["  ]", "}"]) + "\n"
 
 
+# What the Cooks make by hand. Bread, steaks and baked potatoes are there for the Crew Feast.
+CRAFTS = (na("ration_wrap"), na("cookbook"), "minecraft:bread")
+SMELTS = ("minecraft:cooked_beef", "minecraft:baked_potato")
+# The stove's dishes that need only ordinary goods. The others take engineered or alien crops, which are told apart by
+# the species on the item, and a making file can name an item only.
+DISHES = ("field_stew", "harvest_pie", "mushroom_risotto", "crew_feast")
+STOVE_ENERGY = 12              # kitchen.energy_per_tick, the default
+
+
+def dish_run(dish):
+    """One batch on the stove, read from the dish's own file: its ingredients, servings and time."""
+    with open(os.path.join(MEALS, dish + ".json"), encoding="utf-8") as f:
+        meal = json.load(f)
+    return {"inputs": [{"item": line["item"], "count": line.get("count", 1)} for line in meal["ingredients"]],
+            "output": {"item": meal["result"], "count": meal["serves"]}, "energy": meal["time"] * STOVE_ENERGY}
+
+
+def making_text(levels, lists):
+    lines = ["{", '  "buildings": %s,' % json.dumps(["%s:%s" % (OWN, MESS_HALL.bid(level)) for level in levels]),
+             '  "trade": "nerocolonies:cook",']
+    for i, (key, values) in enumerate(lists):
+        lines.append("  %s: [" % json.dumps(key))
+        lines.extend("    %s%s" % (json.dumps(v), "," if n < len(values) - 1 else "") for n, v in enumerate(values))
+        lines.append("  ]" + ("," if i < len(lists) - 1 else ""))
+    return "\n".join(lines + ["}"]) + "\n"
+
+
+def check_making(docs):
+    """Every level named for the stove has one, and everything of this mod that is crafted has a recipe and an item."""
+    problems = []
+    for level in LEVELS:
+        if bool(count(docs[MESS_HALL.bid(level)], {STOVE})) != (level >= 2):
+            problems.append("mess_hall_stove.json does not name exactly the levels with a stove")
+    for item in CRAFTS:
+        name = item.split(":", 1)[1]
+        if not item.startswith(OWN + ":"):
+            continue
+        path = os.path.join(RECIPES, name + ".json")
+        if not os.path.exists(path):
+            problems.append("making: %s has no recipe" % item)
+            continue
+        with open(path, encoding="utf-8") as f:
+            recipe = json.load(f)
+        if not recipe["type"].startswith("minecraft:crafting_") or recipe["result"]["id"] != item:
+            problems.append("making: %s is not crafted" % item)
+    for dish in DISHES:
+        name = dish_run(dish)["output"]["item"].split(":", 1)[1]
+        if not os.path.exists(os.path.join(ITEMS, name + ".json")):
+            problems.append("making: dish %s has no item" % dish)
+    return problems
+
+
 def build():
     docs = {}
     for chain in CHAINS:
@@ -782,6 +842,9 @@ def main(argv):
     texts = {os.path.join(OUT_DIR, bid + ".json"): dumps(doc) for bid, doc in docs.items()}
     texts[TENDING_FILE] = tending_text()
     texts[MORALE_FILE] = morale_text()
+    texts[HAND_FILE] = making_text(LEVELS, [("crafts", CRAFTS), ("smelts", SMELTS)])
+    texts[STOVE_FILE] = making_text([level for level in LEVELS if level >= 2],
+                                    [("makes", [dish_run(dish) for dish in DISHES])])
     drift = 0
     if check_only:
         for path, text in sorted(texts.items()):
@@ -802,7 +865,7 @@ def main(argv):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(text)
-        print("wrote %d blueprints, a tending file and a morale file" % len(docs))
+        print("wrote %d blueprints, a tending file, a morale file and two making files" % len(docs))
     for path in texts:
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
@@ -822,7 +885,7 @@ def main(argv):
             print("ERROR %s: %s" % (bid, p))
             failed += 1
     chain_problems = [p for chain in CHAINS for p in check_chain(chain, docs)]
-    for p in chain_problems + check_nursery(docs) + check_crops(docs) + check_mess_hall(docs):
+    for p in chain_problems + check_nursery(docs) + check_crops(docs) + check_mess_hall(docs) + check_making(docs):
         print("ERROR %s" % p)
         failed += 1
     print("%d blueprints, %d problems" % (len(docs), failed))
