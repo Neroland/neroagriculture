@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A company can run your restaurant.** If you belong to a company, for example one from NeroEconomy, a strip above your
   Serving Counter's screen says who players pay. Click it to choose yourself or one of your companies. If the company closes
   or you leave it, the counter pays you again.
+- **Order meals from your colony.** With NeroColonies 2.0.0 or later, a colony with a Mess Hall takes orders for Ration
+  Wraps, Cookbooks, Bread, Steaks and Baked Potatoes. From level II its Cooks also make Field Stew, Harvest Pie, Mushroom
+  Risotto and the Crew Feast, with the normal recipes and the colony's shared power.
 
 ### Changed
 
@@ -23,7 +26,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Crashes that another mod caused while the game starts are no longer reported as NeroAgriculture's.
-
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
 
 ## [0.21.0] - 2026-12-28

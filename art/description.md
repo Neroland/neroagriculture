@@ -33,7 +33,7 @@ All of these are optional.
 
 - **[Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace)**: grow planet materials such as Cindrite and Glacite on their home worlds, let your greenhouses add oxygen there, and refill your suit a little with the right meal.
 - **[NeroLogistics](https://www.curseforge.com/minecraft/mc-mods/nerologistics)**: move seeds, harvests and nutrients through ducts.
-- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)**: colonies can build a Seed Nursery, where Farmers grow Prospora for you, and a Mess Hall that keeps everyone happy.
+- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)**: colonies can build a Seed Nursery, where Farmers grow Prospora for you, and a Mess Hall that keeps everyone happy and cooks the meals you order.
 - **[NeroEconomy](https://www.curseforge.com/minecraft/mc-mods/neroeconomy)**: other players pay for your meals in credits. Without it, meals are free for them.
 - **[NeroCreatures](https://www.curseforge.com/minecraft/mc-mods/nerocreatures)**: turn creature hides and sinew into crops.
 - **[NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests)**: the Field Ledger chapter guides you from the first generator to a green world.

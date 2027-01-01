@@ -1,0 +1,10 @@
+{
+  "buildings": ["neroagriculture:mess_hall_2", "neroagriculture:mess_hall_3"],
+  "trade": "nerocolonies:cook",
+  "makes": [
+    {"inputs": [{"item": "minecraft:potato", "count": 2}, {"item": "minecraft:carrot", "count": 1}, {"item": "minecraft:beetroot", "count": 1}], "output": {"item": "neroagriculture:field_stew", "count": 4}, "energy": 2880},
+    {"inputs": [{"item": "minecraft:wheat", "count": 3}, {"item": "minecraft:pumpkin", "count": 1}, {"item": "minecraft:egg", "count": 1}], "output": {"item": "neroagriculture:harvest_pie", "count": 4}, "energy": 3600},
+    {"inputs": [{"item": "minecraft:wheat", "count": 2}, {"item": "minecraft:brown_mushroom", "count": 1}, {"item": "minecraft:red_mushroom", "count": 1}], "output": {"item": "neroagriculture:mushroom_risotto", "count": 3}, "energy": 2880},
+    {"inputs": [{"item": "minecraft:cooked_beef", "count": 2}, {"item": "minecraft:baked_potato", "count": 4}, {"item": "minecraft:bread", "count": 3}, {"item": "minecraft:apple", "count": 3}, {"item": "minecraft:pumpkin", "count": 1}, {"item": "minecraft:sweet_berries", "count": 4}], "output": {"item": "neroagriculture:crew_feast", "count": 1}, "energy": 7200}
+  ]
+}

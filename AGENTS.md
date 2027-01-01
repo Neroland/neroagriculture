@@ -27,7 +27,10 @@
 - Version: **0.22.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.42.0). 0.22.0 lets a Serving
   Counter pay a company through Core's `economy/Businesses`: the counter keeps the company's account beside its owner and drops
   it when the owner changes; only the owner is shown it (`kitchen/CounterPayeePayload`). Never log a company's name or put it in
-  the link module. 0.21.0 gives the block
+  the link module. It also adds the Mess
+  Hall's making files (`data/neroagriculture/nerocolonies/making/`, NeroColonies 2.0.0+), written by
+  `tools/gen_colony_blueprints.py`: what players can order from its Cooks. The stove's dishes are read from `meals/*.json`; a
+  dish that takes an engineered or alien species can't be in there, because a making file names an item only. 0.21.0 gives the block
   textures the shared Neroland finish (see "Conventions"). 0.20.0 adds the
   link section `restaurants` (link schema 2; pure `link/RestaurantFormat`, never a buyer). 0.18.0 adds the exhibit in Core's Nero Mods Demo world (`demo/NeroAgricultureDemoModule`, Minecraft 26.3+ only; nothing in it is owned or stored; check it with `./gradlew :fabric:26.4.1:captureDemo`). 0.16.0 adds hover hints on empty upgrade slots (Core `HintedSlot`, `menu/ModuleSlot`). 0.15.0 drops
   the mod's own Speed and Efficiency Modules for Neroland Core's (`nerolandcore:*_module`; machines classify modules
