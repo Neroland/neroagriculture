@@ -21,6 +21,7 @@ public final class ClientStateReset {
         ClientSpeciesCatalog.clear();
         ClientMachineMenuPositions.clear();
         za.co.neroland.neroagriculture.kitchen.ClientMealCatalog.clear();
+        za.co.neroland.neroagriculture.kitchen.ClientCounterPayee.clear();
         ViewerRecipes.clear();
     }
 }

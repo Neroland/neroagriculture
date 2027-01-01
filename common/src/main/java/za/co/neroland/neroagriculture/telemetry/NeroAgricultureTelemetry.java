@@ -29,6 +29,7 @@ import io.sentry.protocol.SentryStackTrace;
 import za.co.neroland.neroagriculture.NeroAgricultureCommon;
 import za.co.neroland.neroagriculture.config.AgricultureConfig;
 import za.co.neroland.neroagriculture.platform.Services;
+import za.co.neroland.nerolandcore.telemetry.RegistrationKnockOn;
 
 /**
  * Crash/error reporting for NeroAgriculture via Sentry (EU ingest), matching the rest of the Neroland
@@ -102,7 +103,8 @@ public final class NeroAgricultureTelemetry {
         String modVersion = Services.PLATFORM.getModVersion();
         boolean dev = Services.PLATFORM.isDevelopmentEnvironment();
         SentryOptions options = baseOptions(modVersion, dev ? "development" : environmentOf(modVersion));
-        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event) ? null : filterAndScrub(event));
+        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event)
+                || RegistrationKnockOn.matches(event.getThrowable()) ? null : filterAndScrub(event));
         IScopes own = isolatedScopes(options, "neroagriculture");
         scopes = own;
         own.configureScope(scope -> {

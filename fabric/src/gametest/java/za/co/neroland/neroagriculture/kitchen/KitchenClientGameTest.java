@@ -1,10 +1,16 @@
 package za.co.neroland.neroagriculture.kitchen;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,6 +26,12 @@ import net.minecraft.world.phys.Vec3;
 
 import za.co.neroland.neroagriculture.NeroAgricultureCommon;
 import za.co.neroland.neroagriculture.registry.ModItems;
+import za.co.neroland.nerolandcore.economy.Business;
+import za.co.neroland.nerolandcore.economy.BusinessProvider;
+import za.co.neroland.nerolandcore.economy.Businesses;
+import za.co.neroland.nerolandcore.economy.Currency;
+import za.co.neroland.nerolandcore.economy.CurrencyApi;
+import za.co.neroland.nerolandcore.economy.CurrencyProvider;
 
 /**
  * Plays a kitchen and a restaurant in the real game and fails when a dish, a guest's payment or an effect goes missing.
@@ -68,6 +80,7 @@ public final class KitchenClientGameTest implements FabricClientGameTest {
             stove(context, world);
             eating(context, world);
             counter(context, world);
+            company(context, world);
             System.out.println(LOG + "finished");
         }
     }
@@ -166,6 +179,86 @@ public final class KitchenClientGameTest implements FabricClientGameTest {
                 + scene.in(COUNTER, 1).getCount() == 14);
         context.waitTicks(240);
         check(world, "and only one a day", scene -> scene.in(COUNTER, 0).getCount() + scene.in(COUNTER, 1).getCount() == 14);
+    }
+
+    /** An owner sends the money to their company, and back to themselves once they have left it. */
+    private static void company(ClientGameTestContext context, TestSingleplayerContext world) {
+        UUID account = new UUID(11L, 11L);
+        UUID otherOwner = new UUID(7L, 7L);
+        UUID[] member = new UUID[1];
+        Map<UUID, Long> purse = new ConcurrentHashMap<>();
+        Business business = new Business(account, "Harvest Table");
+        act(world, scene -> {
+            member[0] = scene.player().getUUID();
+            purse.put(member[0], 100L);
+            Businesses.setProvider(new BusinessProvider() {
+                @Override public List<Business> of(UUID player) {
+                    return player.equals(member[0]) ? List.of(business) : List.of();
+                }
+                @Override public Optional<Business> find(UUID id) {
+                    return id.equals(account) ? Optional.of(business) : Optional.empty();
+                }
+            });
+            CurrencyApi.setProvider(new CurrencyProvider() {
+                @Override public long getBalance(UUID player, Currency currency) { return purse.getOrDefault(player, 0L); }
+                @Override public boolean deposit(UUID player, Currency currency, long amount) {
+                    purse.merge(player, amount, Long::sum);
+                    return true;
+                }
+                @Override public boolean withdraw(UUID player, Currency currency, long amount) {
+                    if (getBalance(player, currency) < amount) return false;
+                    purse.merge(player, -amount, Long::sum);
+                    return true;
+                }
+            });
+            ((ServingCounterBlockEntity) scene.level().getBlockEntity(COUNTER)).setOwner(scene.player().getUUID());
+        });
+        open(context, COUNTER);
+        expectPayee(context, "");
+        press(context, ServingCounterMenu.PAYEE);
+        expectPayee(context, "Harvest Table");
+        context.takeScreenshot(TestScreenshotOptions.of("serving_counter_company").withSize(1280, 720));
+        close(context);
+        check(world, "the counter pays the company", scene -> ((ServingCounterBlockEntity) scene.level()
+                .getBlockEntity(COUNTER)).payee().equals(account));
+        open(context, COUNTER);
+        expectPayee(context, "Harvest Table");
+        press(context, ServingCounterMenu.PAYEE);
+        expectPayee(context, "");
+        press(context, ServingCounterMenu.PAYEE);
+        close(context);
+        act(world, scene -> member[0] = otherOwner);
+        check(world, "who left the company is paid themselves", scene -> ((ServingCounterBlockEntity) scene.level()
+                .getBlockEntity(COUNTER)).payee().equals(scene.player().getUUID()));
+
+        // Somebody else's counter: a customer pays its company and is told nothing about it.
+        act(world, scene -> {
+            ServingCounterBlockEntity counter = (ServingCounterBlockEntity) scene.level().getBlockEntity(COUNTER);
+            counter.setOwner(otherOwner);
+            counter.setCompany(account);
+        });
+        open(context, COUNTER);
+        expectPayee(context, null);
+        press(context, ServingCounterMenu.PAYEE);
+        press(context, ServingCounterMenu.BUY + 1);
+        close(context);
+        check(world, "a customer's credits reach the company", scene -> purse.getOrDefault(account, 0L) == 10L
+                && purse.get(scene.player().getUUID()) == 90L && !purse.containsKey(otherOwner));
+        act(world, scene -> ((ServingCounterBlockEntity) scene.level().getBlockEntity(COUNTER))
+                .setOwner(scene.player().getUUID()));
+        check(world, "a new owner starts without a company", scene -> ((ServingCounterBlockEntity) scene.level()
+                .getBlockEntity(COUNTER)).payee().equals(scene.player().getUUID()));
+        act(world, scene -> Businesses.setProvider(null));
+    }
+
+    private static void press(ClientGameTestContext context, int button) {
+        context.runOnClient(mc -> mc.gameMode.handleInventoryButtonClick(mc.player.containerMenu.containerId, button));
+        context.waitTicks(5);
+    }
+
+    private static void expectPayee(ClientGameTestContext context, String name) {
+        String shown = context.computeOnClient(mc -> ClientCounterPayee.company(mc.player.containerMenu.containerId));
+        if (!java.util.Objects.equals(name, shown)) throw new AssertionError(LOG + "failed: the screen shows " + shown);
     }
 
     private static void open(ClientGameTestContext context, BlockPos pos) {

@@ -7,7 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0] - 2027-01-01
+
+### Added
+
+- **A company can run your restaurant.** If you belong to a company, for example one from NeroEconomy, a strip above your
+  Serving Counter's screen says who players pay. Click it to choose yourself or one of your companies. If the company closes
+  or you leave it, the counter pays you again.
+
+### Changed
+
+- Requires Neroland Core 1.42.0.
+- Updated NeoForge, Forge and Nerospace to their latest versions.
+
 ### Fixed
+
+- Crashes that another mod caused while the game starts are no longer reported as NeroAgriculture's.
 
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
 

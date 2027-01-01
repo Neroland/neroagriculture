@@ -67,7 +67,8 @@ keyed by **UUID only** (never a username or display name):
   case no owner is stored at all. The UUID is server-only and never sent to clients.
 - **Serving Counter ownership**: a Serving Counter keeps its owner's UUID in the block, like the other owned machines and
   under the same `automation.track_owner` setting, so that the owner can be paid and only they can empty the till. It also
-  keeps when the owner took it over (so that an earlier erasure request does not take a new counter away), its price, the total number of dishes sold and the number of villager guests served today. It never records who
+  keeps the account id of the company the owner chose to be paid, if any (an id that stands for the company, not a player; it goes when the
+  owner changes or is erased), when the owner took it over (so that an earlier erasure request does not take a new counter away), its price, the total number of dishes sold and the number of villager guests served today. It never records who
   bought a meal, and a sale is not logged. When a player pays in credits, the payment goes through Neroland Core to the
   installed currency mod, which keeps its own records.
 - **Material milestones / research** — which materials and seeds a player has discovered or

@@ -40,9 +40,24 @@ Other players open the counter and click a meal to buy one.
 
 - **Credits:** the price is paid in credits and goes straight to the owner. This needs a mod that provides credits, such
   as NeroEconomy.
+- **Or to a company:** see [Let a company run it](#let-a-company-run-it).
 - **No credits on the server:** without such a mod, meals are free for players.
 - **No surprises:** a customer pays the price they saw when they opened the counter. If it has changed since, nothing is
   sold and the screen closes so they can look again.
+
+### Let a company run it
+
+If you belong to a company, for example one founded with NeroEconomy, your counter can pay it instead of you. A strip above
+the counter's screen says who is paid. Click the name to go through yourself and each of your companies.
+
+![The owner's screen with "Paid to" and a company above it](https://raw.githubusercontent.com/Neroland/neroagriculture/main/wiki/images/serving_counter_company.png)
+
+- Only the owner sees the strip and can change it. Customers are not told who gets the money.
+- The credits players pay go to the company. Emeralds from villagers still go into the till.
+- If the company closes or you leave it, the counter pays you again.
+- When the counter gets a new owner, it starts without a company.
+
+Without a mod that has companies, the strip is not there.
 
 ## Villager guests
 
@@ -76,6 +91,7 @@ The Nerans of NeroColonies are guests as well. A data pack can add more creature
 ## What a counter stores
 
 - Its owner's player ID (UUID, never a name), unless owner tracking is off.
+- The company it pays, if you chose one: the company's account number, not its name.
 - Its price, how many dishes it has sold in total, and how many guests it has served today.
 - The dishes and the till.
 

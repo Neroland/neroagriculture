@@ -11,12 +11,15 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 
 import za.co.neroland.neroagriculture.menu.GaugeData;
+import za.co.neroland.neroagriculture.network.AgricultureNetwork;
 import za.co.neroland.neroagriculture.registry.ModMenuTypes;
 
 /** The Serving Counter's screen: its owner stocks it and sets the price, everybody else buys. */
 public final class ServingCounterMenu extends KitchenMenu {
     /** Buttons 0 to 5 change the price by these amounts. */
     public static final int[] PRICE_STEPS = {-100, -10, -1, 1, 10, 100};
+    /** Who gets the money: the owner, then each of their companies. */
+    public static final int PAYEE = 6;
     /** Buttons from here on buy the dish in that slot. */
     public static final int BUY = 16;
 
@@ -57,6 +60,12 @@ public final class ServingCounterMenu extends KitchenMenu {
 
     @Override public boolean clickMenuButton(Player player, int id) {
         if (!(kitchen instanceof ServingCounterBlockEntity counter) || !(player instanceof ServerPlayer buyer)) return false;
+        if (manage && id == PAYEE) {
+            if (!counter.nextPayee(buyer)) return false;
+            CounterPayeePayload payee = counter.payeeFor(containerId, buyer);
+            if (payee != null) AgricultureNetwork.sendToPlayer(buyer, payee);
+            return true;
+        }
         if (manage) {
             if (id < 0 || id >= PRICE_STEPS.length) return false;
             counter.changePrice(PRICE_STEPS[id]);
