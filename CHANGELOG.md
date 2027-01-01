@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0] - 2027-01-01
+
+### Added
+
+- **Order meals from your colony.** With NeroColonies 1.13.0 or later, a colony with a Mess Hall takes orders for Ration
+  Wraps, Cookbooks, Bread, Steaks and Baked Potatoes. From level II its Cooks also make Field Stew, Harvest Pie, Mushroom
+  Risotto and the Crew Feast, with the normal recipes and the colony's shared power.
+
+### Changed
+
+- Requires Neroland Core 1.41.1. Updated Nerospace to 2.25.3, and the Forge and NeoForge versions the mod is built with.
+
 ### Fixed
 
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.

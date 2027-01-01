@@ -104,6 +104,30 @@ coal, all from colony storage, and carry the finished [Field Stew](Kitchens-and-
 - The Field Generator feeds the stove beside it and nothing else. The stove also takes shared colony power, which lets
   it cook without a break.
 
+### Ordering from the Mess Hall
+
+With NeroColonies 1.13.0 or later you can order food at a colony's **Order Board** once it has a Mess Hall. Ask for a
+number once, or have the colony keep some in stock. The Cooks make it from what is in colony storage, and you collect it
+at the **Pickup Counter**.
+
+| Level | You can order | What one batch takes | Makes | Energy |
+| --- | --- | --- | --- | --- |
+| I | Ration Wrap, Cookbook, Bread | The crafting recipe | As crafted | None |
+| I | Steak, Baked Potato | The raw food | 1 | None |
+| II | Field Stew | 2 Potatoes, 1 Carrot, 1 Beetroot | 4 | 2,880 |
+| II | Harvest Pie | 3 Wheat, 1 Pumpkin, 1 Egg | 4 | 3,600 |
+| II | Mushroom Risotto | 2 Wheat, 1 Brown Mushroom, 1 Red Mushroom | 3 | 2,880 |
+| II | Crew Feast | 2 Steaks, 4 Baked Potatoes, 3 Bread, 3 Apples, 1 Pumpkin, 4 Sweet Berries | 1 | 7,200 |
+
+- For a Crew Feast the colony makes the steaks, baked potatoes and bread first, if they are missing.
+- The energy comes from the colony's shared power, for example from a NeroPower Power House. Without it these four dishes
+  wait. The stove in the hall runs on its own generator and keeps cooking Field Stew into storage either way.
+- Dishes with engineered or alien crops can't be ordered. Cook those yourself on a
+  [Galley Stove](Kitchens-and-Cooking.md).
+
+For pack makers: the files are `data/neroagriculture/nerocolonies/making/mess_hall.json` (made by hand, every level) and
+`mess_hall_stove.json` (the stove's dishes, from level II). A datapack can replace either.
+
 ## In the gallery
 
 The two buildings add no block or item, so they are not in NeroAgriculture's own `/neroagriculture gallery`.

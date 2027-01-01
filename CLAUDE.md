@@ -24,7 +24,10 @@
   and the demo world; its counters are exhibits without an owner. After a change here run `:fabric:26.4.1:checkKitchen`, which cooks, eats and sells in a real client. The gates `first_meal_served`, `head_chef` and `first_guest`
   are records, never read for access. The **Mess Hall** for NeroColonies comes from `tools/gen_colony_blueprints.py` with its
   morale and tending files; never put a Serving Counter, Pantry or Crew Feast in it.
-- Version: **0.21.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.39.2). 0.21.0 gives the block
+- Version: **0.22.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.41.1). 0.22.0 adds the Mess
+  Hall's making files (`data/neroagriculture/nerocolonies/making/`, NeroColonies 1.13.0+), written by
+  `tools/gen_colony_blueprints.py`: what players can order from its Cooks. The stove's dishes are read from `meals/*.json`; a
+  dish that takes an engineered or alien species can't be in there, because a making file names an item only. 0.21.0 gives the block
   textures the shared Neroland finish (see "Conventions"). 0.20.0 adds the
   link section `restaurants` (link schema 2; pure `link/RestaurantFormat`, never a buyer). 0.18.0 adds the exhibit in Core's Nero Mods Demo world (`demo/NeroAgricultureDemoModule`, Minecraft 26.3+ only; nothing in it is owned or stored; check it with `./gradlew :fabric:26.4.1:captureDemo`). 0.16.0 adds hover hints on empty upgrade slots (Core `HintedSlot`, `menu/ModuleSlot`). 0.15.0 drops
   the mod's own Speed and Efficiency Modules for Neroland Core's (`nerolandcore:*_module`; machines classify modules

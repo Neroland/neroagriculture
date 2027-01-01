@@ -37,7 +37,7 @@ import org.junit.jupiter.api.Test;
  * {@code neroagriculture}; plus what the generator promises: a Farm Station on every level, more planters per
  * level, and a lower level's fittings on the same plot cells in the levels above. For the crops file: it names
  * exactly this chain, and its one crop is Prospora, a plain crop block without a block entity. The Mess Hall (0.19.0)
- * keeps the same mod-building rules and adds a morale file and, for the levels with a Galley Stove, a tending file.
+ * keeps the same mod-building rules and adds a morale file, two making files and, for the levels with a Galley Stove, a tending file.
  * {@code tools/gen_colony_blueprints.py --check} is the fuller structural check.
  */
 class ColonyBlueprintsTest {
@@ -283,6 +283,50 @@ class ColonyBlueprintsTest {
             assertEquals("neroagriculture:" + MESS_HALL.get(i), line.get("building").getAsString());
             assertEquals(i + 2, line.get("bonus").getAsInt());
         }
+    }
+
+    @Test
+    @DisplayName("what the Mess Hall takes orders for has a recipe, and the stove's dishes cost what they cost there")
+    void messHallMaking() throws IOException {
+        Path folder = resources().resolve("data/neroagriculture/nerocolonies/making");
+        JsonObject hand = read(folder.resolve("mess_hall.json"));
+        assertEquals(MESS_HALL.size(), hand.getAsJsonArray("buildings").size());
+        assertEquals("nerocolonies:cook", hand.get("trade").getAsString());
+        for (JsonElement craft : hand.getAsJsonArray("crafts")) {
+            String item = craft.getAsString();
+            if (item.startsWith("neroagriculture:")) {
+                JsonObject recipe = read(resources().resolve("data/neroagriculture/recipe/"
+                        + item.substring(item.indexOf(':') + 1) + ".json"));
+                assertTrue(recipe.get("type").getAsString().startsWith("minecraft:crafting_"), item);
+                assertEquals(item, recipe.getAsJsonObject("result").get("id").getAsString());
+            }
+        }
+
+        JsonObject stove = read(folder.resolve("mess_hall_stove.json"));
+        assertEquals("[\"neroagriculture:mess_hall_2\",\"neroagriculture:mess_hall_3\"]",
+                stove.getAsJsonArray("buildings").toString(), "only levels with a stove cook dishes");
+        assertEquals("nerocolonies:cook", stove.get("trade").getAsString());
+        assertFalse(stove.getAsJsonArray("makes").isEmpty());
+        for (JsonElement element : stove.getAsJsonArray("makes")) {
+            JsonObject make = element.getAsJsonObject();
+            JsonObject output = make.getAsJsonObject("output");
+            String dish = output.get("item").getAsString();
+            JsonObject meal = read(resources().resolve("data/neroagriculture/neroagriculture/meals/"
+                    + dish.substring(dish.indexOf(':') + 1) + ".json"));
+            assertEquals(meal.get("serves").getAsInt(), output.get("count").getAsInt(), dish);
+            assertEquals(meal.get("time").getAsInt() * 12, make.get("energy").getAsInt(), dish + " energy");
+            assertEquals(ingredients(meal.getAsJsonArray("ingredients")), ingredients(make.getAsJsonArray("inputs")), dish);
+        }
+    }
+
+    /** Each line as {@code id x count}; a line of a dish that names a species or a tag fails here. */
+    private static Set<String> ingredients(JsonArray lines) {
+        Set<String> out = new TreeSet<>();
+        for (JsonElement element : lines) {
+            JsonObject line = element.getAsJsonObject();
+            out.add(line.get("item").getAsString() + " x " + (line.has("count") ? line.get("count").getAsInt() : 1));
+        }
+        return out;
     }
 
     @Test

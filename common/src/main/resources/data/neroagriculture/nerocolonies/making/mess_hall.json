@@ -1,0 +1,13 @@
+{
+  "buildings": ["neroagriculture:mess_hall_1", "neroagriculture:mess_hall_2", "neroagriculture:mess_hall_3"],
+  "trade": "nerocolonies:cook",
+  "crafts": [
+    "neroagriculture:ration_wrap",
+    "neroagriculture:cookbook",
+    "minecraft:bread"
+  ],
+  "smelts": [
+    "minecraft:cooked_beef",
+    "minecraft:baked_potato"
+  ]
+}
