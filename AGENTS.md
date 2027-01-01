@@ -25,7 +25,7 @@
   are records, never read for access. The **Mess Hall** for NeroColonies comes from `tools/gen_colony_blueprints.py` with its
   morale and tending files; never put a Serving Counter, Pantry or Crew Feast in it.
 - Version: **0.22.0** (`mod_version` in `gradle.properties` is the source of truth; Core pin 1.41.1). 0.22.0 adds the Mess
-  Hall's making files (`data/neroagriculture/nerocolonies/making/`, NeroColonies 1.13.0+), written by
+  Hall's making files (`data/neroagriculture/nerocolonies/making/`, NeroColonies 2.0.0+), written by
   `tools/gen_colony_blueprints.py`: what players can order from its Cooks. The stove's dishes are read from `meals/*.json`; a
   dish that takes an engineered or alien species can't be in there, because a making file names an item only. 0.21.0 gives the block
   textures the shared Neroland finish (see "Conventions"). 0.20.0 adds the

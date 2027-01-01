@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Order meals from your colony.** With NeroColonies 1.13.0 or later, a colony with a Mess Hall takes orders for Ration
+- **Order meals from your colony.** With NeroColonies 2.0.0 or later, a colony with a Mess Hall takes orders for Ration
   Wraps, Cookbooks, Bread, Steaks and Baked Potatoes. From level II its Cooks also make Field Stew, Harvest Pie, Mushroom
   Risotto and the Crew Feast, with the normal recipes and the colony's shared power.
 

@@ -26,7 +26,7 @@ carrots and beetroots, bring the generator coal and carry the Field Stew to stor
 power source, so the hall also takes shared colony power, which lets the stove cook without pausing. Those two
 machines are the only NeroAgriculture blocks with a block entity here. Never a Serving Counter (it has an owner),
 a Pantry (nothing would fill it) or a Crew Feast (it gets eaten). Two making files (``nerocolonies/making/``,
-NeroColonies 1.13.0+) say what players can order from its Cooks: ``mess_hall.json`` by hand on every level, and
+NeroColonies 2.0.0+) say what players can order from its Cooks: ``mess_hall.json`` by hand on every level, and
 ``mess_hall_stove.json`` the dishes of the Galley Stove from level II. All its files are written by this script too.
 
 The rules checked (``check``): the mod-building purity rule NeroColonies applies (only ``neroagriculture:``,

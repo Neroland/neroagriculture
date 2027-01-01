@@ -106,7 +106,7 @@ coal, all from colony storage, and carry the finished [Field Stew](Kitchens-and-
 
 ### Ordering from the Mess Hall
 
-With NeroColonies 1.13.0 or later you can order food at a colony's **Order Board** once it has a Mess Hall. Ask for a
+With NeroColonies 2.0.0 or later you can order food at a colony's **Order Board** once it has a Mess Hall. Ask for a
 number once, or have the colony keep some in stock. The Cooks make it from what is in colony storage, and you collect it
 at the **Pickup Counter**.
 
